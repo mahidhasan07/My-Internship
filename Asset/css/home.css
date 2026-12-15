@@ -1,0 +1,25 @@
+/* Home page: hero, feature cards and "how it works" */
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2.5rem; align-items: center; padding: 1.5rem 0 2.5rem; }
+.hero h1 { font-size: clamp(2rem, 4vw, 2.9rem); color: var(--green-dark); }
+.hero p { font-size: 1.08rem; color: var(--muted); }
+.hero-actions { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.2rem; }
+.hero-preview { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.4rem; display: grid; gap: .7rem; border-top: 4px solid var(--gold); }
+.bubble { padding: .65rem .9rem; border-radius: 14px; max-width: 85%; font-size: .95rem; }
+.bubble.bot { background: var(--green-soft); }
+.bubble.user { background: var(--green); color: var(--white); justify-self: end; }
+.features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.feature { background: var(--white); border-radius: var(--radius); padding: 1.3rem; box-shadow: var(--shadow); border-left: 4px solid var(--green); }
+.feature p { color: var(--muted); font-size: .93rem; }
+.feature a { font-size: .9rem; font-weight: 600; }
+.how { margin-top: 2.5rem; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; padding: 0; list-style: none; counter-reset: s; }
+.steps li { background: var(--white); border-radius: var(--radius); padding: 1.1rem 1.1rem 1.1rem 3.2rem; position: relative; box-shadow: var(--shadow); }
+.steps li::before {
+    counter-increment: s; content: counter(s); position: absolute; left: 1rem; top: 1rem;
+    width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--gold); display: grid; place-items: center; font-weight: 700;
+}
+@media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .features, .steps { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) { .features, .steps { grid-template-columns: 1fr; } }

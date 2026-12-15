@@ -1,0 +1,49 @@
+/* Base: colours, typography, buttons and shared helpers */
+:root {
+    --green: #0b6b3a;
+    --green-dark: #08502b;
+    --green-soft: #e7f3ec;
+    --gold: #e0a800;
+    --gold-soft: #fff6dc;
+    --ink: #1c2421;
+    --muted: #5d6a64;
+    --line: #dfe6e2;
+    --bg: #f6f8f7;
+    --white: #fff;
+    --red: #b42318;
+    --radius: 12px;
+    --shadow: 0 6px 20px rgba(16, 40, 28, .08);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    color: var(--ink);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); line-height: 1.55; }
+h1, h2, h3 { line-height: 1.25; margin: 0 0 .5rem; }
+a { color: var(--green); }
+input, select, button { font: inherit; }
+input, select {
+    padding: .65rem .8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--white); width: 100%;
+}
+input:focus, select:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
+.btn {
+    display: inline-block; padding: .65rem 1.2rem; border-radius: 8px; border: 1px solid transparent;
+    font-weight: 600; text-decoration: none; cursor: pointer; transition: background .15s;
+}
+.btn-primary { background: var(--green); color: var(--white); }
+.btn-primary:hover { background: var(--green-dark); }
+.btn-primary:disabled { opacity: .6; cursor: wait; }
+.btn-ghost { background: transparent; border-color: var(--green); color: var(--green); }
+.btn-ghost:hover { background: var(--green-soft); }
+.btn-small { padding: .35rem .8rem; font-size: .85rem; }
+.muted { color: var(--muted); }
+.lead { color: var(--muted); font-size: 1.05rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.alert { background: #fdecea; color: var(--red); padding: .7rem 1rem; border-radius: 8px; margin-bottom: 1rem; }
+.tag {
+    display: inline-block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+    padding: .15rem .55rem; border-radius: 99px; background: var(--green-soft); color: var(--green-dark);
+}
+.tag-atm, .tag-service { background: var(--gold-soft); color: #7a5b00; }
+.tag-loan { background: #e8f0fe; color: #1d4ed8; }
+.tag-fallback, .tag-offline, .tag-security { background: #fdecea; color: var(--red); }
+.empty { text-align: center; padding: 4rem 1rem; }

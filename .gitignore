@@ -1,0 +1,7 @@
+storage/*.sqlite
+Model/chatbot/data/locations.db
+__pycache__/
+.pytest_cache/
+venv/
+.venv/
+*.log

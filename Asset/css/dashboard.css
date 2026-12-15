@@ -1,0 +1,26 @@
+/* Staff dashboard: KPI tiles, bar charts and tables */
+.dash-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.status { padding: .35rem .8rem; border-radius: 99px; font-weight: 600; font-size: .88rem; }
+.status::before { content: "\25CF  "; }
+.status.ok { background: var(--green-soft); color: var(--green-dark); }
+.status.down { background: #fdecea; color: var(--red); }
+.kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: .8rem; margin-bottom: 1.2rem; }
+.kpi { background: var(--white); border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow); }
+.kpi span { display: block; color: var(--muted); font-size: .82rem; }
+.kpi strong { font-size: 1.55rem; color: var(--green-dark); font-variant-numeric: tabular-nums; }
+.dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.panel { background: var(--white); border-radius: var(--radius); padding: 1.2rem; box-shadow: var(--shadow); overflow-x: auto; }
+.panel.wide { grid-column: 1 / -1; }
+.panel h2 { font-size: 1.05rem; }
+.bars { display: grid; gap: .55rem; }
+.bar-row { display: grid; grid-template-columns: 90px 1fr 40px; align-items: center; gap: .6rem; font-size: .9rem; }
+.bar-track { background: var(--green-soft); border-radius: 6px; height: 14px; overflow: hidden; }
+.bar-fill { background: var(--green); height: 100%; border-radius: 6px; transition: width .4s; }
+.bar-row .n { text-align: right; font-variant-numeric: tabular-nums; }
+.table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.table th, .table td { text-align: left; padding: .55rem .5rem; border-bottom: 1px solid var(--line); }
+.table th { color: var(--muted); font-weight: 600; font-size: .8rem; text-transform: uppercase; }
+.plain-list { margin: 0; padding-left: 1.1rem; }
+.plain-list li { padding: .25rem 0; }
+@media (max-width: 1000px) { .kpis { grid-template-columns: repeat(3, 1fr); } .dash-grid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .kpis { grid-template-columns: 1fr 1fr; } }

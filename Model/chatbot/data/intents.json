@@ -1,0 +1,132 @@
+{
+  "greeting": {
+    "examples": [
+      "hi",
+      "hello",
+      "good morning",
+      "good afternoon",
+      "hey there",
+      "assalamu alaikum",
+      "salam",
+      "who are you",
+      "what can you do",
+      "help me",
+      "thanks",
+      "thank you"
+    ],
+    "response": "Hello! I am the Sonali Bank virtual assistant (prototype). I can answer general questions about deposits, loans and services, and help you find a branch or ATM. Please never share your PIN, password or OTP with anyone, including me."
+  },
+  "deposit": {
+    "examples": [
+      "how to open a savings account",
+      "open an account",
+      "tell me about fixed deposit",
+      "what is DPS",
+      "deposit pension scheme",
+      "FDR interest rate",
+      "what is FDR",
+      "documents needed to open account",
+      "current account information",
+      "savings account interest",
+      "how much interest on deposit",
+      "deposit products",
+      "minimum balance for savings account",
+      "student account",
+      "can I open a joint account",
+      "term deposit",
+      "tell me about savings",
+      "deposit information",
+      "fixed deposit rate"
+    ],
+    "response": "Sonali Bank deposit products usually include Savings Account, Current Account, Fixed Deposit (FDR) and Deposit Pension Scheme (DPS). To open an account you normally need your NID, two passport-size photos, a nominee's NID and photo, and an introducer or e-KYC. Interest rates change from time to time, so please check the latest rate at your branch or on the official website. (Sample content for the prototype.)"
+  },
+  "loan": {
+    "examples": [
+      "what loans do you offer",
+      "home loan information",
+      "how to apply for a loan",
+      "personal loan",
+      "car loan",
+      "SME loan",
+      "agriculture loan",
+      "loan eligibility",
+      "documents for loan",
+      "loan interest rate",
+      "house building loan",
+      "education loan",
+      "can I get a loan",
+      "business loan",
+      "loan against FDR",
+      "tell me about loans",
+      "loan information",
+      "I need money for my business"
+    ],
+    "response": "Sonali Bank offers several loan types, such as personal loans, house building loans, SME and business loans, agricultural loans and loans against deposits. You usually need your NID, photos, proof of income or business documents, and a bank account. Eligibility and rates depend on the product, so please visit your nearest branch to apply. (Sample content for the prototype.)"
+  },
+  "service": {
+    "examples": [
+      "I lost my card",
+      "block my debit card",
+      "how to get a bank statement",
+      "mobile banking",
+      "Sonali eWallet",
+      "internet banking",
+      "how to pay bills",
+      "utility bill payment",
+      "change my phone number",
+      "cheque book request",
+      "card activation",
+      "forgot my PIN",
+      "how to report fraud",
+      "send money",
+      "e-wallet registration",
+      "complaint",
+      "talk to an officer",
+      "how do I get a statement",
+      "account statement",
+      "update my mobile number"
+    ],
+    "response": "For services: to block a lost card, call the bank helpline at once or visit your branch. Bank statements and cheque books can be requested at your branch. Sonali eWallet and Sonali eSheba support transfers and bill payments from your phone. If you suspect fraud, contact the bank immediately. Never share your PIN, password or OTP with anyone. (Sample content for the prototype.)"
+  },
+  "location": {
+    "examples": [
+      "ATM in Gulshan",
+      "branch in Bogura",
+      "nearest ATM",
+      "where is the nearest branch",
+      "find a branch",
+      "branch near Motijheel",
+      "ATM near me",
+      "is there an ATM in Chattogram",
+      "branch location in Sylhet",
+      "branch in Rajshahi",
+      "ATM booth in Dhanmondi",
+      "branch address",
+      "where can I withdraw cash",
+      "Khulna branch",
+      "find ATM in Uttara"
+    ],
+    "response": ""
+  },
+  "out_of_scope": {
+    "examples": [
+      "book me a flight",
+      "book a hotel",
+      "what is the weather today",
+      "tell me a joke",
+      "who won the cricket match",
+      "play a song",
+      "recommend a movie",
+      "what is the capital of france",
+      "order food",
+      "write my homework",
+      "bitcoin price",
+      "how old are you",
+      "what is your favourite colour",
+      "translate this sentence",
+      "news today",
+      "football score"
+    ],
+    "response": ""
+  }
+}

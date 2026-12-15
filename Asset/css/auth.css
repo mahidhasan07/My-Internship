@@ -1,0 +1,4 @@
+/* Staff login */
+.login-card { max-width: 400px; margin: 2rem auto; background: var(--white); padding: 2rem; border-radius: var(--radius); box-shadow: var(--shadow); border-top: 4px solid var(--gold); }
+.login-card form { display: grid; gap: 1rem; }
+.login-card label { display: grid; gap: .3rem; font-weight: 600; font-size: .92rem; }

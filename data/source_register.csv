@@ -1,0 +1,16 @@
+source_id,title,category,source_type,url,file_name,notes
+DEP-01,Deposit Accounts & Recurring Deposit Schemes,deposit,html,https://www.sonalibank.com.bd/deposit-scheme/deposit-rd-accounts.php,DEP-01_deposit_accounts.html,
+DEP-02,Hajj Savings Scheme,deposit,html,https://www.sonalibank.com.bd/Hajj_Scheme.php,DEP-02_hajj_savings.html,
+DEP-03,Interest Rates (circulars),deposit,pdf,https://www.sonalibank.com.bd/PDF_file/intt_rates.pdf,DEP-03_interest_rates.pdf,Scanned Bangla circulars; little extractable English text
+LOAN-01,Personal Loan,loan,html,https://www.sonalibank.com.bd/loan-and-advances/personal-loan.php,LOAN-01_personal_loan.html,
+LOAN-02,Digital Nano Loan,loan,html,https://www.sonalibank.com.bd/loan-and-advances/nano-loan.php,LOAN-02_nano_loan.html,
+LOAN-03,CMSME Loan,loan,html,https://www.sonalibank.com.bd/loan-and-advances/cmsme-loan.php,LOAN-03_cmsme_loan.html,
+LOAN-04,UDYOG Scheme,loan,html,https://www.sonalibank.com.bd/loan-and-advances/UDYOG-scheme.php,LOAN-04_udyog_scheme.html,
+LOAN-05,UDYOG Scheme Circular,loan,pdf,https://www.sonalibank.com.bd/PDF_file/udyog/udyog-circular.pdf,LOAN-05_udyog_circular.pdf,
+SVC-01,Schedule of Bank Charges,service,pdf,https://www.sonalibank.com.bd/PDF_file/schedule_of_charges/schedule_of_charges.pdf,SVC-01_schedule_of_charges.pdf,
+SVC-02,Card Services,service,html,https://www.sonalibank.com.bd/card.php,SVC-02_card_services.html,
+SVC-03,Credit Card Guideline,service,pdf,https://www.sonalibank.com.bd/PDF_file/cards/Credit-Card-Guideline.pdf,SVC-03_credit_card_guideline.pdf,
+SVC-04,Locker Service,service,html,https://www.sonalibank.com.bd/locker.php,SVC-04_locker.html,
+SVC-05,SMS Services,service,html,https://www.sonalibank.com.bd/sms-services.php,SVC-05_sms_services.html,
+SVC-06,Sonali eSheba,service,html,https://www.sonalibank.com.bd/SonalieSheba.php,SVC-06_sonali_esheba.html,
+SVC-07,Branch Opening and Closing Time,service,html,https://www.sonalibank.com.bd/branch_open_close_time.php,SVC-07_branch_hours.html,

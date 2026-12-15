@@ -1,0 +1,20 @@
+/* Sonali Bank chatbot theme for Streamlit (loaded by View/chat_view.py) */
+:root { --sb-green: #0b6b3a; --sb-green-dark: #08502b; --sb-gold: #e0a800; --sb-gold-soft: #fff6dc; }
+header[data-testid="stHeader"] { background: var(--sb-green); }
+.block-container { padding-top: 3.2rem; max-width: 880px; }
+.sb-title { display: flex; align-items: center; gap: .7rem; margin-bottom: .2rem; }
+.sb-logo { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-weight: 800;
+           background: linear-gradient(135deg, var(--sb-green), var(--sb-green-dark)); color: var(--sb-gold); }
+.sb-title h1 { font-size: 1.7rem; margin: 0; color: var(--sb-green-dark); padding: 0; }
+.sb-sub { color: #5d6a64; margin: 0 0 .8rem; }
+.sb-notice { background: var(--sb-gold-soft); color: #6b5000; border-left: 4px solid var(--sb-gold);
+             padding: .6rem .9rem; border-radius: 8px; font-size: .88rem; margin-bottom: 1rem; }
+.sb-source { font-size: .82rem; color: #3f4a45; background: #f1f6f3; border-radius: 8px; padding: .5rem .7rem; margin-top: .4rem; }
+.sb-source a { color: var(--sb-green); }
+.sb-caution { font-size: .82rem; color: #7a5b00; background: var(--sb-gold-soft); border-radius: 8px; padding: .45rem .7rem; margin-top: .4rem; }
+.sb-meta { font-size: .72rem; color: #8a958f; margin-top: .3rem; }
+section[data-testid="stSidebar"] { background: #f6f8f7; }
+section[data-testid="stSidebar"] .stButton button { width: 100%; text-align: left; border-color: #d4eadd; color: var(--sb-green-dark); }
+section[data-testid="stSidebar"] .stButton button:hover { border-color: var(--sb-green); background: #e7f3ec; }
+.sb-status-ok { color: var(--sb-green); font-weight: 600; }
+.sb-status-bad { color: #b42318; font-weight: 600; }

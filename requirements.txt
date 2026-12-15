@@ -1,0 +1,7 @@
+# Sonali Bank RAG chatbot (Python 3.10 - 3.12)
+streamlit>=1.35
+chromadb>=0.5
+pypdf>=4.0
+beautifulsoup4>=4.12
+requests>=2.31
+pytest>=8.0

@@ -1,78 +1,82 @@
-# Sonali Bank AI Chatbot Website (Internship Prototype)
+# Sonali Bank AI Chatbot (RAG)
 
-A banking help website with an AI chatbot, built by **Md. Mahid Hasan Remon** during the internship at the
-Information Technology Division (Business IT), Sonali Bank PLC, for CSC 4299 at AIUB.
+An information chatbot for Sonali Bank PLC that answers questions about **deposits, loans and banking services**
+from the bank's own published documents, and finds **branches and ATMs** from the official list.
+Built by **Md. Mahid Hasan Remon** (Member 5, RAG backend) during the internship at the Information Technology
+Division (Business IT), Sonali Bank PLC, CSC 4299, AIUB.
 
-> Prototype with **sample data**. It is not an official Sonali Bank service, has no access to customer
-> accounts and never asks for a PIN, password or OTP.
+> Internship prototype. It is not an official Sonali Bank service, cannot access accounts, cannot make
+> transactions or approve loans, and never asks for a PIN, password or OTP.
 
-## What it does
+**Stack:** Python · Streamlit · Ollama · Qwen2.5:7B · ChromaDB · PyPDF · SQLite
 
-| Page | What you can do |
-| --- | --- |
-| Home (`/`) | Overview of the four service areas and how the chatbot works |
-| Chat (`/chat`) | Ask about deposits, loans, services, or branch and ATM locations |
-| Branch & ATM (`/locator`) | Search the sample branch and ATM list by city, area or type |
-| Dashboard (`/dashboard`) | Staff view: questions per topic and day, fallback rate, confidence, reply time, unanswered questions, AI service status |
+## Folders (Model / View / Controller)
 
-## How it is built (MVC + Python AI service)
+| Folder | What is inside | Phase |
+|---|---|---|
+| `Model/source_register.py` | Source register (official links only) and downloader | 2 |
+| `Model/document_processor.py` | HTML/PDF text extraction, cleaning, chunking with source metadata | 3 |
+| `Model/vector_store.py` | Embeddings and ChromaDB index; `search_chunks()` | 4 |
+| `Model/llm.py` | Ollama / Qwen2.5 call with clear errors; health check | 5 |
+| `Controller/chatbot_controller.py` | **RAG backend: `answer_question()`** | **6** |
+| `Controller/safety.py`, `router.py`, `prompt_builder.py` | Answer rules, routing, system prompt | **6** |
+| `View/chat_view.py`, `app.py` | Streamlit chat interface | 7 |
+| `Asset/css/style.css` | Sonali Bank colours for the chat page | 7 |
+| `Model/location_db.py` | Branch/ATM SQLite database and free-text search | 8 |
+| `tests/`, `scripts/evaluate.py` | 66 automated tests and the 21-question evaluation | 9 |
+| `data/` | Source register, downloaded official documents, chunks, branch/ATM CSVs | 2, 3, 8 |
+| `docs/` | Backend contract and evaluation results | 6, 9, 10 |
+| `legacy-php-site/` | The earlier PHP website with an intent-classifier chatbot | – |
 
-```
-Browser ──> index.php (router) ──> Controller ──> Model ──> SQLite (chat logs, locations)
-                                       │             └──> ChatbotClient ──HTTP──> Python FastAPI (Model/chatbot)
-                                       └──> View (HTML pages)  +  Asset (CSS, JS)
-```
+How Phase 6 works, step by step: [docs/phase6_backend.md](docs/phase6_backend.md).
 
-| Folder | Contents |
-| --- | --- |
-| `Asset/css` | `base.css` (colours, buttons), `layout.css` (header, footer), one file per page: `home`, `chat`, `locator`, `dashboard`, `auth`, `errors` |
-| `Asset/js` | `app.js` (menu, helpers), `chat.js`, `locator.js`, `dashboard.js` |
-| `Controller` | `BaseController`, `HomeController`, `ChatController` (validation, CSRF, rate limit), `LocatorController`, `AuthController`, `DashboardController` |
-| `Model` | `Database` (SQLite setup), `ChatLogModel` (masked chat history, statistics), `LocationModel` (branch/ATM search), `ChatbotClient` (calls the Python service) |
-| `Model/chatbot` | **Python AI chatbot**: `chatbot.py` (TF-IDF + logistic regression intent classifier, confidence threshold 0.55, fallback), `db.py` (location lookup), `privacy.py` (PIN/OTP guard and masking), `main.py` (FastAPI `POST /chat`, `GET /health`), `data/intents.json`, `data/branches.csv`, `tests/` |
-| `View` | `layouts/` (header, footer), `home`, `chat`, `locator`, `dashboard`, `auth`, `errors`, and `streamlit_app.py` (Streamlit version of the chat) |
+## Run it on Windows
 
-The chatbot classifies each question into one of five intents (greeting, deposit, loan, service, location),
-plus an `out_of_scope` class. Answers come only from `intents.json`; location questions are answered from the
-branch list. Low-confidence or unrelated questions get a safe fallback, and messages containing a PIN or OTP
-get a security warning instead.
+1. Install **Python 3.12** from python.org (tick "Add Python to PATH").
+2. Install **Ollama** from ollama.com/download and leave it running.
+3. Double-click **`setup.bat`** (once). It installs the packages, downloads Qwen2.5:7B (about 4.7 GB),
+   and builds the branch/ATM database and the ChromaDB knowledge base.
+4. Double-click **`run.bat`**. The chatbot opens at <http://localhost:8501>.
 
-## Run it on your PC (Windows)
+A PC with less than 16 GB of RAM can use the smaller model: `ollama pull qwen2.5:3b`, then
+`set LLM_MODEL=qwen2.5:3b` before `run.bat`. All settings are in `config.py`.
 
-1. Install **Python 3.10+** (tick "Add Python to PATH") and **PHP 8.1+** (for example XAMPP, which puts PHP in `C:\xampp\php`).
-2. Double-click **`start.bat`**. The first run installs the Python packages, then two server windows open and the browser goes to <http://127.0.0.1:8080>.
-3. Staff dashboard login: `admin` / `sonali123` (change in `config.php` or with the `ADMIN_USER` / `ADMIN_PASS` environment variables).
-
-Other options:
-
-- **`start_streamlit.bat`**: the Streamlit chat only (no PHP needed), at <http://localhost:8501>.
-- **`run_tests.bat`**: runs all tests.
-- Linux/macOS: `./start.sh`.
-
-Manual start:
+Manual commands:
 
 ```
 python -m venv venv
 venv\Scripts\activate
-pip install -r Model\chatbot\requirements.txt
-cd Model\chatbot && uvicorn main:app --port 8000      (window 1)
-php -S 127.0.0.1:8080 index.php                        (window 2, from the project folder)
+pip install -r requirements.txt
+ollama pull qwen2.5:7b
+python scripts\build_locations.py
+python scripts\build_knowledge_base.py
+streamlit run app.py
 ```
+
+## Data
+
+- **Documents:** 15 official pages and PDFs from sonalibank.com.bd, listed in `data/source_register.csv`
+  (deposits 3, loans 5, services 7). `scripts/collect_sources.py` downloads them again.
+- **Processing:** 93 chunks (`data/processed/chunks.json`); what happened to each document is in
+  `data/processed/ingestion_report.json`. Two PDFs (interest rates, schedule of charges) are scanned or use an
+  old Bangla font, so they have no readable text and are not indexed; they would need OCR.
+- **Locations:** 1,231 branches and 237 ATMs from the official lists (`data/locations/`, see SOURCE.md).
+- **Embeddings:** ChromaDB's default all-MiniLM-L6-v2 (English). For better Bangla retrieval set
+  `EMBEDDING_MODEL=ollama:bge-m3` after `ollama pull bge-m3`, then rebuild the knowledge base.
 
 ## Tests
 
-- Python: `python -m pytest -q Model/chatbot/tests` (intent accuracy on sample questions, location lookup, fallback, PIN/OTP guard, masking, input limits)
-- PHP: `php tests/ModelTest.php` (CSV import, search, SQL injection, masking, statistics, offline service)
-- GitHub Actions (`.github/workflows/tests.yml`) runs both, lints every PHP file, and starts both servers for an end-to-end check on every push.
+```
+python -m pytest -q tests          # 66 tests; the language model is replaced by fakes
+python scripts\evaluate.py         # 21 real questions end to end with Qwen2.5 (Ollama must run)
+```
 
-## Security measures
+Results are written to `docs/evaluation_results.md` and `.csv`. Latest run with Qwen2.5:7B: 19 of 21 passed (failed cases explained there).
 
-CSRF token on chat and login, 500-character limit, 20 messages per minute per visitor, prepared SQL statements,
-HTML escaping in every view, personal data (card, phone, email, PIN-like codes) masked before saving,
-and session regeneration on login.
+## Known limitations
 
-## Limitations
-
-Sample answers and locations, English only, no conversation memory, single-PC deployment.
-Next steps: official content from the bank, Bangla examples, more training data from the dashboard's
-"unanswered questions" list, and a retrieval (RAG) version as used by the rest of the team.
+- Answers are only as current as the downloaded documents; rates and charges must be confirmed at a branch.
+- The 7B model can still misread a passage. Every answer shows its sources so it can be checked, and
+  figures that do not appear in the sources are flagged. See the evaluation results for failed cases.
+- English questions only. Bangla passages are used, but retrieval is weaker for them with the default embeddings.
+- Runs on one PC; it is not connected to any bank system.

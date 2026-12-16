@@ -1,14 +1,18 @@
 # Sonali Bank AI Chatbot (RAG)
 
-An information chatbot for Sonali Bank PLC that answers questions about **deposits, loans and banking services**
-from the bank's own published documents, and finds **branches and ATMs** from the official list.
+An information chatbot for Sonali Bank PLC that answers questions about **deposits, loans, banking services,
+Sonali e-Wallet, Sonali eSheba and agent banking** from the bank's own published documents, shows
+**step-by-step guides** (open an account, change a mobile number, block a card...), gives **official PDF
+forms to download**, shows **app pictures**, and finds **branches and ATMs** from the official list.
+It understands **English and Bangla**, fixes small spelling mistakes, and offers **"Did you mean ...?"**
+buttons when a question is unclear. Chats are kept in a sidebar like ChatGPT/Claude (New chat, recent chats).
 Built by **Md. Mahid Hasan Remon** (Member 5, RAG backend) during the internship at the Information Technology
 Division (Business IT), Sonali Bank PLC, CSC 4299, AIUB.
 
 > Internship prototype. It is not an official Sonali Bank service, cannot access accounts, cannot make
 > transactions or approve loans, and never asks for a PIN, password or OTP.
 
-**Stack:** Python · Streamlit · Ollama · Qwen2.5:7B · ChromaDB · PyPDF · SQLite
+**Stack:** Python · Streamlit · Ollama · Qwen2.5:7B (or any OpenAI-compatible API online) · ChromaDB + BM25 · PyPDF · SQLite
 
 ## Folders (Model / View / Controller)
 
@@ -17,13 +21,17 @@ Division (Business IT), Sonali Bank PLC, CSC 4299, AIUB.
 | `Model/source_register.py` | Source register (official links only) and downloader | 2 |
 | `Model/document_processor.py` | HTML/PDF text extraction, cleaning, chunking with source metadata | 3 |
 | `Model/vector_store.py` | Embeddings and ChromaDB index; `search_chunks()` | 4 |
-| `Model/llm.py` | Ollama / Qwen2.5 call with clear errors; health check | 5 |
+| `Model/keyword_search.py`, `Model/retriever.py` | BM25 keyword search, spelling correction, hybrid ranking | 4 |
+| `Model/guides.py`, `data/knowledge/` | 41 step-by-step guides, 17 forms, curated e-Wallet/eSheba/agent banking documents | 2, 6 |
+| `Model/llm.py` | Ollama (PC) or OpenAI-compatible API (online), or none; clear errors; health check | 5 |
+| `Model/bootstrap.py` | Builds the database and the index on first start | 10 |
 | `Controller/chatbot_controller.py` | **RAG backend: `answer_question()`** | **6** |
 | `Controller/safety.py`, `router.py`, `prompt_builder.py` | Answer rules, routing, system prompt | **6** |
-| `View/chat_view.py`, `app.py` | Streamlit chat interface | 7 |
-| `Asset/css/style.css` | Sonali Bank colours for the chat page | 7 |
+| `Controller/guide_matcher.py` | Matches how-to questions to guides; "Did you mean ...?" suggestions | **6** |
+| `View/chat_view.py`, `View/chat_state.py`, `app.py` | Streamlit chat with New chat and recent chats, forms, pictures | 7 |
+| `Asset/css/style.css`, `Asset/forms/`, `Asset/images/` | Theme; official PDF forms; app screenshots and lists | 7 |
 | `Model/location_db.py` | Branch/ATM SQLite database and free-text search | 8 |
-| `tests/`, `scripts/evaluate.py` | 66 automated tests and the 21-question evaluation | 9 |
+| `tests/`, `scripts/evaluate.py` | 95 automated tests and the 21-question evaluation | 9 |
 | `data/` | Source register, downloaded official documents, chunks, branch/ATM CSVs | 2, 3, 8 |
 | `docs/` | Backend contract and evaluation results | 6, 9, 10 |
 | `legacy-php-site/` | The earlier PHP website with an intent-classifier chatbot | – |
@@ -61,7 +69,12 @@ streamlit run app.py
 
 - **Documents:** 15 official pages and PDFs from sonalibank.com.bd, listed in `data/source_register.csv`
   (deposits 3, loans 5, services 7). `scripts/collect_sources.py` downloads them again.
-- **Processing:** 93 chunks (`data/processed/chunks.json`); what happened to each document is in
+- **Curated documents:** `data/knowledge/*.md` (e-Wallet, eSheba, agent banking, customer service form,
+  locker branches, account opening and forms), written from official pages, the e-Wallet and eSheba user
+  manuals and the official forms, each registered with its official link (KB-01 to KB-06).
+- **Guides and forms:** `data/knowledge/guides.json` (41 tasks, English and Bangla) and `forms.json`
+  (17 official PDFs in `Asset/forms/`, each with its sonalibank.com.bd link).
+- **Processing:** 127 chunks (`data/processed/chunks.json`); what happened to each document is in
   `data/processed/ingestion_report.json`. Two PDFs (interest rates, schedule of charges) are scanned or use an
   old Bangla font, so they have no readable text and are not indexed; they would need OCR.
 - **Locations:** 1,231 branches and 237 ATMs from the official lists (`data/locations/`, see SOURCE.md).
@@ -71,7 +84,7 @@ streamlit run app.py
 ## Tests
 
 ```
-python -m pytest -q tests          # 66 tests; the language model is replaced by fakes
+python -m pytest -q tests          # 95 tests; the language model is replaced by fakes
 python scripts\evaluate.py         # 21 real questions end to end with Qwen2.5 (Ollama must run)
 ```
 
@@ -82,5 +95,12 @@ Results are written to `docs/evaluation_results.md` and `.csv`. Latest run with 
 - Answers are only as current as the downloaded documents; rates and charges must be confirmed at a branch.
 - The 7B model can still misread a passage. Every answer shows its sources so it can be checked, and
   figures that do not appear in the sources are flagged. See the evaluation results for failed cases.
-- English questions only. Bangla passages are used, but retrieval is weaker for them with the default embeddings.
-- Runs on one PC; it is not connected to any bank system.
+- Bangla questions work best for topics with Bangla guides and documents (apps, agent banking, account
+  services); the default embedding model is English, so Bangla relies on keyword search.
+- It is not connected to any bank system.
+
+## Put it online (Streamlit Community Cloud, free)
+
+See [docs/deploy_online.md](docs/deploy_online.md). Online there is no Ollama, so either add a free API key
+(for example Groq) in the app's Secrets, or leave it out: guides, forms, pictures, branch/ATM search and the
+matching document text still work.

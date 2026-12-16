@@ -80,7 +80,7 @@ def test_empty_model_output_becomes_fallback():
 
 def test_model_unavailable_shows_passages_not_a_crash():
     r = ask("personal loan documents", generate=model_down)
-    assert r["status"] == "error" and "NID copy" in r["answer"] and r["sources"]
+    assert r["status"] == "passages" and "NID copy" in r["answer"] and r["sources"] and "not available" in r["notice"]
     assert "Ollama" in r["notice"]
 
 

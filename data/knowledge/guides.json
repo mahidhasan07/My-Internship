@@ -1,0 +1,1778 @@
+[
+ {
+  "id": "esheba_open_account",
+  "title": "Open an account with the Sonali eSheba app",
+  "title_bn": "সোনালী ই-সেবা অ্যাপে একাউন্ট খোলা",
+  "questions": [
+   "How do I open an account online?",
+   "How to open a bank account with Sonali eSheba",
+   "open account from mobile app",
+   "can I open account from abroad",
+   "open account with NID online",
+   "ই-সেবা দিয়ে একাউন্ট খুলব কিভাবে",
+   "অনলাইনে একাউন্ট খোলার নিয়ম",
+   "মোবাইল দিয়ে ব্যাংক একাউন্ট খোলা"
+  ],
+  "keywords": [
+   "esheba",
+   "e sheba",
+   "online account",
+   "open account online",
+   "app account",
+   "ই-সেবা",
+   "ই সেবা",
+   "অনলাইনে একাউন্ট",
+   "অ্যাপ"
+  ],
+  "intro": "You can open a Sonali Bank account from your phone, at home or abroad, with the **Sonali eSheba** app (Android and iOS). Keep your smartphone and original NID or birth registration certificate ready, and fill in everything in English.",
+  "intro_bn": "ঘরে বসে বা বিদেশ থেকে **সোনালী ই-সেবা** অ্যাপ দিয়ে জাতীয় পরিচয়পত্র/জন্ম নিবন্ধন সার্টিফিকেট ব্যবহার করে একাউন্ট খুলতে পারেন। সকল তথ্য ইংরেজিতে পূরণ করুন।",
+  "steps": [
+   "Open the Sonali eSheba app and tap **ব্যাংক একাউন্ট খুলুন (Open Bank Account)**.",
+   "Enter the 11-digit mobile number registered in your name and tap **Submit**. Wait for the OTP SMS.",
+   "Enter the 6-digit OTP within 2 minutes 30 seconds to verify your number.",
+   "Take a selfie, select your date of birth and enter your NID number (17 digits; for a 13-digit NID put your birth year first) or 10-digit smart card number, then tap **তথ্য যাচাই করুন (Verify)**. No NID? Use your birth registration number.",
+   "Enter your present address (village/road, post office, district, upazila) and spouse's name, then tap **Next**.",
+   "Take a photo of the **front** of your NID card and tap **Next**.",
+   "Take a photo of the **back** of your NID card and tap **Next**.",
+   "Choose a nearby branch and the account type, enter your nominee's name, relationship and NID number, and tap **একাউন্ট খুলুন (Open Account)**.",
+   "You get an SMS with your new account number. Save it and the PDF confirmation.",
+   "You can deposit money now. **Within 3 months**, visit the chosen branch to give your signature and other information, or the account may be deactivated."
+  ],
+  "steps_bn": [
+   "সোনালী ই-সেবা অ্যাপটি খুলুন এবং **“ব্যাংক একাউন্ট খুলুন”** আইকনে ক্লিক করুন।",
+   "আপনার নামে নিবন্ধিত ১১ ডিজিটের মোবাইল নম্বর লিখে **সাবমিট** করুন এবং OTP আসা পর্যন্ত অপেক্ষা করুন।",
+   "প্রাপ্ত ৬ সংখ্যার OTP টি ২ মিনিট ৩০ সেকেন্ডের মধ্যে প্রদান করে মোবাইল নম্বর যাচাই করুন।",
+   "নিজের সেলফি তুলুন, জন্ম তারিখ নির্বাচন করুন এবং ১৭ সংখ্যার এনআইডি নম্বর (১৩ সংখ্যার ক্ষেত্রে আগে জন্মসাল যুক্ত করুন) বা ১০ সংখ্যার স্মার্ট কার্ড নম্বর দিয়ে **“তথ্য যাচাই করুন”** ক্লিক করুন। এনআইডি না থাকলে জন্ম নিবন্ধন নম্বর দিন।",
+   "বর্তমান ঠিকানা (গ্রাম/রাস্তা, পোস্ট অফিস, জেলা, উপজেলা) ও স্বামী/স্ত্রীর নাম লিখে **‘পরবর্তী’** ক্লিক করুন।",
+   "জাতীয় পরিচয়পত্রের **সম্মুখ অংশের** ছবি তুলুন ও ‘পরবর্তী’ ক্লিক করুন।",
+   "জাতীয় পরিচয়পত্রের **পিছনের অংশের** ছবি তুলুন ও ‘পরবর্তী’ ক্লিক করুন।",
+   "নিকটস্থ শাখা ও হিসাবের ধরণ নির্বাচন করুন, নমিনীর নাম, সম্পর্ক ও এনআইডি নম্বর দিয়ে **‘একাউন্ট খুলুন’** ক্লিক করুন।",
+   "একাউন্ট নম্বরসহ একটি মেসেজ আসবে, তা সংরক্ষণ করুন।",
+   "এখন টাকা জমা দিতে পারবেন। **০৩ (তিন) মাসের মধ্যে** নির্বাচিত শাখায় গিয়ে স্বাক্ষর ও অন্যান্য তথ্য প্রদান করুন, নইলে একাউন্ট ডিএক্টিভেট হতে পারে।"
+  ],
+  "forms": [
+   "esheba_manual"
+  ],
+  "images": [
+   [
+    "esheba_open_account.jpg",
+    "Sonali eSheba: open an account in 2 minutes"
+   ],
+   [
+    "esheba_manual_step_page2.jpg",
+    "Steps 1-2 (user manual)"
+   ],
+   [
+    "esheba_manual_step_page3.jpg",
+    "Steps 3-4"
+   ],
+   [
+    "esheba_manual_step_page4.jpg",
+    "Steps 5-6"
+   ],
+   [
+    "esheba_manual_step_page5.jpg",
+    "Steps 7-10"
+   ]
+  ],
+  "source": "KB-02",
+  "related": [
+   "esheba_services",
+   "open_account_branch",
+   "agent_banking"
+  ]
+ },
+ {
+  "id": "esheba_services",
+  "title": "What you can do with Sonali eSheba",
+  "title_bn": "সোনালী ই-সেবার সুবিধাসমূহ",
+  "questions": [
+   "What is Sonali eSheba?",
+   "What services are in eSheba?",
+   "How can I pay university fees online?",
+   "pay DPDC bill with eSheba",
+   "pay income tax VAT online",
+   "police clearance fee payment",
+   "ই-সেবা অ্যাপে কি কি সুবিধা",
+   "ই-সেবা দিয়ে কি করা যায়",
+   "ভর্তি ফি অনলাইনে দিব কিভাবে"
+  ],
+  "keywords": [
+   "esheba",
+   "e sheba",
+   "sonali sheba",
+   "national university fee",
+   "hsc fee",
+   "buet",
+   "income tax",
+   "travel tax",
+   "police clearance",
+   "customs duty",
+   "wasa",
+   "desco",
+   "dpdc",
+   "btcl",
+   "ই-সেবা",
+   "ফি",
+   "বিল",
+   "ট্যাক্স"
+  ],
+  "intro": "**Sonali eSheba** is Sonali Bank's first mobile app (Android and iOS). More than 1 lakh 90 thousand accounts have been opened with it. Besides opening accounts, you can pay these fees and bills:",
+  "intro_bn": "**সোনালী ই-সেবা** সোনালী ব্যাংকের প্রথম মোবাইল অ্যাপ। এ পর্যন্ত ১ লাখ ৯০ হাজারের বেশী একাউন্ট খোলা হয়েছে। এই অ্যাপে পাওয়া যায়:",
+  "bullets": [
+   "Open savings, probashi (non-resident) and student accounts",
+   "Education fees: National University, BUTEX, Class XI admission, Jatiya Kabi Kazi Nazrul Islam University, HSC, BUET, Dhaka College and the 7 colleges, Cumilla University",
+   "Income tax, VAT, customs duty, travel tax, bond payment",
+   "Kamalapur ICD fee and police clearance fee",
+   "Bills: DPDC, DESCO, WASA, BTCL, Bangladesh House Building Finance Corporation",
+   "Probashi Kallyan Bank instalments",
+   "Source tax certificate request and the customer service form"
+  ],
+  "bullets_bn": [
+   "সেভিং, প্রবাসী ও স্টুডেন্ট একাউন্ট ওপেন",
+   "জাতীয় বিশ্ববিদ্যালয়, বুটেক্স, একাদশ শ্রেনির ভর্তি, কাজী নজরুল ইসলাম বিশ্ববিদ্যালয়, এইচ এস সি, বুয়েট, ঢাকা কলেজ সহ ৭ কলেজ ও কুমিল্লা বিশ্ববিদ্যালয়ের বিবিধ ফি",
+   "ইনকাম ট্যাক্স, ভ্যাট ফি, কাস্টমস ডিউটি, ট্রাভেল ট্যাক্স, বন্ড পেমেন্ট",
+   "কমলাপুর আই সি ডি ফি, পুলিশ ক্লিয়ারেন্স",
+   "ডিপিডিসি, ডেসকো, ওয়াসা, বিটিসিএল ও বাংলাদেশ হাউজ বিল্ডিং ফিন্যান্স করপোরেশন এর বিল পরিশোধ",
+   "প্রবাসি কল্যান ব্যাংকের কিস্তি পরিশোধ",
+   "সোর্স ট্যাক্স সার্টিফিকেট রিকুয়েস্ট ও কাস্টোমার সার্ভিস ফরম"
+  ],
+  "forms": [
+   "esheba_manual"
+  ],
+  "images": [
+   [
+    "esheba_bill_pay.jpg",
+    "Pay utility, pension and government fees"
+   ],
+   [
+    "esheba_education_fees.jpg",
+    "Pay education fees"
+   ]
+  ],
+  "links": [
+   [
+    "Sonali eSheba page",
+    "https://www.sonalibank.com.bd/SonalieSheba.php"
+   ]
+  ],
+  "source": "KB-02",
+  "related": [
+   "esheba_open_account",
+   "ewallet_about"
+  ]
+ },
+ {
+  "id": "ewallet_about",
+  "title": "Sonali e-Wallet: what it is and its features",
+  "title_bn": "সোনালী ই-ওয়ালেট ও এর সুবিধাসমূহ",
+  "questions": [
+   "What is Sonali e-Wallet?",
+   "What can I do with e-Wallet?",
+   "e wallet features",
+   "Can I check my balance on my phone?",
+   "mobile banking app of sonali bank",
+   "internet banking app",
+   "ই-ওয়ালেট কি",
+   "ই-ওয়ালেট অ্যাপে কি কি সুবিধা আছে"
+  ],
+  "keywords": [
+   "ewallet",
+   "e wallet",
+   "e-wallet",
+   "wallet",
+   "mobile banking",
+   "internet banking",
+   "app",
+   "ই-ওয়ালেট",
+   "ওয়ালেট"
+  ],
+  "intro": "**Sonali e-Wallet** is Sonali Bank's second mobile app and a complete digital banking solution (Android and iOS, on the Play Store since 17 March 2021). It has more than 7 lakh active users and over 10 lakh downloads. Features:",
+  "intro_bn": "**সোনালী ই-ওয়ালেট** সোনালী ব্যাংকের ২য় মোবাইল অ্যাপ, একটি পরিপূর্ন ডিজিটাল ব্যাংকিং সল্যুশন। ৭ লাখের বেশী একটিভ ইউজার। সুবিধাসমূহ:",
+  "bullets": [
+   "Balance check (bank and wallet)",
+   "Send money to Sonali Bank accounts/wallets, and to other banks (BEFTN, NPSB)",
+   "QR cash-out from any Sonali Bank branch",
+   "Pay DPS and loan instalments and credit card bills",
+   "Pay BTCL, DESCO, WASA and DPDC bills; mobile recharge",
+   "Bank and wallet statements",
+   "Open FDR / DPS accounts",
+   "Debit card services: issue, re-issue, activate, PIN re-issue, Green PIN",
+   "Cheque book request, tax return upload, positive pay instruction",
+   "Branch and ATM locations"
+  ],
+  "bullets_bn": [
+   "ব্যালেন্স চেক (ব্যাংক ও ওয়ালেট)",
+   "সোনালী ব্যাংকের একাউন্ট/ওয়ালেটে এবং অন্য ব্যাংকে (বিইএফটিএন, এনপিএসবি) টাকা পাঠানো",
+   "কিউ আর স্ক্যান করে যেকোন শাখা হতে ক্যাশ আউট",
+   "ডিপিএস ও লোনের কিস্তি এবং ক্রেডিট কার্ডের বিল প্রদান",
+   "বিটিসিএল, ডেসকো, ওয়াসা ও ডিপিডিসি বিল; মোবাইল রিচার্জ",
+   "ব্যাংক ও ওয়ালেট স্টেটমেন্ট",
+   "এফ ডি আর/ডি পি এস একাউন্ট ওপেন",
+   "ডেবিট কার্ড সার্ভিস (ইস্যু, রি-ইস্যু, একটিভ, পিন রি-ইস্যু, গ্রিন পিন)",
+   "চেক বুক রিকুয়েস্ট, ট্যাক্স রিটার্ন আপলোড, পজিটিভ পে ইন্সট্রাকশন",
+   "শাখা ও এটিএম লোকেশন"
+  ],
+  "forms": [
+   "ewallet_manual"
+  ],
+  "images": [
+   [
+    "ewallet_home.jpg",
+    "Sonali e-Wallet home screen"
+   ],
+   [
+    "ewallet_home_more.jpg",
+    "More services on the home screen"
+   ]
+  ],
+  "links": [
+   [
+    "Sonali e-Wallet page",
+    "https://www.sonalibank.com.bd/SonalieWallet.php"
+   ]
+  ],
+  "source": "KB-01",
+  "related": [
+   "ewallet_register",
+   "ewallet_send_money",
+   "ewallet_pin_reset"
+  ]
+ },
+ {
+  "id": "ewallet_register",
+  "title": "Register in Sonali e-Wallet",
+  "title_bn": "সোনালী ই-ওয়ালেটে রেজিস্ট্রেশন",
+  "questions": [
+   "How do I register in e-Wallet?",
+   "How to sign up for Sonali e-Wallet",
+   "create e wallet account",
+   "e-wallet requirements",
+   "ই-ওয়ালেটে রেজিস্ট্রেশন করব কিভাবে",
+   "ই-ওয়ালেট একাউন্ট খোলা"
+  ],
+  "keywords": [
+   "register",
+   "registration",
+   "sign up",
+   "signup",
+   "create wallet",
+   "wallet id",
+   "রেজিস্ট্রেশন",
+   "নিবন্ধন"
+  ],
+  "intro": "To register you need a Savings, Current or SND account in Sonali Bank, a smartphone (Android 4.4+ or iOS 9.0+) and internet. Download Sonali e-Wallet from the Google Play Store / App Store or the Sonali Bank website.",
+  "steps": [
+   "Open Sonali e-Wallet and tap **Register** on the log in page.",
+   "Fill in all the required details and tap **Submit**.",
+   "Enter the OTP sent to your mobile and tap **Submit**.",
+   "You get a welcome message; your request goes to the bank for approval.",
+   "After validation you get an SMS that your wallet ID is active. Registration is completed **within 72 hours**."
+  ],
+  "forms": [
+   "ewallet_manual"
+  ],
+  "images": [
+   [
+    "ewallet_login.jpg",
+    "Log in page with the Register link"
+   ]
+  ],
+  "source": "KB-01",
+  "related": [
+   "ewallet_login",
+   "ewallet_about"
+  ]
+ },
+ {
+  "id": "ewallet_login",
+  "title": "Log in to Sonali e-Wallet",
+  "title_bn": "সোনালী ই-ওয়ালেটে লগ ইন",
+  "questions": [
+   "How do I log in to e-Wallet?",
+   "e wallet login OTP",
+   "first time login e-wallet",
+   "ই-ওয়ালেটে লগইন করব কিভাবে"
+  ],
+  "keywords": [
+   "login",
+   "log in",
+   "sign in",
+   "লগইন"
+  ],
+  "steps": [
+   "Open the app and tap **Tap to Continue** (or any icon on the landing page).",
+   "Enter your registered phone number and your e-Wallet PIN.",
+   "For the **first** log in only, enter the OTP sent to your phone.",
+   "You are taken to the home screen."
+  ],
+  "note": "Never share your PIN or OTP with anyone, including people who say they are from the bank.",
+  "forms": [
+   "ewallet_manual"
+  ],
+  "images": [
+   [
+    "ewallet_login.jpg",
+    "Sonali e-Wallet log in"
+   ]
+  ],
+  "source": "KB-01",
+  "related": [
+   "ewallet_pin_reset",
+   "ewallet_register"
+  ]
+ },
+ {
+  "id": "ewallet_send_money",
+  "title": "Send money with Sonali e-Wallet",
+  "title_bn": "ই-ওয়ালেট দিয়ে টাকা পাঠানো",
+  "questions": [
+   "How do I send money with e-Wallet?",
+   "transfer money from wallet to account",
+   "wallet to wallet transfer",
+   "send money to another sonali bank account",
+   "ই-ওয়ালেট দিয়ে টাকা পাঠাব কিভাবে",
+   "টাকা ট্রান্সফার"
+  ],
+  "keywords": [
+   "send money",
+   "transfer",
+   "fund transfer",
+   "wallet to wallet",
+   "account to account",
+   "টাকা পাঠানো",
+   "ট্রান্সফার"
+  ],
+  "steps": [
+   "Log in and tap **Send Money** (or Transaction > Send Money).",
+   "Choose the type: **Wallet to Wallet**, **Wallet to Others Account (Sonali Bank)**, **Account to Account (Sonali Bank)** or **Account to Wallet**.",
+   "Enter the amount, the receiver's wallet number or Sonali Bank account number, and your PIN.",
+   "Enter the OTP and tap **Submit**."
+  ],
+  "note": "To send to another bank, use BEFTN (or NPSB) instead.",
+  "forms": [
+   "ewallet_manual"
+  ],
+  "images": [
+   [
+    "ewallet_home.jpg",
+    "Send Money tile"
+   ]
+  ],
+  "source": "KB-01",
+  "related": [
+   "ewallet_beftn",
+   "ewallet_add_money"
+  ]
+ },
+ {
+  "id": "ewallet_add_money",
+  "title": "Add money to the wallet, or deposit it back to your account",
+  "title_bn": "ওয়ালেটে টাকা যোগ / ব্যাংকে জমা",
+  "questions": [
+   "How do I add money to my e-wallet?",
+   "move money from wallet to bank account",
+   "bank deposit from wallet",
+   "ওয়ালেটে টাকা যোগ করব কিভাবে"
+  ],
+  "keywords": [
+   "add money",
+   "bank deposit",
+   "load wallet",
+   "top up wallet",
+   "টাকা যোগ"
+  ],
+  "steps": [
+   "**Add Money** (bank account → wallet): tap Add Money, enter the amount and your PIN, enter the OTP and tap Submit.",
+   "**Bank Deposit** (wallet → bank account): tap Bank Deposit, enter the amount and your PIN, enter the OTP and tap Submit."
+  ],
+  "forms": [
+   "ewallet_manual"
+  ],
+  "images": [
+   [
+    "ewallet_home.jpg",
+    "Add Money and Bank Deposit tiles"
+   ]
+  ],
+  "source": "KB-01",
+  "related": [
+   "ewallet_send_money"
+  ]
+ },
+ {
+  "id": "ewallet_beftn",
+  "title": "Send money to another bank (BEFTN) with e-Wallet",
+  "title_bn": "ই-ওয়ালেট দিয়ে অন্য ব্যাংকে টাকা পাঠানো (BEFTN)",
+  "questions": [
+   "How do I send money to another bank?",
+   "BEFTN transfer from e wallet",
+   "send money to dbbl brac bank account",
+   "অন্য ব্যাংকে টাকা পাঠাব কিভাবে"
+  ],
+  "keywords": [
+   "beftn",
+   "npsb",
+   "other bank",
+   "another bank",
+   "অন্য ব্যাংক"
+  ],
+  "steps": [
+   "Log in and tap **BEFTN** (or Transaction > BEFTN).",
+   "Select the receiver's bank and district from the list.",
+   "Choose to send from your **wallet** or your **bank account**, and select the branch.",
+   "Fill in the receiver's name, account number, amount, purpose of transaction and your PIN, then tap **Submit**.",
+   "Enter the OTP and tap **Submit**."
+  ],
+  "forms": [
+   "ewallet_manual"
+  ],
+  "source": "KB-01",
+  "related": [
+   "ewallet_send_money"
+  ]
+ },
+ {
+  "id": "ewallet_recharge",
+  "title": "Mobile recharge with e-Wallet",
+  "title_bn": "ই-ওয়ালেট দিয়ে মোবাইল রিচার্জ",
+  "questions": [
+   "How do I recharge my phone with e-Wallet?",
+   "mobile top up",
+   "flexiload from sonali bank app",
+   "মোবাইল রিচার্জ করব কিভাবে"
+  ],
+  "keywords": [
+   "recharge",
+   "top up",
+   "topup",
+   "airtime",
+   "flexiload",
+   "রিচার্জ"
+  ],
+  "steps": [
+   "Log in and tap **Recharge**.",
+   "Enter the mobile number and select the operator.",
+   "Enter the amount and tap **Tap to Continue**.",
+   "Enter your PIN. You get a notification when the recharge succeeds."
+  ],
+  "forms": [
+   "ewallet_manual"
+  ],
+  "source": "KB-01",
+  "related": [
+   "ewallet_about"
+  ]
+ },
+ {
+  "id": "agent_banking",
+  "title": "Sonali Agent Banking outlet services",
+  "title_bn": "সোনালী এজেন্ট ব্যাংকিং আউটলেটের সেবাসমূহ",
+  "questions": [
+   "What is agent banking?",
+   "What services do agent banking outlets give?",
+   "agent banking hours",
+   "can I open account at agent outlet",
+   "এজেন্ট ব্যাংকিং কি",
+   "এজেন্ট ব্যাংকিং আউটলেটের সেবাসমূহ",
+   "এজেন্ট ব্যাংকিং কখন খোলা থাকে"
+  ],
+  "keywords": [
+   "agent",
+   "agent banking",
+   "outlet",
+   "এজেন্ট",
+   "আউটলেট"
+  ],
+  "intro": "Sonali Agent Banking outlets offer:",
+  "intro_bn": "সোনালী এজেন্ট ব্যাংকিং আউটলেটের সেবাসমূহ:",
+  "bullets": [
+   "Savings, current (single person), SND and School Banking accounts: opening, cash and transfer deposit/withdrawal",
+   "Sonali Sanchay scheme: opening, instalments by cash or transfer; fixed deposit: opening, deposit by transfer",
+   "Cash and transfer deposits into savings, current, SND and SDS accounts kept at branches",
+   "Foreign remittance: EFT into agent accounts, and cash payment of web/PIN-based remittance",
+   "BEFTN and RTGS inward and outward",
+   "Sonali e-Wallet and Sonali e-Sheba",
+   "Cheque issue and cheque transactions at branches",
+   "Debit card issue from the supervising branch",
+   "**Special facility: cash deposit/withdrawal 7 days a week, 8:00 AM to 8:00 PM**"
+  ],
+  "bullets_bn": [
+   "সঞ্চয়ী, চলতি (একক ব্যক্তি), এসএনডি ও স্কুল ব্যাংকিং হিসাব: হিসাব খোলা, নগদ ও ট্রান্সফার জমা/উত্তোলন",
+   "সোনালী সঞ্চয় স্কিম: হিসাব খোলা, নগদ/ট্রান্সফারে কিস্তি জমা; স্থায়ী আমানত: হিসাব খোলা, ট্রান্সফারে জমা",
+   "শাখায় পরিচালিত সঞ্চয়ী, চলতি, এসএনডি ও এসডিএস হিসাবে নগদ ও ট্রান্সফার জমা",
+   "EFT বৈদেশিক রেমিট্যান্স জমা এবং ওয়েব/পিনভিত্তিক রেমিট্যান্স নগদ পরিশোধ",
+   "BEFTN ও RTGS Inward ও Outward লেনদেন",
+   "Sonali e-Wallet ও Sonali e-Sheba ব্যবহার",
+   "চেক ইস্যু ও চেকের মাধ্যমে শাখায় লেনদেন",
+   "তত্ত্বাবধানকারী শাখা থেকে ডেবিট কার্ড ইস্যু",
+   "**বিশেষ সুবিধা: সপ্তাহে ০৭ দিন সকাল ০৮.০০ থেকে রাত ০৮.০০ পর্যন্ত নগদ জমা/উত্তোলন**"
+  ],
+  "links": [
+   [
+    "Agent banking page",
+    "https://www.sonalibank.com.bd/agentbanking/index.php"
+   ]
+  ],
+  "source": "KB-03",
+  "related": [
+   "esheba_open_account",
+   "open_account_branch"
+  ]
+ },
+ {
+  "id": "open_account_branch",
+  "title": "Open a savings or current account at a branch",
+  "title_bn": "শাখায় সঞ্চয়ী/চলতি হিসাব খোলা",
+  "questions": [
+   "How do I open a savings account?",
+   "How to open a bank account in Sonali Bank",
+   "documents to open account",
+   "open current account",
+   "open joint account",
+   "একাউন্ট খুলব কিভাবে",
+   "সঞ্চয়ী হিসাব খোলার নিয়ম"
+  ],
+  "keywords": [
+   "open account",
+   "open an account",
+   "opening account",
+   "account opening",
+   "new account",
+   "savings account",
+   "current account",
+   "joint account",
+   "একাউন্ট খোলা",
+   "হিসাব খোলা",
+   "হিসাব খুলতে",
+   "একাউন্ট খুলতে"
+  ],
+  "intro": "You can open an account at a branch, with the **Sonali eSheba** app, or at a **Sonali Agent Banking** outlet. At a branch:",
+  "intro_bn": "শাখায়, **সোনালী ই-সেবা** অ্যাপে অথবা **এজেন্ট ব্যাংকিং** আউটলেটে একাউন্ট খোলা যায়। শাখায়:",
+  "steps": [
+   "Download and print the **individual (person) account opening form** below, or collect it from the branch.",
+   "Fill it in: your name in Bangla and in English block letters, account type, currency, purpose, addresses, NID number and nominee details.",
+   "Attach your photograph where the form asks, and a copy of your NID. The branch will tell you if anything else is needed.",
+   "Sign the form and submit it at the branch with the initial deposit.",
+   "The branch verifies your information and gives you the account number."
+  ],
+  "steps_bn": [
+   "নিচের **ব্যক্তি হিসাব খোলার আবেদন ফরম** ডাউনলোড ও প্রিন্ট করুন, অথবা শাখা থেকে সংগ্রহ করুন।",
+   "ফরম পূরণ করুন: বাংলায় ও ইংরেজি বড় হাতের অক্ষরে নাম, হিসাবের ধরণ, মুদ্রা, উদ্দেশ্য, ঠিকানা, এনআইডি নম্বর ও নমিনীর তথ্য।",
+   "ফরমে নির্ধারিত স্থানে ছবি এবং এনআইডির কপি সংযুক্ত করুন। অন্য কিছু লাগলে শাখা জানাবে।",
+   "ফরমে স্বাক্ষর করে প্রারম্ভিক জমাসহ শাখায় জমা দিন।",
+   "শাখা তথ্য যাচাই করে হিসাব নম্বর দেবে।"
+  ],
+  "note": "Minimum balances and charges for each account type are on the deposit products page; ask me, for example, 'minimum deposit for a savings account'.",
+  "forms": [
+   "aof_person"
+  ],
+  "source": "KB-06",
+  "related": [
+   "esheba_open_account",
+   "account_forms",
+   "agent_banking"
+  ]
+ },
+ {
+  "id": "account_forms",
+  "title": "Which account opening form do I need?",
+  "title_bn": "কোন হিসাব খোলার ফরম লাগবে",
+  "questions": [
+   "Which form do I need to open an account?",
+   "all account opening forms",
+   "download account opening form pdf",
+   "হিসাব খোলার সব ফরম",
+   "হিসাব খোলার ফরম"
+  ],
+  "keywords": [
+   "account opening form",
+   "aof",
+   "which form",
+   "হিসাব খোলার ফরম"
+  ],
+  "intro": "Pick the form for your account type:",
+  "bullets": [
+   "**Individual (person)**: savings, current, SND and other accounts of one or more persons",
+   "**Non-person (organisation)**: businesses, companies, clubs, trusts, institutions",
+   "**FDR and scheme**: fixed deposits and deposit schemes such as DPS",
+   "**Farmer savings**: farmers with a government farmer ID card (initial deposit Tk 10 on the form)",
+   "**Allowance receiver (vata) savings**: people who receive government allowances",
+   "**Government / semi-government / autonomous body** accounts",
+   "Older versions: institutional, special schemes and personal account forms"
+  ],
+  "forms": [
+   "aof_person",
+   "aof_nonperson",
+   "aof_fdr",
+   "aof_farmer",
+   "aof_vata",
+   "aof_gov",
+   "aof_institution",
+   "aof_special",
+   "aof_personal_old"
+  ],
+  "links": [
+   [
+    "All official forms",
+    "https://www.sonalibank.com.bd/downloads.php"
+   ]
+  ],
+  "source": "KB-06",
+  "related": [
+   "open_account_branch",
+   "esheba_open_account"
+  ]
+ },
+ {
+  "id": "organisation_account",
+  "title": "Open an account for a business or organisation",
+  "title_bn": "প্রতিষ্ঠানের হিসাব খোলা",
+  "questions": [
+   "How do I open a business account?",
+   "company account opening",
+   "open account for my shop",
+   "account for school club trust ngo",
+   "প্রতিষ্ঠানের হিসাব খুলব কিভাবে"
+  ],
+  "keywords": [
+   "business account",
+   "company account",
+   "organisation",
+   "organization",
+   "institution",
+   "proprietorship",
+   "partnership",
+   "trust",
+   "club",
+   "প্রতিষ্ঠান",
+   "ব্যবসা"
+  ],
+  "steps": [
+   "Download the **non-person (organisation) account opening form** below (government offices use the government / autonomous body form).",
+   "Fill in the organisation's name, type (proprietorship, partnership, company, club, trust, institution...), account type, currency, purpose, addresses, trade licence, TIN/BIN and the details of the people who will operate the account.",
+   "Sign as the authorised signatories and submit it at the branch. The branch will tell you which documents (licence, resolution, IDs) to attach."
+  ],
+  "forms": [
+   "aof_nonperson",
+   "aof_gov",
+   "aof_institution"
+  ],
+  "source": "KB-06",
+  "related": [
+   "account_forms"
+  ]
+ },
+ {
+  "id": "fdr_account",
+  "title": "Open an FDR (fixed deposit) or DPS / scheme account",
+  "title_bn": "এফডিআর / ডিপিএস / স্কিম হিসাব খোলা",
+  "questions": [
+   "How do I open an FDR?",
+   "open fixed deposit",
+   "open DPS account",
+   "deposit scheme account form",
+   "এফডিআর খুলব কিভাবে",
+   "ডিপিএস খোলার নিয়ম"
+  ],
+  "keywords": [
+   "fdr",
+   "fixed deposit",
+   "dps",
+   "scheme account",
+   "term deposit",
+   "এফডিআর",
+   "ডিপিএস",
+   "স্থায়ী আমানত"
+  ],
+  "steps": [
+   "At a branch: fill in the **FDR and scheme account opening form** below and submit it with the deposit.",
+   "In the **Sonali e-Wallet** app: tap **DPS & FDR** to open an FDR or DPS from your account.",
+   "At a **Sonali Agent Banking** outlet: Sonali Sanchay scheme and fixed deposit accounts can be opened."
+  ],
+  "note": "For rates and scheme details, ask me, for example 'How does the DPS scheme work?'. Rates change; confirm with the branch.",
+  "forms": [
+   "aof_fdr"
+  ],
+  "source": "KB-06",
+  "related": [
+   "fdr_renewal",
+   "ewallet_about"
+  ]
+ },
+ {
+  "id": "farmer_account",
+  "title": "Open a farmer's savings account",
+  "title_bn": "কৃষকের সঞ্চয়ী হিসাব খোলা",
+  "questions": [
+   "How can a farmer open an account?",
+   "10 taka account for farmers",
+   "krishok account",
+   "কৃষকের ১০ টাকার হিসাব",
+   "কৃষক হিসাব খোলার ফরম"
+  ],
+  "keywords": [
+   "farmer",
+   "krishok",
+   "10 taka",
+   "ten taka",
+   "কৃষক",
+   "১০ টাকা"
+  ],
+  "steps": [
+   "Download the **savings account (farmer) opening form** below or collect it at the branch.",
+   "Fill in your farmer ID card number (given by the government), name, father's/husband's and mother's names, address and NID number. The initial deposit on the form is **Tk 10.00**.",
+   "Add the nominee's name, sign or give your thumb print, attach a photo, and submit it at the branch."
+  ],
+  "forms": [
+   "aof_farmer"
+  ],
+  "source": "KB-06",
+  "related": [
+   "allowance_account",
+   "account_forms"
+  ]
+ },
+ {
+  "id": "allowance_account",
+  "title": "Open an account for receiving government allowance (vata)",
+  "title_bn": "ভাতাভোগীর সঞ্চয়ী হিসাব খোলা",
+  "questions": [
+   "How do I open an account for allowance?",
+   "vata account",
+   "old age allowance account",
+   "ভাতার হিসাব খুলব কিভাবে",
+   "ভাতাভোগী হিসাব"
+  ],
+  "keywords": [
+   "vata",
+   "allowance",
+   "bhata",
+   "old age",
+   "widow allowance",
+   "ভাতা",
+   "ভাতাভোগী"
+  ],
+  "steps": [
+   "Download the **savings account (allowance receiver) opening form** below or collect it at the branch.",
+   "Fill in your allowance ID number, name, parents'/spouse's names, address and NID number.",
+   "Add the nominee's name, sign or give your thumb print, attach a photo, and submit it at the branch."
+  ],
+  "note": "Allowance receivers can also open an account with the Sonali eSheba app.",
+  "forms": [
+   "aof_vata"
+  ],
+  "source": "KB-06",
+  "related": [
+   "esheba_open_account",
+   "farmer_account"
+  ]
+ },
+ {
+  "id": "update_mobile",
+  "title": "Change the mobile number on your account or card",
+  "title_bn": "মোবাইল নম্বর পরিবর্তন",
+  "questions": [
+   "How do I change my mobile number?",
+   "update phone number in bank account",
+   "change registered mobile number",
+   "মোবাইল নম্বর পরিবর্তন করব কিভাবে"
+  ],
+  "keywords": [
+   "mobile number",
+   "phone number",
+   "change number",
+   "update number",
+   "মোবাইল নম্বর",
+   "ফোন নম্বর"
+  ],
+  "steps": [
+   "Download the **Customer Service Application** form below (English or Bangla), or collect it at your branch.",
+   "Write the date, your account number and account title.",
+   "Tick **Mobile Number Update (Account and/or Card)** and fill in the new mobile number.",
+   "Sign the form (both holders sign for a joint account) and write your name and mobile number.",
+   "Submit it at your branch. A service charge may apply."
+  ],
+  "steps_bn": [
+   "**গ্রাহক সেবা আবেদন ফরম** (বাংলা বা ইংরেজি) নিচ থেকে ডাউনলোড করুন বা শাখা থেকে সংগ্রহ করুন।",
+   "তারিখ, হিসাব নম্বর ও হিসাবের নাম লিখুন।",
+   "**মোবাইল নম্বর পরিবর্তন** ঘরে টিক (✓) দিন ও প্রয়োজনীয় তথ্য লিখুন।",
+   "স্বাক্ষর করুন (যৌথ হিসাবে উভয়ে) এবং নাম ও মোবাইল নম্বর লিখুন।",
+   "প্রয়োজনীয় কাগজসহ শাখায় জমা দিন। ক্ষেত্রবিশেষে সার্ভিস চার্জ প্রযোজ্য।"
+  ],
+  "note": null,
+  "forms": [
+   "csa_en",
+   "csa_bn"
+  ],
+  "source": "KB-04",
+  "related": [
+   "account_services"
+  ]
+ },
+ {
+  "id": "update_email",
+  "title": "Add or change your email address",
+  "title_bn": "ইমেইল ঠিকানা পরিবর্তন",
+  "questions": [
+   "How do I change my email in the bank?",
+   "add email to my account",
+   "ইমেইল পরিবর্তন"
+  ],
+  "keywords": [
+   "email",
+   "e mail",
+   "ইমেইল"
+  ],
+  "steps": [
+   "Download the **Customer Service Application** form below (English or Bangla), or collect it at your branch.",
+   "Write the date, your account number and account title.",
+   "Tick **Email Address Update** and fill in the email in UPPER-CASE letters.",
+   "Sign the form (both holders sign for a joint account) and write your name and mobile number.",
+   "Submit it at your branch. A service charge may apply."
+  ],
+  "steps_bn": [
+   "**গ্রাহক সেবা আবেদন ফরম** (বাংলা বা ইংরেজি) নিচ থেকে ডাউনলোড করুন বা শাখা থেকে সংগ্রহ করুন।",
+   "তারিখ, হিসাব নম্বর ও হিসাবের নাম লিখুন।",
+   "**ইমেইল ঠিকানা পরিবর্তন** ঘরে টিক (✓) দিন ও প্রয়োজনীয় তথ্য লিখুন।",
+   "স্বাক্ষর করুন (যৌথ হিসাবে উভয়ে) এবং নাম ও মোবাইল নম্বর লিখুন।",
+   "প্রয়োজনীয় কাগজসহ শাখায় জমা দিন। ক্ষেত্রবিশেষে সার্ভিস চার্জ প্রযোজ্য।"
+  ],
+  "note": null,
+  "forms": [
+   "csa_en",
+   "csa_bn"
+  ],
+  "source": "KB-04",
+  "related": [
+   "account_services"
+  ]
+ },
+ {
+  "id": "update_nid",
+  "title": "Update NID / smart card information",
+  "title_bn": "এনআইডি / স্মার্ট কার্ড হালনাগাদ",
+  "questions": [
+   "How do I update my NID in my account?",
+   "add smart card to bank account",
+   "nid update",
+   "এনআইডি আপডেট"
+  ],
+  "keywords": [
+   "nid update",
+   "smart card",
+   "national id",
+   "এনআইডি",
+   "জাতীয় পরিচয়পত্র"
+  ],
+  "steps": [
+   "Download the **Customer Service Application** form below (English or Bangla), or collect it at your branch.",
+   "Write the date, your account number and account title.",
+   "Tick **NID (National ID) / Smart ID Update** and fill in the ID number and date of birth.",
+   "Sign the form (both holders sign for a joint account) and write your name and mobile number.",
+   "Submit it at your branch with a copy of your NID / smart ID card. A service charge may apply."
+  ],
+  "steps_bn": [
+   "**গ্রাহক সেবা আবেদন ফরম** (বাংলা বা ইংরেজি) নিচ থেকে ডাউনলোড করুন বা শাখা থেকে সংগ্রহ করুন।",
+   "তারিখ, হিসাব নম্বর ও হিসাবের নাম লিখুন।",
+   "**এনআইডি / স্মার্ট কার্ড হালনাগাদ** ঘরে টিক (✓) দিন ও প্রয়োজনীয় তথ্য লিখুন।",
+   "স্বাক্ষর করুন (যৌথ হিসাবে উভয়ে) এবং নাম ও মোবাইল নম্বর লিখুন।",
+   "প্রয়োজনীয় কাগজসহ শাখায় জমা দিন। ক্ষেত্রবিশেষে সার্ভিস চার্জ প্রযোজ্য।"
+  ],
+  "note": null,
+  "forms": [
+   "csa_en",
+   "csa_bn"
+  ],
+  "source": "KB-04",
+  "related": [
+   "account_services"
+  ]
+ },
+ {
+  "id": "update_tin",
+  "title": "Add or update your TIN",
+  "title_bn": "টিআইএন হালনাগাদ",
+  "questions": [
+   "How do I add my TIN to my account?",
+   "tin update",
+   "টিআইএন আপডেট"
+  ],
+  "keywords": [
+   "tin",
+   "tax identification",
+   "টিআইএন"
+  ],
+  "steps": [
+   "Download the **Customer Service Application** form below (English or Bangla), or collect it at your branch.",
+   "Write the date, your account number and account title.",
+   "Tick **TIN (Tax Identification Number) Update** and fill in the TIN number.",
+   "Sign the form (both holders sign for a joint account) and write your name and mobile number.",
+   "Submit it at your branch with a copy of your TIN certificate. A service charge may apply."
+  ],
+  "steps_bn": [
+   "**গ্রাহক সেবা আবেদন ফরম** (বাংলা বা ইংরেজি) নিচ থেকে ডাউনলোড করুন বা শাখা থেকে সংগ্রহ করুন।",
+   "তারিখ, হিসাব নম্বর ও হিসাবের নাম লিখুন।",
+   "**টিআইএন হালনাগাদ** ঘরে টিক (✓) দিন ও প্রয়োজনীয় তথ্য লিখুন।",
+   "স্বাক্ষর করুন (যৌথ হিসাবে উভয়ে) এবং নাম ও মোবাইল নম্বর লিখুন।",
+   "প্রয়োজনীয় কাগজসহ শাখায় জমা দিন। ক্ষেত্রবিশেষে সার্ভিস চার্জ প্রযোজ্য।"
+  ],
+  "note": null,
+  "forms": [
+   "csa_en",
+   "csa_bn"
+  ],
+  "source": "KB-04",
+  "related": [
+   "account_services"
+  ]
+ },
+ {
+  "id": "update_address",
+  "title": "Change your address",
+  "title_bn": "ঠিকানা পরিবর্তন",
+  "questions": [
+   "How do I change my address in the bank?",
+   "update address",
+   "ঠিকানা পরিবর্তন করব কিভাবে"
+  ],
+  "keywords": [
+   "address change",
+   "change address",
+   "update address",
+   "ঠিকানা"
+  ],
+  "steps": [
+   "Download the **Customer Service Application** form below (English or Bangla), or collect it at your branch.",
+   "Write the date, your account number and account title.",
+   "Tick **Address Update** and fill in your complete new address.",
+   "Sign the form (both holders sign for a joint account) and write your name and mobile number.",
+   "Submit it at your branch. A service charge may apply."
+  ],
+  "steps_bn": [
+   "**গ্রাহক সেবা আবেদন ফরম** (বাংলা বা ইংরেজি) নিচ থেকে ডাউনলোড করুন বা শাখা থেকে সংগ্রহ করুন।",
+   "তারিখ, হিসাব নম্বর ও হিসাবের নাম লিখুন।",
+   "**ঠিকানা পরিবর্তন** ঘরে টিক (✓) দিন ও প্রয়োজনীয় তথ্য লিখুন।",
+   "স্বাক্ষর করুন (যৌথ হিসাবে উভয়ে) এবং নাম ও মোবাইল নম্বর লিখুন।",
+   "প্রয়োজনীয় কাগজসহ শাখায় জমা দিন। ক্ষেত্রবিশেষে সার্ভিস চার্জ প্রযোজ্য।"
+  ],
+  "note": null,
+  "forms": [
+   "csa_en",
+   "csa_bn"
+  ],
+  "source": "KB-04",
+  "related": [
+   "account_services"
+  ]
+ },
+ {
+  "id": "cheque_book",
+  "title": "Request a cheque book (new or lost)",
+  "title_bn": "চেক বই এর আবেদন",
+  "questions": [
+   "How do I get a cheque book?",
+   "I lost my cheque book",
+   "new cheque book request",
+   "চেক বই হারিয়ে গেছে",
+   "চেক বই পাব কিভাবে"
+  ],
+  "keywords": [
+   "cheque",
+   "check book",
+   "chequebook",
+   "চেক বই",
+   "চেক"
+  ],
+  "steps": [
+   "Download the **Customer Service Application** form below (English or Bangla), or collect it at your branch.",
+   "Write the date, your account number and account title.",
+   "Tick **Cheque Book Request (New Account, Lost or MICR)** and fill in the number of leaves.",
+   "Sign the form (both holders sign for a joint account) and write your name and mobile number.",
+   "Submit it at your branch with a copy of the General Diary (GD) if the cheque book or requisition slip was lost, burnt or damaged. A service charge may apply."
+  ],
+  "steps_bn": [
+   "**গ্রাহক সেবা আবেদন ফরম** (বাংলা বা ইংরেজি) নিচ থেকে ডাউনলোড করুন বা শাখা থেকে সংগ্রহ করুন।",
+   "তারিখ, হিসাব নম্বর ও হিসাবের নাম লিখুন।",
+   "**চেক বই এর আবেদন** ঘরে টিক (✓) দিন ও প্রয়োজনীয় তথ্য লিখুন।",
+   "স্বাক্ষর করুন (যৌথ হিসাবে উভয়ে) এবং নাম ও মোবাইল নম্বর লিখুন।",
+   "প্রয়োজনীয় কাগজসহ শাখায় জমা দিন। ক্ষেত্রবিশেষে সার্ভিস চার্জ প্রযোজ্য।"
+  ],
+  "note": "Registered Sonali e-Wallet users can also request a cheque book in the app.",
+  "forms": [
+   "csa_en",
+   "csa_bn"
+  ],
+  "source": "KB-04",
+  "related": [
+   "account_services"
+  ]
+ },
+ {
+  "id": "account_statement",
+  "title": "Get an account statement",
+  "title_bn": "হিসাব বিবরণী (স্টেটমেন্ট)",
+  "questions": [
+   "How do I get my bank statement?",
+   "account statement request",
+   "স্টেটমেন্ট নিব কিভাবে"
+  ],
+  "keywords": [
+   "statement",
+   "স্টেটমেন্ট",
+   "বিবরণী"
+  ],
+  "steps": [
+   "Download the **Customer Service Application** form below (English or Bangla), or collect it at your branch.",
+   "Write the date, your account number and account title.",
+   "Tick **Account Statement (Period)** and fill in the period (from and to dates).",
+   "Sign the form (both holders sign for a joint account) and write your name and mobile number.",
+   "Submit it at your branch. A service charge may apply."
+  ],
+  "steps_bn": [
+   "**গ্রাহক সেবা আবেদন ফরম** (বাংলা বা ইংরেজি) নিচ থেকে ডাউনলোড করুন বা শাখা থেকে সংগ্রহ করুন।",
+   "তারিখ, হিসাব নম্বর ও হিসাবের নাম লিখুন।",
+   "**হিসাব বিবরণী (স্টেটমেন্ট)** ঘরে টিক (✓) দিন ও প্রয়োজনীয় তথ্য লিখুন।",
+   "স্বাক্ষর করুন (যৌথ হিসাবে উভয়ে) এবং নাম ও মোবাইল নম্বর লিখুন।",
+   "প্রয়োজনীয় কাগজসহ শাখায় জমা দিন। ক্ষেত্রবিশেষে সার্ভিস চার্জ প্রযোজ্য।"
+  ],
+  "note": "Registered Sonali e-Wallet users can also view bank and wallet statements in the app.",
+  "forms": [
+   "csa_en",
+   "csa_bn"
+  ],
+  "source": "KB-04",
+  "related": [
+   "account_services"
+  ]
+ },
+ {
+  "id": "solvency_certificate",
+  "title": "Get a bank solvency certificate",
+  "title_bn": "ব্যাংক সলভেন্সি সার্টিফিকেট",
+  "questions": [
+   "How do I get a solvency certificate?",
+   "bank solvency for visa",
+   "সলভেন্সি সার্টিফিকেট"
+  ],
+  "keywords": [
+   "solvency",
+   "সলভেন্সি"
+  ],
+  "steps": [
+   "Download the **Customer Service Application** form below (English or Bangla), or collect it at your branch.",
+   "Write the date, your account number and account title.",
+   "Tick **Bank Solvency Certificate** and fill in the date ('as of').",
+   "Sign the form (both holders sign for a joint account) and write your name and mobile number.",
+   "Submit it at your branch. A service charge may apply."
+  ],
+  "steps_bn": [
+   "**গ্রাহক সেবা আবেদন ফরম** (বাংলা বা ইংরেজি) নিচ থেকে ডাউনলোড করুন বা শাখা থেকে সংগ্রহ করুন।",
+   "তারিখ, হিসাব নম্বর ও হিসাবের নাম লিখুন।",
+   "**ব্যাংক সলভেন্সি সার্টিফিকেট** ঘরে টিক (✓) দিন ও প্রয়োজনীয় তথ্য লিখুন।",
+   "স্বাক্ষর করুন (যৌথ হিসাবে উভয়ে) এবং নাম ও মোবাইল নম্বর লিখুন।",
+   "প্রয়োজনীয় কাগজসহ শাখায় জমা দিন। ক্ষেত্রবিশেষে সার্ভিস চার্জ প্রযোজ্য।"
+  ],
+  "note": null,
+  "forms": [
+   "csa_en",
+   "csa_bn"
+  ],
+  "source": "KB-04",
+  "related": [
+   "account_services"
+  ]
+ },
+ {
+  "id": "tds_certificate",
+  "title": "Get a TDS (tax deducted at source) certificate",
+  "title_bn": "টিডিএস সার্টিফিকেট",
+  "questions": [
+   "How do I get a tax certificate for my account?",
+   "tds certificate",
+   "source tax certificate",
+   "ট্যাক্স সার্টিফিকেট"
+  ],
+  "keywords": [
+   "tds",
+   "tax certificate",
+   "source tax",
+   "ট্যাক্স সার্টিফিকেট"
+  ],
+  "steps": [
+   "Download the **Customer Service Application** form below (English or Bangla), or collect it at your branch.",
+   "Write the date, your account number and account title.",
+   "Tick **TDS (Tax Deducted at Source) Certificate** and fill in the period.",
+   "Sign the form (both holders sign for a joint account) and write your name and mobile number.",
+   "Submit it at your branch. A service charge may apply."
+  ],
+  "steps_bn": [
+   "**গ্রাহক সেবা আবেদন ফরম** (বাংলা বা ইংরেজি) নিচ থেকে ডাউনলোড করুন বা শাখা থেকে সংগ্রহ করুন।",
+   "তারিখ, হিসাব নম্বর ও হিসাবের নাম লিখুন।",
+   "**টিডিএস সার্টিফিকেট** ঘরে টিক (✓) দিন ও প্রয়োজনীয় তথ্য লিখুন।",
+   "স্বাক্ষর করুন (যৌথ হিসাবে উভয়ে) এবং নাম ও মোবাইল নম্বর লিখুন।",
+   "প্রয়োজনীয় কাগজসহ শাখায় জমা দিন। ক্ষেত্রবিশেষে সার্ভিস চার্জ প্রযোজ্য।"
+  ],
+  "note": "A source tax certificate can also be requested in the Sonali eSheba app.",
+  "forms": [
+   "csa_en",
+   "csa_bn"
+  ],
+  "source": "KB-04",
+  "related": [
+   "account_services"
+  ]
+ },
+ {
+  "id": "reactivate_account",
+  "title": "Re-activate a dormant or inoperative account",
+  "title_bn": "নিষ্ক্রিয় হিসাব সচল করা",
+  "questions": [
+   "How do I reactivate my dormant account?",
+   "my account is inactive",
+   "inoperative account",
+   "বন্ধ হিসাব চালু করব কিভাবে",
+   "হিসাব সচল"
+  ],
+  "keywords": [
+   "dormant",
+   "inactive",
+   "inoperative",
+   "reactivate",
+   "re-activate",
+   "নিষ্ক্রিয়",
+   "সচল"
+  ],
+  "steps": [
+   "Download the **Customer Service Application** form below (English or Bangla), or collect it at your branch.",
+   "Write the date, your account number and account title.",
+   "Tick **Account Re-activation (Inoperative / Dormant / Deposit Scheme)**.",
+   "Sign the form (both holders sign for a joint account) and write your name and mobile number.",
+   "Submit it at your branch. A service charge may apply."
+  ],
+  "steps_bn": [
+   "**গ্রাহক সেবা আবেদন ফরম** (বাংলা বা ইংরেজি) নিচ থেকে ডাউনলোড করুন বা শাখা থেকে সংগ্রহ করুন।",
+   "তারিখ, হিসাব নম্বর ও হিসাবের নাম লিখুন।",
+   "**নিষ্ক্রিয় হিসাব সচল করা** ঘরে টিক (✓) দিন ও প্রয়োজনীয় তথ্য লিখুন।",
+   "স্বাক্ষর করুন (যৌথ হিসাবে উভয়ে) এবং নাম ও মোবাইল নম্বর লিখুন।",
+   "প্রয়োজনীয় কাগজসহ শাখায় জমা দিন। ক্ষেত্রবিশেষে সার্ভিস চার্জ প্রযোজ্য।"
+  ],
+  "note": null,
+  "forms": [
+   "csa_en",
+   "csa_bn"
+  ],
+  "source": "KB-04",
+  "related": [
+   "account_services"
+  ]
+ },
+ {
+  "id": "signature_update",
+  "title": "Change the signature or photo on your account",
+  "title_bn": "স্বাক্ষর / ছবি পরিবর্তন",
+  "questions": [
+   "How do I change my signature?",
+   "update photo in account",
+   "স্বাক্ষর পরিবর্তন"
+  ],
+  "keywords": [
+   "signature",
+   "photo change",
+   "স্বাক্ষর"
+  ],
+  "steps": [
+   "Download the **Customer Service Application** form below (English or Bangla), or collect it at your branch.",
+   "Write the date, your account number and account title.",
+   "Tick **Signature Card Update (Signature / Photo Change)**.",
+   "Sign the form (both holders sign for a joint account) and write your name and mobile number.",
+   "Submit it at your branch with a new signature card and a recent passport-size colour photo. You must be present at the branch in person. A service charge may apply."
+  ],
+  "steps_bn": [
+   "**গ্রাহক সেবা আবেদন ফরম** (বাংলা বা ইংরেজি) নিচ থেকে ডাউনলোড করুন বা শাখা থেকে সংগ্রহ করুন।",
+   "তারিখ, হিসাব নম্বর ও হিসাবের নাম লিখুন।",
+   "**স্বাক্ষর / ছবি পরিবর্তন** ঘরে টিক (✓) দিন ও প্রয়োজনীয় তথ্য লিখুন।",
+   "স্বাক্ষর করুন (যৌথ হিসাবে উভয়ে) এবং নাম ও মোবাইল নম্বর লিখুন।",
+   "প্রয়োজনীয় কাগজসহ শাখায় জমা দিন। ক্ষেত্রবিশেষে সার্ভিস চার্জ প্রযোজ্য।"
+  ],
+  "note": null,
+  "forms": [
+   "csa_en",
+   "csa_bn"
+  ],
+  "source": "KB-04",
+  "related": [
+   "account_services"
+  ]
+ },
+ {
+  "id": "fdr_renewal",
+  "title": "Renew or encash a fixed deposit (FDR)",
+  "title_bn": "এফডিআর নবায়ন / নগদায়ন",
+  "questions": [
+   "How do I renew my FDR?",
+   "FDR encashment",
+   "close fixed deposit",
+   "এফডিআর ভাঙাব কিভাবে"
+  ],
+  "keywords": [
+   "fdr renewal",
+   "renew fdr",
+   "encash",
+   "encashment",
+   "break fdr",
+   "নবায়ন",
+   "নগদায়ন"
+  ],
+  "steps": [
+   "Download the **Customer Service Application** form below (English or Bangla), or collect it at your branch.",
+   "Write the date, your account number and account title.",
+   "Tick **Fixed Deposit Renewal or Fixed Deposit Encashment** and fill in with interest or principal only, tenure and settlement account (for renewal), or the instrument number (for encashment).",
+   "Sign the form (both holders sign for a joint account) and write your name and mobile number.",
+   "Submit it at your branch with the original instrument for encashment. A service charge may apply."
+  ],
+  "steps_bn": [
+   "**গ্রাহক সেবা আবেদন ফরম** (বাংলা বা ইংরেজি) নিচ থেকে ডাউনলোড করুন বা শাখা থেকে সংগ্রহ করুন।",
+   "তারিখ, হিসাব নম্বর ও হিসাবের নাম লিখুন।",
+   "**এফডিআর নবায়ন / নগদায়ন** ঘরে টিক (✓) দিন ও প্রয়োজনীয় তথ্য লিখুন।",
+   "স্বাক্ষর করুন (যৌথ হিসাবে উভয়ে) এবং নাম ও মোবাইল নম্বর লিখুন।",
+   "প্রয়োজনীয় কাগজসহ শাখায় জমা দিন। ক্ষেত্রবিশেষে সার্ভিস চার্জ প্রযোজ্য।"
+  ],
+  "note": "An FDR renews automatically for 3 months unless you instruct otherwise. Principal-only renewal needs a settlement account for the interest.",
+  "forms": [
+   "csa_en",
+   "csa_bn"
+  ],
+  "source": "KB-04",
+  "related": [
+   "fdr_account"
+  ]
+ },
+ {
+  "id": "stop_payment",
+  "title": "Stop payment of a cheque, or give a positive pay instruction",
+  "title_bn": "চেকের পেমেন্ট বন্ধ / পজিটিভ পে",
+  "questions": [
+   "How do I stop a cheque?",
+   "stop payment",
+   "positive pay instruction",
+   "চেক বাতিল করব কিভাবে"
+  ],
+  "keywords": [
+   "stop payment",
+   "positive pay",
+   "positive payment",
+   "স্টপ পেমেন্ট"
+  ],
+  "steps": [
+   "Download the **Customer Service Application** form below (English or Bangla), or collect it at your branch.",
+   "Write the date, your account number and account title.",
+   "Tick **Stop Payment Instruction (or Positive Payment Instruction)** and fill in the cheque number, date and amount.",
+   "Sign the form (both holders sign for a joint account) and write your name and mobile number.",
+   "Submit it at your branch. A service charge may apply."
+  ],
+  "steps_bn": [
+   "**গ্রাহক সেবা আবেদন ফরম** (বাংলা বা ইংরেজি) নিচ থেকে ডাউনলোড করুন বা শাখা থেকে সংগ্রহ করুন।",
+   "তারিখ, হিসাব নম্বর ও হিসাবের নাম লিখুন।",
+   "**চেকের পেমেন্ট বন্ধ / পজিটিভ পে** ঘরে টিক (✓) দিন ও প্রয়োজনীয় তথ্য লিখুন।",
+   "স্বাক্ষর করুন (যৌথ হিসাবে উভয়ে) এবং নাম ও মোবাইল নম্বর লিখুন।",
+   "প্রয়োজনীয় কাগজসহ শাখায় জমা দিন। ক্ষেত্রবিশেষে সার্ভিস চার্জ প্রযোজ্য।"
+  ],
+  "note": "Positive payment instruction is required for cheques of Tk 1 lac or more through BACH. e-Wallet users can also give it in the app.",
+  "forms": [
+   "csa_en",
+   "csa_bn"
+  ],
+  "source": "KB-04",
+  "related": [
+   "account_services"
+  ]
+ },
+ {
+  "id": "account_transfer",
+  "title": "Move your account to another branch",
+  "title_bn": "হিসাব অন্য শাখায় স্থানান্তর",
+  "questions": [
+   "How do I transfer my account to another branch?",
+   "change branch of my account",
+   "হিসাব অন্য শাখায় নিব কিভাবে"
+  ],
+  "keywords": [
+   "transfer account",
+   "account transfer",
+   "change branch",
+   "শাখা পরিবর্তন"
+  ],
+  "steps": [
+   "Download the **Customer Service Application** form below (English or Bangla), or collect it at your branch.",
+   "Write the date, your account number and account title.",
+   "Tick **Account Transfer** and fill in the new branch name.",
+   "Sign the form (both holders sign for a joint account) and write your name and mobile number.",
+   "Submit it at your branch. A service charge may apply."
+  ],
+  "steps_bn": [
+   "**গ্রাহক সেবা আবেদন ফরম** (বাংলা বা ইংরেজি) নিচ থেকে ডাউনলোড করুন বা শাখা থেকে সংগ্রহ করুন।",
+   "তারিখ, হিসাব নম্বর ও হিসাবের নাম লিখুন।",
+   "**হিসাব অন্য শাখায় স্থানান্তর** ঘরে টিক (✓) দিন ও প্রয়োজনীয় তথ্য লিখুন।",
+   "স্বাক্ষর করুন (যৌথ হিসাবে উভয়ে) এবং নাম ও মোবাইল নম্বর লিখুন।",
+   "প্রয়োজনীয় কাগজসহ শাখায় জমা দিন। ক্ষেত্রবিশেষে সার্ভিস চার্জ প্রযোজ্য।"
+  ],
+  "note": null,
+  "forms": [
+   "csa_en",
+   "csa_bn"
+  ],
+  "source": "KB-04",
+  "related": [
+   "account_services"
+  ]
+ },
+ {
+  "id": "sms_alert",
+  "title": "Turn SMS alerts on or off",
+  "title_bn": "এসএমএস এলার্ট",
+  "questions": [
+   "How do I get SMS alerts?",
+   "transaction alert on mobile",
+   "এসএমএস এলার্ট চালু"
+  ],
+  "keywords": [
+   "sms alert",
+   "transaction alert",
+   "এসএমএস"
+  ],
+  "steps": [
+   "Download the **Customer Service Application** form below (English or Bangla), or collect it at your branch.",
+   "Write the date, your account number and account title.",
+   "Tick **SMS Alert (Transaction Alert or Push-pull, or Deactivate)**.",
+   "Sign the form (both holders sign for a joint account) and write your name and mobile number.",
+   "Submit it at your branch. A service charge may apply."
+  ],
+  "steps_bn": [
+   "**গ্রাহক সেবা আবেদন ফরম** (বাংলা বা ইংরেজি) নিচ থেকে ডাউনলোড করুন বা শাখা থেকে সংগ্রহ করুন।",
+   "তারিখ, হিসাব নম্বর ও হিসাবের নাম লিখুন।",
+   "**এসএমএস এলার্ট** ঘরে টিক (✓) দিন ও প্রয়োজনীয় তথ্য লিখুন।",
+   "স্বাক্ষর করুন (যৌথ হিসাবে উভয়ে) এবং নাম ও মোবাইল নম্বর লিখুন।",
+   "প্রয়োজনীয় কাগজসহ শাখায় জমা দিন। ক্ষেত্রবিশেষে সার্ভিস চার্জ প্রযোজ্য।"
+  ],
+  "note": null,
+  "forms": [
+   "csa_en",
+   "csa_bn"
+  ],
+  "source": "KB-04",
+  "related": [
+   "account_services"
+  ]
+ },
+ {
+  "id": "ewallet_pin_reset",
+  "title": "Reset e-Wallet PIN, unlock it or change device",
+  "title_bn": "ই-ওয়ালেট পিন রিসেট / আনলক",
+  "questions": [
+   "I forgot my e-wallet PIN",
+   "e wallet locked",
+   "change phone for e-wallet",
+   "ই-ওয়ালেট পিন ভুলে গেছি"
+  ],
+  "keywords": [
+   "forgot pin",
+   "pin reset",
+   "wallet locked",
+   "unlock",
+   "device change",
+   "new phone",
+   "পিন রিসেট",
+   "লক"
+  ],
+  "steps": [
+   "Download the **Customer Service Application** form below (English or Bangla), or collect it at your branch.",
+   "Write the date, your account number and account title.",
+   "Tick **Sonali e-Wallet: PIN Reset, Unlock or Device Change**.",
+   "Sign the form (both holders sign for a joint account) and write your name and mobile number.",
+   "Submit it at your branch. A service charge may apply."
+  ],
+  "steps_bn": [
+   "**গ্রাহক সেবা আবেদন ফরম** (বাংলা বা ইংরেজি) নিচ থেকে ডাউনলোড করুন বা শাখা থেকে সংগ্রহ করুন।",
+   "তারিখ, হিসাব নম্বর ও হিসাবের নাম লিখুন।",
+   "**ই-ওয়ালেট পিন রিসেট / আনলক** ঘরে টিক (✓) দিন ও প্রয়োজনীয় তথ্য লিখুন।",
+   "স্বাক্ষর করুন (যৌথ হিসাবে উভয়ে) এবং নাম ও মোবাইল নম্বর লিখুন।",
+   "প্রয়োজনীয় কাগজসহ শাখায় জমা দিন। ক্ষেত্রবিশেষে সার্ভিস চার্জ প্রযোজ্য।"
+  ],
+  "note": null,
+  "forms": [
+   "csa_en",
+   "csa_bn"
+  ],
+  "source": "KB-04",
+  "related": [
+   "ewallet_login"
+  ]
+ },
+ {
+  "id": "debit_card_services",
+  "title": "Debit card: block, unblock, PIN re-issue, re-issue, e-commerce limit",
+  "title_bn": "ডেবিট কার্ড সেবা",
+  "questions": [
+   "How do I block my debit card?",
+   "lost my ATM card",
+   "debit card PIN reissue",
+   "increase online payment limit",
+   "e-commerce limit on card",
+   "ডেবিট কার্ড ব্লক",
+   "কার্ড হারিয়ে গেছে",
+   "my debit card is lost"
+  ],
+  "keywords": [
+   "debit card",
+   "atm card",
+   "card block",
+   "block card",
+   "unblock",
+   "card pin",
+   "e-commerce",
+   "ecommerce",
+   "online payment",
+   "কার্ড",
+   "lost card",
+   "card lost",
+   "stolen card",
+   "block",
+   "pin reissue",
+   "কার্ড হারিয়ে",
+   "ব্লক"
+  ],
+  "steps": [
+   "Download the **Customer Service Application** form below (English or Bangla), or collect it at your branch.",
+   "Write the date, your account number and account title.",
+   "Tick **Debit Card (PIN Re-issue, Card Block/Unblock, Re-issue, E-commerce Enable/Disable, Closure)** and fill in the service you need (and the new limit for e-commerce).",
+   "Sign the form (both holders sign for a joint account) and write your name and mobile number.",
+   "Submit it at your branch. A service charge may apply."
+  ],
+  "steps_bn": [
+   "**গ্রাহক সেবা আবেদন ফরম** (বাংলা বা ইংরেজি) নিচ থেকে ডাউনলোড করুন বা শাখা থেকে সংগ্রহ করুন।",
+   "তারিখ, হিসাব নম্বর ও হিসাবের নাম লিখুন।",
+   "**ডেবিট কার্ড সেবা** ঘরে টিক (✓) দিন ও প্রয়োজনীয় তথ্য লিখুন।",
+   "স্বাক্ষর করুন (যৌথ হিসাবে উভয়ে) এবং নাম ও মোবাইল নম্বর লিখুন।",
+   "প্রয়োজনীয় কাগজসহ শাখায় জমা দিন। ক্ষেত্রবিশেষে সার্ভিস চার্জ প্রযোজ্য।"
+  ],
+  "note": "All debit cards have e-commerce enabled by default with a daily limit of Tk 10,000; apply for a new limit for more. If your card is lost or stolen, contact your branch or the bank's helpline at once. e-Wallet users can also re-issue, activate and re-issue PIN in the app.",
+  "forms": [
+   "csa_en",
+   "csa_bn",
+   "visa_debit"
+  ],
+  "source": "KB-04",
+  "related": [
+   "debit_card_apply"
+  ]
+ },
+ {
+  "id": "debit_card_apply",
+  "title": "Apply for a VISA debit card",
+  "title_bn": "ভিসা ডেবিট কার্ডের আবেদন",
+  "questions": [
+   "How do I get a debit card?",
+   "apply for ATM card",
+   "new debit card application",
+   "ডেবিট কার্ড পাব কিভাবে"
+  ],
+  "keywords": [
+   "visa debit",
+   "new card",
+   "apply debit card",
+   "new debit card",
+   "get debit card",
+   "ডেবিট কার্ডের আবেদন"
+  ],
+  "steps": [
+   "Download the **VISA debit card application form** below or collect it at your branch.",
+   "Fill it in with your account details and sign it.",
+   "Submit it at the branch where you have your account."
+  ],
+  "note": "Agent banking customers get debit cards from the supervising branch; e-Wallet users can request card issue in the app.",
+  "forms": [
+   "visa_debit"
+  ],
+  "source": "KB-06",
+  "related": [
+   "debit_card_services",
+   "credit_card_apply"
+  ]
+ },
+ {
+  "id": "credit_card_apply",
+  "title": "Apply for a credit or prepaid card",
+  "title_bn": "ক্রেডিট / প্রিপেইড কার্ডের আবেদন",
+  "questions": [
+   "How do I apply for a credit card?",
+   "credit card application form",
+   "prepaid card",
+   "ক্রেডিট কার্ড পাব কিভাবে"
+  ],
+  "keywords": [
+   "credit card",
+   "prepaid card",
+   "ক্রেডিট কার্ড",
+   "প্রিপেইড"
+  ],
+  "steps": [
+   "Download the **credit card application form** (or the **prepaid card form**) below.",
+   "Fill it in and sign it.",
+   "Submit it at your branch with the documents the branch asks for."
+  ],
+  "note": "Ask me about card limits and charges, for example 'What is the credit card cash withdrawal limit?'.",
+  "forms": [
+   "credit_card",
+   "prepaid_card"
+  ],
+  "links": [
+   [
+    "Card services page",
+    "https://www.sonalibank.com.bd/card.php"
+   ]
+  ],
+  "source": "KB-06",
+  "related": [
+   "debit_card_apply"
+  ]
+ },
+ {
+  "id": "locker_branches",
+  "title": "Branches with locker service",
+  "title_bn": "লকার সেবা প্রদানকারী শাখা",
+  "questions": [
+   "Which branches have lockers?",
+   "locker service branches",
+   "safe deposit locker in Dhaka",
+   "লকার কোন শাখায় পাওয়া যায়"
+  ],
+  "keywords": [
+   "locker",
+   "safe deposit",
+   "লকার"
+  ],
+  "intro": "Locker service is available in **54 branches**, for example Dhanmondi, Gulshan New North Circle, Local Office (Motijheel), Dilkusha, Uttara Model Town, Wari, Mogbazar and New Market in Dhaka; Laldighi and CDA R/A in Chittagong; and the corporate branches in Bogra, Comilla, Sylhet, Rajshahi, Khulna, Barishal, Rangpur, Mymensingh, Dinajpur, Faridpur and Jessore. The full list with phone numbers and emails is below.",
+  "intro_bn": "**৫৪টি শাখায়** লকার সেবা পাওয়া যায়। পূর্ণ তালিকা (ফোন ও ইমেইলসহ) নিচে দেখুন।",
+  "images": [
+   [
+    "locker_branches_1.jpg",
+    "Locker branches 1-31"
+   ],
+   [
+    "locker_branches_2.jpg",
+    "Locker branches 32-54"
+   ]
+  ],
+  "links": [
+   [
+    "Locker service page",
+    "https://www.sonalibank.com.bd/locker.php"
+   ]
+  ],
+  "source": "KB-05",
+  "related": [
+   "branches_by_district"
+  ]
+ },
+ {
+  "id": "all_forms",
+  "title": "Download Sonali Bank forms",
+  "title_bn": "সোনালী ব্যাংকের ফরম ডাউনলোড",
+  "questions": [
+   "Give me the forms",
+   "download forms",
+   "where can I get bank forms",
+   "pdf forms",
+   "ফরম ডাউনলোড",
+   "সব ফরম দিন"
+  ],
+  "keywords": [
+   "form",
+   "forms",
+   "pdf",
+   "download",
+   "application form",
+   "ফরম",
+   "ডাউনলোড"
+  ],
+  "intro": "Here are the official forms I can give you. Tell me what you want to do (for example 'change my mobile number') and I'll show the steps.",
+  "intro_bn": "নিচের অফিসিয়াল ফরমগুলো ডাউনলোড করতে পারেন।",
+  "forms": [
+   "csa_en",
+   "csa_bn",
+   "aof_person",
+   "aof_nonperson",
+   "aof_fdr",
+   "aof_farmer",
+   "aof_vata",
+   "aof_gov",
+   "visa_debit",
+   "credit_card",
+   "prepaid_card",
+   "nid_fee"
+  ],
+  "links": [
+   [
+    "All forms on the official site",
+    "https://www.sonalibank.com.bd/downloads.php"
+   ]
+  ],
+  "source": "KB-06",
+  "related": [
+   "account_forms",
+   "account_services"
+  ]
+ },
+ {
+  "id": "account_services",
+  "title": "Services you can request for your account",
+  "title_bn": "হিসাব সংক্রান্ত সেবা",
+  "questions": [
+   "What services can I request at the branch?",
+   "customer service application form",
+   "account services list",
+   "গ্রাহক সেবা আবেদন ফরম"
+  ],
+  "keywords": [
+   "customer service",
+   "service form",
+   "account service",
+   "গ্রাহক সেবা"
+  ],
+  "intro": "With the **Customer Service Application** form you can ask your branch for:",
+  "bullets": [
+   "Account statement, solvency certificate, TDS certificate",
+   "Cheque book (new, lost, MICR); stop payment; positive payment instruction",
+   "Update mobile number, email, NID/smart ID, TIN, address; signature/photo change",
+   "Account re-activation, account transfer to another branch, convert savings to non-interest bearing",
+   "SMS alerts; debit/credit freeze or unfreeze",
+   "Fixed deposit renewal or encashment",
+   "Sonali e-Wallet PIN reset, unlock, device change",
+   "Debit card PIN re-issue, block/unblock, re-issue, e-commerce limit, closure"
+  ],
+  "forms": [
+   "csa_en",
+   "csa_bn"
+  ],
+  "source": "KB-04",
+  "related": [
+   "update_mobile",
+   "cheque_book",
+   "debit_card_services"
+  ]
+ },
+ {
+  "id": "nid_fee",
+  "title": "Pay NID correction / re-issue fees at a branch",
+  "title_bn": "এনআইডি সংশোধন ফি জমা",
+  "questions": [
+   "How do I pay the NID correction fee?",
+   "nid reissue fee",
+   "এনআইডি সংশোধন ফি জমা দিব কিভাবে"
+  ],
+  "keywords": [
+   "nid correction",
+   "nid fee",
+   "nid reissue",
+   "এনআইডি সংশোধন",
+   "জাতীয় পরিচয়পত্র ফি"
+  ],
+  "steps": [
+   "Download the **NID service fee deposit form** below or collect it at a branch.",
+   "Fill in your name, mobile number, NID number and tick the service you are paying for.",
+   "Pay at a Sonali Bank branch; the fee is received through the SonaliSheba software and you keep the customer copy."
+  ],
+  "forms": [
+   "nid_fee"
+  ],
+  "source": "KB-06",
+  "related": [
+   "all_forms"
+  ]
+ },
+ {
+  "id": "branches_by_district",
+  "title": "Find branches by district",
+  "title_bn": "জেলাভিত্তিক শাখা",
+  "questions": [
+   "List of districts with branches",
+   "branches by district",
+   "জেলা ভিত্তিক শাখা"
+  ],
+  "keywords": [
+   "district",
+   "districts",
+   "জেলা"
+  ],
+  "intro": "Sonali Bank has branches in all 64 districts. Ask me for a place, for example **'branch in Bogura'** or **'ATM in Sylhet'**, and I'll list them with addresses.",
+  "intro_bn": "৬৪ জেলাতেই সোনালী ব্যাংকের শাখা আছে। যেমন লিখুন **'branch in Bogura'**।",
+  "images": [
+   [
+    "branches_by_district.jpg",
+    "Branches by districts (official website)"
+   ]
+  ],
+  "source": "KB-06",
+  "related": [
+   "locker_branches"
+  ]
+ },
+ {
+  "id": "pay_bills",
+  "title": "Pay utility bills and fees from your phone",
+  "title_bn": "মোবাইলে বিল ও ফি পরিশোধ",
+  "questions": [
+   "How can I pay my DESCO bill?",
+   "How do I pay electricity, water or gas bills?",
+   "pay WASA bill online",
+   "pay BTCL DPDC bill",
+   "বিদ্যুৎ বিল দিব কিভাবে",
+   "ডেসকো বিল পরিশোধ"
+  ],
+  "keywords": [
+   "bill",
+   "bills",
+   "bill pay",
+   "desco",
+   "dpdc",
+   "wasa",
+   "btcl",
+   "electricity",
+   "utility",
+   "বিল",
+   "ডেসকো",
+   "ওয়াসা"
+  ],
+  "intro": "You can pay bills from your phone with either Sonali Bank app:",
+  "intro_bn": "সোনালী ব্যাংকের দুটি অ্যাপ দিয়েই মোবাইলে বিল পরিশোধ করা যায়:",
+  "bullets": [
+   "**Sonali e-Wallet**: log in and tap the **Bill Pay** tile on the home screen. It supports BTCL, DESCO, WASA and DPDC bills (you can also pay credit card bills, DPS and loan instalments).",
+   "**Sonali eSheba**: pay DPDC, DESCO, WASA, BTCL and Bangladesh House Building Finance Corporation bills, plus education fees, income tax, VAT, travel tax, customs duty and police clearance fees."
+  ],
+  "bullets_bn": [
+   "**সোনালী ই-ওয়ালেট**: লগইন করে হোম স্ক্রিনের **Bill Pay** অপশনে যান। বিটিসিএল, ডেসকো, ওয়াসা ও ডিপিডিসি বিল দেওয়া যায় (ক্রেডিট কার্ড বিল, ডিপিএস ও লোনের কিস্তিও)।",
+   "**সোনালী ই-সেবা**: ডিপিডিসি, ডেসকো, ওয়াসা, বিটিসিএল ও হাউজ বিল্ডিং ফিন্যান্স করপোরেশনের বিল, শিক্ষা প্রতিষ্ঠানের ফি, ইনকাম ট্যাক্স, ভ্যাট, ট্রাভেল ট্যাক্স, কাস্টমস ডিউটি ও পুলিশ ক্লিয়ারেন্স ফি।"
+  ],
+  "note": "Choose the biller in the app and follow the screens; you confirm the payment with your PIN/OTP. Never share your PIN or OTP.",
+  "forms": [
+   "ewallet_manual"
+  ],
+  "images": [
+   [
+    "ewallet_home.jpg",
+    "Bill Pay tile in Sonali e-Wallet"
+   ],
+   [
+    "esheba_bill_pay.jpg",
+    "Bill payment in Sonali eSheba"
+   ]
+  ],
+  "links": [],
+  "source": "KB-01",
+  "related": [
+   "ewallet_about",
+   "esheba_services"
+  ]
+ }
+]

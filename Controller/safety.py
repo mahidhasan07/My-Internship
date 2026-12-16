@@ -64,7 +64,7 @@ def check(question: str) -> dict | None:
                               r"\b(balance|transactions?|statement|loan status|account status|account number)\b", norm)
     action = re.search(r"^(please )?(transfer|send|pay|withdraw|deposit|approve|sanction|open|close)\b"
                        r".*\b(my|me|for me|tk|taka|bdt|\d+)\b", norm)
-    decision = re.search(r"\b(will|would|can) (i|you)\b.*\b(get|approve|sanction|give)\b.*\bloan\b", norm) or \
+    decision = re.search(r"\b((will|would) (i|you)|can you)\b.*\b(get|approve|sanction|give)\b.*\bloan\b", norm) or \
         re.search(r"\bapprove my loan\b|\bmy loan (be )?approved\b", norm)
     if (personal_data or decision or action) and not (asks_how and not decision):
         return {"status": "refused", "route": "safety", "answer": ACCOUNT_REFUSAL}

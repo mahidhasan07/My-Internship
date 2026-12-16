@@ -4,14 +4,20 @@
     reply = answer_question("What documents do I need for a personal loan?")
 
 Returns a dict (the contract the Streamlit view uses):
-    status     "answered" | "no_information" | "location" | "refused" | "clarify" | "invalid_input" | "error"
+    status     "answered" | "passages" | "no_information" | "location" | "refused" | "clarify" | "invalid_input" | "error"
+               ("passages" = no language model available, the matching document text is shown instead)
     answer     Markdown text to show the user
     sources    [{"title", "section", "url", "page", "score"}] (documents that support the answer)
-    route      "documents" | "location" | "safety" | "small_talk"
+    route      "guide" | "documents" | "location" | "safety" | "small_talk"
     category   "deposit" | "loan" | "service" | None
     notice     optional caution shown under the answer (e.g. unverified figures)
     locations  the raw location search result (location route only)
     latency_ms time taken
+    suggestions follow-up or "Did you mean ...?" questions the view shows as buttons
+    forms      downloadable official forms [{"id", "title", "title_bn", "file", "url", "path"}] (guides)
+    images     pictures to show [{"file", "caption"}] (guides)
+    links      official pages [{"label", "url"}] (guides)
+    corrected  the question after spelling correction, when it changed
 
 The search, generate and location functions can be passed in, so tests can replace them.
 """
@@ -19,15 +25,24 @@ import re
 import time
 
 import config
-from Controller import prompt_builder, router, safety
+from Controller import guide_matcher, prompt_builder, router, safety
 
 FALLBACK = (f"{prompt_builder.NO_INFO_PHRASE} {config.OFFICIAL_CONTACT}")
+PASSAGE_MIN_SCORE = 0.5   # without a language model, only clearly relevant text is shown
 RATE_WORDS = r"\b(rate|rates|interest|fee|fees|charge|charges|commission|vat|profit)\b"
 
 
 def _default_search(query):
-    from Model.vector_store import search_chunks
-    return search_chunks(query)
+    from Model.retriever import hybrid_search
+    return hybrid_search(query)
+
+
+def _default_correct(text):
+    try:
+        from Model.keyword_search import get_index
+        return get_index().correct(text)
+    except Exception:  # spelling help is optional
+        return text
 
 
 def _default_generate(system, user):
@@ -40,27 +55,49 @@ def _default_locations(query):
     return search_locations(query)
 
 
-def answer_question(question, history=None, *, search=None, generate=None, find_locations=None) -> dict:
+def answer_question(question, history=None, *, search=None, generate=None, find_locations=None,
+                    correct=None, guides=None) -> dict:
+    """guides: None = the catalogue in data/knowledge/guides.json; [] switches guides off (tests)."""
     started = time.perf_counter()
     reply = _answer(question or "", history, search or _default_search, generate or _default_generate,
-                    find_locations or _default_locations)
+                    find_locations or _default_locations, correct or _default_correct, guides)
     reply.setdefault("sources", [])
+    reply.setdefault("suggestions", [])
     reply.setdefault("category", router.category(question or ""))
     reply["latency_ms"] = round((time.perf_counter() - started) * 1000, 1)
     return reply
 
 
-def _answer(question, history, search, generate, find_locations) -> dict:
+def _answer(question, history, search, generate, find_locations, correct, guides) -> dict:
+    use_guides = guides is None or len(guides) > 0
     blocked = safety.check(question)
     if blocked:
+        if blocked["status"] == "clarify" and use_guides:
+            bangla = guide_matcher.is_bangla(question)
+            blocked["suggestions"] = (guide_matcher.topic_suggestions(question, bangla)
+                                      or guide_matcher.suggestions(question, guides))
+            if blocked["suggestions"]:
+                blocked["answer"] = ("Could you be a little more specific? Pick one of these, or type your "
+                                     "question in your own words.")
         return blocked
     question = question.strip()
+    fixed = correct(question) or question          # "acount" -> "account"
 
-    if router.route(question) == "location":
-        return _location_answer(question, find_locations)
+    if router.route(fixed) == "location":
+        return _location_answer(fixed, find_locations)
+
+    # ---- 0. Step-by-step guides (how to open an account, change a mobile number, forms...) ----
+    if use_guides:
+        guide = guide_matcher.best_guide(fixed, guides)
+        if guide:
+            reply = guide_matcher.render(guide, question)
+            reply["sources"] = _guide_sources(guide)
+            if fixed.lower() != question.lower():
+                reply["corrected"] = fixed
+            return reply
 
     # ---- 1. Retrieve -------------------------------------------------------------
-    query = router.retrieval_query(question, history)
+    query = router.retrieval_query(fixed, history)
     try:
         chunks = search(query)
     except Exception as error:  # knowledge base missing or broken
@@ -68,22 +105,27 @@ def _answer(question, history, search, generate, find_locations) -> dict:
                 "answer": "The knowledge base is not available right now, so I cannot answer safely.",
                 "notice": str(error)}
     if not chunks:
-        return {"status": "no_information", "route": "documents", "answer": FALLBACK}
+        return _no_information(fixed, guides if use_guides else [])
 
     # ---- 2. Generate from the retrieved context only ---------------------------------
     context, used = prompt_builder.build_context(_unique(chunks))
     try:
         raw = generate(prompt_builder.SYSTEM_PROMPT, prompt_builder.build_user_prompt(question, context))
-    except Exception as error:  # Ollama not running, model missing, timeout
-        return {"status": "error", "route": "documents",
-                "answer": "The language model is not available, so here are the most relevant passages "
-                          "from the bank's documents:\n\n" + _passages_markdown(used[:2]),
-                "sources": _sources(used[:2]), "notice": str(error)}
+    except Exception as error:  # no model reachable (Ollama off, no API key, timeout): show the documents
+        strong = [c for c in used if c.get("rank_score", c.get("score") or 0) >= PASSAGE_MIN_SCORE]
+        if not strong:
+            return _no_information(fixed, guides if use_guides else [])
+        used = strong
+        return {"status": "passages", "route": "documents",
+                "answer": "Here is what the bank's documents say about this:\n\n" + _passages_markdown(used[:2]),
+                "sources": _sources(used[:2]), "notice": f"AI writing is not available ({error}), so the "
+                "matching text from the documents is shown.",
+                "suggestions": guide_matcher.suggestions(fixed, guides, min_score=0.45) if use_guides else []}
 
     # ---- 3. Check the answer ------------------------------------------------------------
     answer = _strip_no_info(raw or "")
     if len(answer) < 25:  # empty, or the model said only that it has no information
-        return {"status": "no_information", "route": "documents", "answer": FALLBACK}
+        return _no_information(fixed, guides if use_guides else [])
 
     cited = sorted({int(n) for n in re.findall(r"\[(\d+)\]", answer) if 0 < int(n) <= len(used)})
     sources = _sources([used[i - 1] for i in cited] if cited else used)
@@ -95,18 +137,44 @@ def _answer(question, history, search, generate, find_locations) -> dict:
     if re.search(RATE_WORDS, question.lower()) or re.search(RATE_WORDS, answer.lower()):
         notices.append("Rates and charges change from time to time. Please confirm the current figure "
                        "with your branch.")
-    reply = {"status": "answered", "route": "documents", "answer": answer, "sources": sources}
+    reply = {"status": "answered", "route": "documents", "answer": answer, "sources": sources,
+             "suggestions": guide_matcher.suggestions(fixed, guides, limit=3, min_score=0.45) if use_guides else []}
+    if fixed.lower() != question.lower():
+        reply["corrected"] = fixed
     if notices:
         reply["notice"] = " ".join(notices)
     return reply
 
 
 # ------------------------------------------------------------------------------ helpers
+def _no_information(question, guides):
+    """Not in the documents: say so, and offer the closest topics as "Did you mean ...?"."""
+    options = guide_matcher.suggestions(question, guides) if guides != [] else []
+    answer = FALLBACK
+    if options:
+        answer = ("I couldn't find an exact answer to that in the Sonali Bank documents. "
+                  "Did you mean one of these?")
+    return {"status": "no_information", "route": "documents", "answer": answer, "suggestions": options}
+
+
+def _guide_sources(guide):
+    try:
+        from Model.source_register import load_register
+        src = next((s for s in load_register() if s.source_id == guide.get("source")), None)
+    except Exception:
+        src = None
+    if not src:
+        return []
+    return [{"title": src.title, "section": guide["title"], "url": src.url, "page": None, "score": None}]
+
+
 _NO_INFO = re.compile(r"i (do not|don't) have (that|this|the) information[^.\n]*\.?(\s*\[\d+\])*", re.I)
 
 
 def _strip_no_info(text):
-    """Small models sometimes add the no-information sentence after a good answer: remove it."""
+    """Small models sometimes add the no-information sentence after a good answer: remove it.
+    Repeated citation markers ("[2][2]") are also tidied."""
+    text = re.sub(r"(\[\d+\])(\s*\1)+", r"\1", text)
     return _NO_INFO.sub("", text).strip()
 
 

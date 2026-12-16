@@ -121,8 +121,26 @@ def split_words(text: str, size: int, overlap: int) -> list[str]:
     return pieces
 
 
+def extract_markdown(text: str) -> list[dict]:
+    """Curated Markdown: one block per '## ' section (the '# ' title line is dropped)."""
+    blocks, section, buffer = [], "", []
+    for line in text.splitlines():
+        if line.startswith("## "):
+            if buffer:
+                blocks.append({"section": section, "text": "\n".join(buffer)})
+            section, buffer = line[3:].strip(), []
+        elif line.strip() and not line.startswith("# "):
+            buffer.append(line.strip())
+    if buffer:
+        blocks.append({"section": section, "text": "\n".join(buffer)})
+    return blocks
+
+
 def _units(src: Source):
     """Readable text units of one source, plus pages that were skipped and why."""
+    if src.source_type == "md":
+        return [{"section": b["section"], "page": 1, "text": b["text"]}
+                for b in extract_markdown(src.path.read_text(encoding="utf-8"))], {}
     if src.source_type == "html":
         return [{"section": b["section"], "page": 1, "text": b["text"]}
                 for b in extract_html(src.path.read_bytes())], {}

@@ -14,3 +14,9 @@ SVC-04,Locker Service,service,html,https://www.sonalibank.com.bd/locker.php,SVC-
 SVC-05,SMS Services,service,html,https://www.sonalibank.com.bd/sms-services.php,SVC-05_sms_services.html,
 SVC-06,Sonali eSheba,service,html,https://www.sonalibank.com.bd/SonalieSheba.php,SVC-06_sonali_esheba.html,
 SVC-07,Branch Opening and Closing Time,service,html,https://www.sonalibank.com.bd/branch_open_close_time.php,SVC-07_branch_hours.html,
+KB-01,Sonali e-Wallet,service,md,https://www.sonalibank.com.bd/SonalieWallet.php,sonali_ewallet.md,Official e-Wallet page plus the Sonali e-Wallet user manual 1.0
+KB-02,Sonali eSheba,service,md,https://www.sonalibank.com.bd/SonalieSheba.php,sonali_esheba.md,Official eSheba text plus the Sonali eSheba user manual (Bangla)
+KB-03,Sonali Agent Banking,service,md,https://www.sonalibank.com.bd/agentbanking/index.php,agent_banking.md,Official agent banking page (last updated 30-09-2024)
+KB-04,Customer Service Application form,service,md,https://www.sonalibank.com.bd/PDF_file/forms/Customer_Service_Application_(English).pdf,customer_service_application.md,Text of the official form and its notes
+KB-05,Branches with Locker Service,service,md,https://www.sonalibank.com.bd/locker.php,locker_branches.md,Transcribed from the official list of 54 locker branches
+KB-06,Account Opening and Forms,deposit,md,https://www.sonalibank.com.bd/downloads.php,account_opening_forms.md,Summary of the official download page and account opening forms

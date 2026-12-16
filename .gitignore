@@ -8,3 +8,4 @@ storage/*
 .env
 legacy-php-site/storage/*.sqlite
 legacy-php-site/Model/chatbot/data/locations.db
+.streamlit/secrets.toml

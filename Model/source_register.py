@@ -9,6 +9,7 @@ import config
 
 OFFICIAL_DOMAIN = "https://www.sonalibank.com.bd/"
 CATEGORIES = ("deposit", "loan", "service")
+SOURCE_TYPES = ("html", "pdf", "md")
 
 
 @dataclass
@@ -23,7 +24,8 @@ class Source:
 
     @property
     def path(self) -> Path:
-        return config.RAW_DIR / self.file_name
+        # "md" sources are curated documents written from official material (data/knowledge/)
+        return (config.KNOWLEDGE_DIR if self.source_type == "md" else config.RAW_DIR) / self.file_name
 
 
 def load_register(path=None) -> list[Source]:
@@ -36,8 +38,8 @@ def load_register(path=None) -> list[Source]:
                 raise ValueError(f"Line {line}: {src.url} is not an official Sonali Bank link")
             if src.category not in CATEGORIES:
                 raise ValueError(f"Line {line}: unknown category '{src.category}'")
-            if src.source_type not in ("html", "pdf"):
-                raise ValueError(f"Line {line}: source_type must be html or pdf")
+            if src.source_type not in SOURCE_TYPES:
+                raise ValueError(f"Line {line}: source_type must be one of {SOURCE_TYPES}")
             if src.source_id in seen:
                 raise ValueError(f"Line {line}: duplicate source_id {src.source_id}")
             seen.add(src.source_id)
@@ -54,6 +56,9 @@ def download_sources(sources=None, skip_existing=True, delay=1.0) -> dict:
     session = requests.Session()
     session.headers["User-Agent"] = "Mozilla/5.0 (internship research prototype)"
     for src in sources or load_register():
+        if src.source_type == "md":
+            status[src.source_id] = "curated document (data/knowledge)"
+            continue
         if skip_existing and src.path.exists() and src.path.stat().st_size > 0:
             status[src.source_id] = "already downloaded"
             continue

@@ -1,20 +1,40 @@
 /* Sonali Bank chatbot theme for Streamlit (loaded by View/chat_view.py) */
-:root { --sb-green: #0b6b3a; --sb-green-dark: #08502b; --sb-gold: #e0a800; --sb-gold-soft: #fff6dc; }
+:root { --sb-green: #0b6b3a; --sb-green-dark: #08502b; --sb-gold: #e0a800; --sb-gold-soft: #fff6dc; --sb-ink: #22302a; }
 header[data-testid="stHeader"] { background: var(--sb-green); }
-.block-container { padding-top: 3.2rem; max-width: 880px; }
-.sb-title { display: flex; align-items: center; gap: .7rem; margin-bottom: .2rem; }
-.sb-logo { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-weight: 800;
+.block-container { padding-top: 3.2rem; max-width: 900px; }
+.sb-title { display: flex; align-items: center; gap: .8rem; margin-bottom: .6rem; }
+.sb-logo { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; flex: none;
            background: linear-gradient(135deg, var(--sb-green), var(--sb-green-dark)); color: var(--sb-gold); }
-.sb-title h1 { font-size: 1.7rem; margin: 0; color: var(--sb-green-dark); padding: 0; }
-.sb-sub { color: #5d6a64; margin: 0 0 .8rem; }
+.sb-logo.sm { width: 30px; height: 30px; border-radius: 8px; font-size: .75rem; display: inline-grid; vertical-align: middle; margin-right: .4rem; }
+.sb-title h1 { font-size: 1.65rem; margin: 0; color: var(--sb-green-dark); padding: 0; }
+.sb-sub { color: #5d6a64; margin: .1rem 0 0; font-size: .9rem; }
+.sb-welcome { background: linear-gradient(135deg, #f1f8f4, #fffaf0); border: 1px solid #dcebe2; border-radius: 14px;
+              padding: 1rem 1.2rem; margin: .4rem 0 .9rem; }
+.sb-welcome h3 { margin: 0 0 .3rem; color: var(--sb-green-dark); font-size: 1.25rem; }
+.sb-welcome p { margin: 0; color: #4a5751; }
 .sb-notice { background: var(--sb-gold-soft); color: #6b5000; border-left: 4px solid var(--sb-gold);
-             padding: .6rem .9rem; border-radius: 8px; font-size: .88rem; margin-bottom: 1rem; }
-.sb-source { font-size: .82rem; color: #3f4a45; background: #f1f6f3; border-radius: 8px; padding: .5rem .7rem; margin-top: .4rem; }
-.sb-source a { color: var(--sb-green); }
-.sb-caution { font-size: .82rem; color: #7a5b00; background: var(--sb-gold-soft); border-radius: 8px; padding: .45rem .7rem; margin-top: .4rem; }
-.sb-meta { font-size: .72rem; color: #8a958f; margin-top: .3rem; }
+             padding: .6rem .9rem; border-radius: 8px; font-size: .85rem; margin: 1rem 0; }
+.sb-source { font-size: .8rem; color: #3f4a45; background: #f1f6f3; border-radius: 8px; padding: .5rem .7rem; margin-top: .5rem; }
+.sb-source a, .sb-small-link { color: var(--sb-green); }
+.sb-small-link { font-size: .78rem; display: block; text-align: center; margin-top: -.3rem; }
+.sb-caution { font-size: .82rem; color: #7a5b00; background: var(--sb-gold-soft); border-radius: 8px; padding: .45rem .7rem; margin-top: .5rem; }
+.sb-form { background: #fff; border: 1px solid #dcebe2; border-left: 4px solid var(--sb-green); border-radius: 10px;
+           padding: .5rem .75rem; font-size: .88rem; color: var(--sb-ink); }
+.sb-form span { color: #6b7771; font-size: .82rem; }
+.sb-meta { font-size: .72rem; color: #8a958f; margin-top: .4rem; }
+.sb-side-brand { font-weight: 700; color: var(--sb-green-dark); font-size: 1.02rem; margin: -.4rem 0 .8rem; }
+.sb-side-label { font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; color: #7b8781; margin: .9rem 0 .3rem; font-weight: 600; }
+div[data-testid="stChatMessage"] { border-radius: 14px; }
+div[data-testid="stChatMessage"] h3 { font-size: 1.15rem; color: var(--sb-green-dark); margin-top: 0; }
 section[data-testid="stSidebar"] { background: #f6f8f7; }
-section[data-testid="stSidebar"] .stButton button { width: 100%; text-align: left; border-color: #d4eadd; color: var(--sb-green-dark); }
-section[data-testid="stSidebar"] .stButton button:hover { border-color: var(--sb-green); background: #e7f3ec; }
-.sb-status-ok { color: var(--sb-green); font-weight: 600; }
-.sb-status-bad { color: #b42318; font-weight: 600; }
+section[data-testid="stSidebar"] .stButton button,
+section[data-testid="stSidebar"] .stButton button[kind="tertiary"] { justify-content: flex-start; text-align: left; width: 100%; }
+section[data-testid="stSidebar"] .stButton button > div { justify-content: flex-start; }
+section[data-testid="stSidebar"] .stButton button p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+section[data-testid="stSidebar"] .stButton button[kind="primary"] { background: var(--sb-green); border-color: var(--sb-green); justify-content: center; }
+.stButton button[kind="secondary"] { border-color: #d4eadd; color: var(--sb-green-dark); }
+.stButton button[kind="secondary"]:hover { border-color: var(--sb-green); background: #e7f3ec; color: var(--sb-green-dark); }
+.stDownloadButton button { border-color: var(--sb-green); color: var(--sb-green-dark); }
+.sb-status-ok { color: var(--sb-green); font-weight: 600; font-size: .85rem; }
+.sb-status-warn { color: #9a6b00; font-weight: 600; font-size: .85rem; }
+.sb-status-bad { color: #b42318; font-weight: 600; font-size: .85rem; }

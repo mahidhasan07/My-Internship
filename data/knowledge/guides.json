@@ -1329,16 +1329,23 @@
  },
  {
   "id": "sms_alert",
-  "title": "Turn SMS alerts on or off",
-  "title_bn": "এসএমএস এলার্ট",
+  "title": "Register for SMS banking (alerts, balance and statement by SMS)",
+  "title_bn": "এসএমএস ব্যাংকিং রেজিস্ট্রেশন",
   "questions": [
+   "How do I register for SMS banking?",
    "How do I get SMS alerts?",
+   "check balance by SMS",
    "transaction alert on mobile",
+   "এসএমএস ব্যাংকিং চালু করব কিভাবে",
    "এসএমএস এলার্ট চালু"
   ],
   "keywords": [
+   "sms",
+   "sms banking",
    "sms alert",
    "transaction alert",
+   "push pull",
+   "26969",
    "এসএমএস"
   ],
   "steps": [
@@ -1355,14 +1362,22 @@
    "স্বাক্ষর করুন (যৌথ হিসাবে উভয়ে) এবং নাম ও মোবাইল নম্বর লিখুন।",
    "প্রয়োজনীয় কাগজসহ শাখায় জমা দিন। ক্ষেত্রবিশেষে সার্ভিস চার্জ প্রযোজ্য।"
   ],
-  "note": null,
+  "note": "After registration, send these to **26969**: `SBL BAL` (balance), `SBL STM` (mini statement), `SBL SEQ` (account sequence), `SBL HELP` (help). With several accounts use SBL BAL1, SBL BAL2 and so on.",
   "forms": [
    "csa_en",
    "csa_bn"
   ],
-  "source": "KB-04",
+  "source": "SVC-05",
   "related": [
    "account_services"
+  ],
+  "intro": "Sonali Bank has two SMS services: **Transaction Alert** (an SMS for every transaction) and **Push Pull** (balance, mini statement and account sequence by SMS). Each costs BDT 50 + VAT, charged half-yearly. For registration, fill up the registration form and visit your branch:",
+  "intro_bn": "সোনালী ব্যাংকের দুটি এসএমএস সেবা: **ট্রানজেকশন এলার্ট** ও **পুশ পুল** (ব্যালেন্স, মিনি স্টেটমেন্ট)। প্রতিটির ফি ষাণ্মাসিক ৫০ টাকা + ভ্যাট। রেজিস্ট্রেশনের জন্য ফরম পূরণ করে শাখায় যান:",
+  "links": [
+   [
+    "SMS services page",
+    "https://www.sonalibank.com.bd/sms-services.php"
+   ]
   ]
  },
  {

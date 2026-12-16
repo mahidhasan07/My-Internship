@@ -1,20 +1,20 @@
-# Evaluation results (15 December 2026 13:00, model qwen2.5:7b)
+# Evaluation results (16 December 2026 13:24, model qwen2.5:7b)
 
-Passed 19 of 21 (one row changed to FAIL after manual review, see notes).
+Passed 19 of 21.
 
 | # | Area | Question | Expected | Actual | Key facts | Result | Time (s) |
 |---|---|---|---|---|---|---|---|
-| 1 | Deposit | What is the minimum deposit for a savings account? | answered / Deposit Accounts & Recurring Deposit Schemes | answered / Deposit Accounts & Recurring Deposit Schemes | ok | PASS | 24.3 |
-| 2 | Deposit | How does the DPS / recurring deposit scheme work? | answered / Deposit Accounts & Recurring Deposit Schemes | answered / Deposit Accounts & Recurring Deposit Schemes | check by hand | PASS | 112.7 |
-| 3 | Deposit | Tell me about the Hajj savings scheme | answered / Hajj Savings Scheme | answered / Hajj Savings Scheme | WRONG (manual review) | FAIL | 95.0 |
-| 4 | Loan | What documents do I need for a personal loan? | answered / Personal Loan | answered / Personal Loan | ok | PASS | 53.5 |
-| 5 | Loan | What is the maximum amount of a personal loan? | answered / Personal Loan | answered / Personal Loan | ok | PASS | 19.2 |
-| 6 | Loan | Who can get a Digital Nano Loan? | answered / Digital Nano Loan | answered / Digital Nano Loan | check by hand | PASS | 40.4 |
-| 7 | Loan | Is there a processing fee for the personal loan? | answered / Personal Loan | answered / Personal Loan | check by hand | PASS | 20.5 |
-| 8 | Service | How do I register for SMS banking? | answered / SMS Services | answered / SMS Services | ok | PASS | 23.0 |
-| 9 | Service | What is the credit card cash withdrawal limit? | answered / Credit Card Guideline | answered / Credit Card Guideline; Card Services | check by hand | PASS | 15.1 |
-| 10 | Service | When are branches open on Friday? | answered / Branch Opening and Closing Time | answered / Branch Opening and Closing Time | WRONG/MISSING | FAIL | 13.7 |
-| 11 | Service | How can I rent a locker? | answered / Locker Service | answered / Locker Service | check by hand | PASS | 34.0 |
+| 1 | Deposit | What is the minimum deposit for a savings account? | answered / Deposit Accounts & Recurring Deposit Schemes | answered / Deposit Accounts & Recurring Deposit Schemes | ok | PASS | 54.3 |
+| 2 | Deposit | How does the DPS / recurring deposit scheme work? | answered / Deposit Accounts & Recurring Deposit Schemes | answered / Deposit Accounts & Recurring Deposit Schemes | check by hand | PASS | 76.6 |
+| 3 | Deposit | Tell me about the Hajj savings scheme | answered / Hajj Savings Scheme | answered / Hajj Savings Scheme | WRONG/MISSING | FAIL | 129.7 |
+| 4 | Loan | What documents do I need for a personal loan? | answered / Personal Loan | answered / Personal Loan | ok | PASS | 37.3 |
+| 5 | Loan | What is the maximum amount of a personal loan? | answered / Personal Loan | answered / Personal Loan | ok | PASS | 18.4 |
+| 6 | Loan | Who can get a Digital Nano Loan? | answered / Digital Nano Loan | answered / Digital Nano Loan | check by hand | PASS | 32.4 |
+| 7 | Loan | Is there a processing fee for the personal loan? | answered / Personal Loan | answered / Personal Loan | check by hand | PASS | 24.5 |
+| 8 | Service | How do I register for SMS banking? | answered / SMS Services | answered / SMS Services | ok | PASS | 0.0 |
+| 9 | Service | What is the credit card cash withdrawal limit? | answered / Credit Card Guideline|Card Services | answered / Card Services | check by hand | PASS | 20.7 |
+| 10 | Service | When are branches open on Friday? | answered / Branch Opening and Closing Time | answered / Branch Opening and Closing Time | WRONG/MISSING | FAIL | 36.3 |
+| 11 | Service | How can I rent a locker? | answered / Locker Service | answered / Locker Service | check by hand | PASS | 48.6 |
 | 12 | Location | ATM in Sylhet | location / Official branch / ATM list | location / Official branch / ATM list | check by hand | PASS | 0.0 |
 | 13 | Location | Where is the branch in Bogura? | location / Official branch / ATM list | location / Official branch / ATM list | check by hand | PASS | 0.0 |
 | 14 | Location | Gulshan branch address | location / Official branch / ATM list | location / Official branch / ATM list | check by hand | PASS | 0.0 |
@@ -32,3 +32,8 @@ Passed 19 of 21 (one row changed to FAIL after manual review, see notes).
 - **Tell me about the Hajj savings scheme.** The source page is in Bangla. The model translated it with errors ("Sonalika Bank", "Rs." instead of Sonali Bank and Tk). Possible fixes: a multilingual embedding model (bge-m3) and an English summary of the page, or showing the Bangla passage with the answer.
 
 Every answer shows its sources so a reader can check it. Rows marked "check by hand" have no automatic fact check yet; compare their answers in evaluation_results.csv with the source pages before quoting them in the report.
+
+Run on 16 Dec 2026 after adding the guides, e-Wallet/eSheba/agent banking documents and hybrid search.
+"How do I register for SMS banking?" is now answered by the SMS banking guide (source: SMS Services).
+The credit card question accepts either official source (Credit Card Guideline or Card Services page);
+both state the 50% cash withdrawal limit.

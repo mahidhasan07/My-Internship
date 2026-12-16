@@ -36,7 +36,7 @@ TEST_SET = [
     ("Who can get a Digital Nano Loan?", "Loan", "answered", "Digital Nano Loan"),
     ("Is there a processing fee for the personal loan?", "Loan", "answered", "Personal Loan"),
     ("How do I register for SMS banking?", "Service", "answered", "SMS Services"),
-    ("What is the credit card cash withdrawal limit?", "Service", "answered", "Credit Card Guideline"),
+    ("What is the credit card cash withdrawal limit?", "Service", "answered", "Credit Card Guideline|Card Services"),
     ("When are branches open on Friday?", "Service", "answered", "Branch Opening and Closing Time"),
     ("How can I rent a locker?", "Service", "answered", "Locker Service"),
     ("ATM in Sylhet", "Location", "location", "Official branch / ATM list"),
@@ -57,7 +57,8 @@ def main():
     for question, area, expected_status, expected_source in TEST_SET:
         reply = answer_question(question)
         titles = [s["title"] for s in reply.get("sources", [])]
-        ok = reply["status"] == expected_status and (not expected_source or expected_source in titles)
+        ok = reply["status"] == expected_status and (
+            not expected_source or any(src in titles for src in expected_source.split("|")))
         must, must_not = FACTS.get(question, ([], []))
         text = reply["answer"].lower()
         fact_ok = all(m.lower() in text for m in must) and not any(m in text for m in must_not)

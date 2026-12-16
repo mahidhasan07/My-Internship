@@ -1,7 +1,11 @@
 # Sonali Bank RAG chatbot (Python 3.10 - 3.12)
-streamlit>=1.35
-chromadb>=0.5
-pypdf>=4.0
-beautifulsoup4>=4.12
-requests>=2.31
-pytest>=8.0
+# Versions are pinned to ranges that were tested together.
+# tokenizers 1.0 removed enable_truncation, which chromadb's default embedding still calls.
+streamlit>=1.35,<2.0
+chromadb>=1.5,<1.6
+tokenizers>=0.20,<1.0
+onnxruntime>=1.17,<2.0
+pypdf>=4.0,<7.0
+beautifulsoup4>=4.12,<5.0
+requests>=2.31,<3.0
+pytest>=8.0,<10.0

@@ -38,6 +38,10 @@ How Phase 6 works, step by step: [docs/phase6_backend.md](docs/phase6_backend.md
    and builds the branch/ATM database and the ChromaDB knowledge base.
 4. Double-click **`run.bat`**. The chatbot opens at <http://localhost:8501>.
 
+If `setup.bat` ends with **SETUP FAILED**, read the line above it, fix that, and run `setup.bat` again.
+An error about `tokenizers` / `enable_truncation` means an old install picked up tokenizers 1.0;
+running `setup.bat` again installs the pinned version (below 1.0).
+
 A PC with less than 16 GB of RAM can use the smaller model: `ollama pull qwen2.5:3b`, then
 `set LLM_MODEL=qwen2.5:3b` before `run.bat`. All settings are in `config.py`.
 

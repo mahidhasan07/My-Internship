@@ -80,7 +80,7 @@ def test_bangla_question_gets_bangla_steps():
 
 def test_fact_questions_go_to_the_documents_not_a_guide():
     calls = []
-    answer_question("What is the minimum deposit for a savings account?", search=lambda q: calls.append(q) or [],
+    answer_question("What is the interest rate of the Sonali Deposit Scheme?", search=lambda q: calls.append(q) or [],
                     generate=never)
     assert calls
     assert guide_matcher.best_guide("ই-সেবা অ্যাপ দিয়ে কত একাউন্ট খোলা হয়েছে?") is None
@@ -94,8 +94,13 @@ def test_unknown_question_offers_did_you_mean_suggestions():
 
 
 def test_no_information_with_suggestions_asks_did_you_mean():
-    r = answer_question("cheque problem help me", search=no_search, generate=never)
+    r = answer_question("card thing", search=no_search, generate=never)
     assert r["status"] == "no_information" and "Did you mean" in r["answer"] and r["suggestions"]
+
+
+def test_close_question_gets_the_best_guess_guide():
+    r = answer_question("cheque problem help me", search=no_search, generate=never)
+    assert r["status"] == "answered" and r["guide_id"] == "cheque_book" and "best guess" in r["notice"]
 
 
 def test_broad_word_offers_topic_buttons():
@@ -110,8 +115,8 @@ def test_guides_can_be_switched_off():
 
 def test_passages_need_a_clear_match_when_no_model_is_available():
     weak = [{"chunk_id": "x", "text": "T\nsomething", "title": "T", "section": "", "url": "", "page": 1, "score": 0.31}]
-    r = answer_question("what is the weather today", search=lambda _: weak, generate=lambda *a: (_ for _ in ()).throw(
-        llm.LLMUnavailable("off")))
+    r = answer_question("what is the deposit weather today", search=lambda _: weak,
+                        generate=lambda *a: (_ for _ in ()).throw(llm.LLMUnavailable("off")))
     assert r["status"] == "no_information"
 
 

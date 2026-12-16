@@ -24,6 +24,12 @@ def load_forms(path=None) -> dict:
     return {f["id"]: f for f in json.loads((path or config.FORMS_FILE).read_text(encoding="utf-8"))}
 
 
+@lru_cache(maxsize=1)
+def load_min_balance() -> list[dict]:
+    """Minimum first deposit per account type (data/knowledge/min_balance.json, from the deposit page DEP-01)."""
+    return json.loads((config.KNOWLEDGE_DIR / "min_balance.json").read_text(encoding="utf-8"))
+
+
 def guide_by_id(guide_id):
     return next((g for g in load_guides() if g["id"] == guide_id), None)
 

@@ -64,9 +64,16 @@ def test_prompt_contains_rules_question_and_numbered_context():
 
 def test_no_retrieval_result_gives_fallback_without_calling_model():
     gen = model_says("should not be used")
-    r = ask("What is the weather in Paris?", search=search_empty, generate=gen)
+    r = ask("Car loan for a Tesla?", search=search_empty, generate=gen)
     assert r["status"] == "no_information" and r["sources"] == [] and gen.calls == []
     assert "contact" in r["answer"].lower()
+
+
+def test_off_topic_question_gets_a_friendly_reply():
+    gen = model_says("should not be used")
+    r = ask("What is the weather in Paris?", search=search_empty, generate=gen)
+    assert r["status"] == "answered" and r["route"] == "small_talk" and gen.calls == []
+    assert "ask me" in r["answer"]
 
 
 def test_model_says_not_in_context_becomes_fallback():
@@ -81,12 +88,12 @@ def test_empty_model_output_becomes_fallback():
 def test_model_unavailable_shows_passages_not_a_crash():
     r = ask("personal loan documents", generate=model_down)
     assert r["status"] == "passages" and "NID copy" in r["answer"] and r["sources"] and "not available" in r["notice"]
-    assert "Ollama" in r["notice"]
+    assert "Ollama" not in r["notice"]          # technical details stay in the server log
 
 
 def test_knowledge_base_missing_is_an_error_reply():
     r = ask("personal loan documents", search=search_broken)
-    assert r["status"] == "error" and "not built" in r["notice"]
+    assert r["status"] == "error" and "not built" not in r["notice"] and "unavailable" in r["notice"]
 
 
 def test_invented_figure_is_flagged():

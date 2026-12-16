@@ -69,5 +69,23 @@ def title_for(text: str) -> str:
 
 
 def history(state, turns) -> list[dict]:
-    """The last few turns, as the backend expects them."""
-    return [{"role": m["role"], "content": m["content"]} for m in current(state)["messages"]][-2 * turns:]
+    """The last few turns, as the backend expects them (with the guide shown, for "I'm stuck, what next?")."""
+    out = []
+    for m in current(state)["messages"]:
+        item = {"role": m["role"], "content": m["content"]}
+        if m.get("reply", {}).get("guide_id"):
+            item["guide_id"] = m["reply"]["guide_id"]
+        out.append(item)
+    return out[-2 * turns:]
+
+
+def export_text(state) -> str:
+    """The current chat as plain text, for the Save button."""
+    chat = current(state)
+    lines = [f"Sonali Bank AI Assistant - {chat['title']}", time.strftime("Saved %Y-%m-%d %H:%M"), ""]
+    for m in chat["messages"]:
+        lines.append(("You: " if m["role"] == "user" else "Assistant: ") + m["content"])
+        for s in (m.get("reply") or {}).get("sources") or []:
+            lines.append(f"   Source: {s.get('title', '')} {s.get('url', '')}".rstrip())
+        lines.append("")
+    return "\n".join(lines)

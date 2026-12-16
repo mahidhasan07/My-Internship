@@ -36,7 +36,9 @@ DISTRICT_ALIASES = {
 FILLER = set("""a an the in at on of near nearby nearest closest where wheres is are there any some me my i
 we you please find show list tell give want need looking for to which what how can get sonali bank
 bank's branch branches atm atms booth booths location locations address addresses office located
-area city district road near by around""".split())
+area city district road near by around live living lives stay staying reside home house from closest
+close im i'm am which whats what's nearby nearest shortest go should do does sonali's here there now currently
+want wants know show also please plz pls one ones situated suggest""".split())
 
 MAX_QUERY = 200
 
@@ -113,13 +115,45 @@ def _kind(text):
     return "any"
 
 
+_vocabulary = None
+
+
+def _place_vocabulary(con):
+    """Words that occur in branch/ATM names and addresses (for spelling help: "dhanmondhi" -> "dhanmondi")."""
+    global _vocabulary
+    if _vocabulary is None:
+        words = set()
+        for (text,) in con.execute("SELECT branch_name || ' ' || address FROM branches UNION ALL "
+                                   "SELECT atm_name || ' ' || COALESCE(related_branch, '') FROM atms"):
+            words.update(w for w in re.findall(r"[a-z]+", (text or "").lower()) if len(w) > 3)
+        _vocabulary = words
+    return _vocabulary
+
+
+def _useful_words(con, words):
+    """Keep the words that name a place ("i live in uttara" -> ["uttara"]); fix small typos in place names.
+    If no word matches anything, the words are returned unchanged (the search then says 'not found')."""
+    import difflib
+
+    vocabulary = _place_vocabulary(con)
+    useful = []
+    for w in words:
+        if any(v.startswith(w) for v in vocabulary) if len(w) >= 3 else w in vocabulary:
+            useful.append(w)
+        elif len(w) >= 5:
+            close = difflib.get_close_matches(w, vocabulary, n=1, cutoff=0.82)
+            if close:
+                useful.append(close[0])
+    return useful or words
+
+
 def _word_clause(columns, words):
     """Every keyword must appear at a word start in one of the columns."""
     sql, params = [], []
     for w in words:
         parts = []
         for col in columns:
-            parts.append(f"(' ' || lower({col}) LIKE ?)")
+            parts.append(f"(' ' || replace(replace(replace(lower({col}), ',', ' '), '-', ' '), '.', ' ') LIKE ?)")
             params.append(f"% {w}%")
         sql.append("(" + " OR ".join(parts) + ")")
     return " AND ".join(sql), params
@@ -152,7 +186,7 @@ def search_locations(text, limit=5, db_path=None) -> dict:
     try:
         with closing(_connect(db_path, read_only=True)) as con:
             district, rest = _find_district(text, _districts(con))
-            words = _keywords(rest)
+            words = _useful_words(con, _keywords(rest))
             kind = _kind(text)
             branches = atms = []
             total_b = total_a = 0

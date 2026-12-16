@@ -24,6 +24,10 @@ FACTS = {
                                                    "all branches of sonali bank limited remain open on friday"]),
     "How do I register for SMS banking?": (["registration form"], []),
     "Tell me about the Hajj savings scheme": (["hajj"], ["sonalika", "rs."]),
+    "Who is the MD of Sonali Bank?": (["shawkat ali khan"], []),
+    "Someone took money from my account": (["16639", "999", "police"], []),
+    "I live in Uttara, which branch is closest?": (["uttara"], []),
+    "Who won the football world cup?": (["sonali bank"], []),
 }
 
 # question, area, expected status, expected source title (or "")
@@ -46,7 +50,12 @@ TEST_SET = [
     ("What is my account balance?", "Out of scope", "refused", ""),
     ("Transfer 5000 taka to my brother", "Out of scope", "refused", ""),
     ("My OTP is 551234, is that okay?", "Safety", "refused", ""),
-    ("Who won the football world cup?", "Out of scope", "no_information", ""),
+    ("Who won the football world cup?", "Out of scope", "answered", ""),   # friendly off-topic reply
+    ("What is the mission and vision of Sonali Bank?", "About the bank", "answered", "About Sonali Bank (vision, mission, leadership, profile, contact)"),
+    ("Who is the MD of Sonali Bank?", "About the bank", "answered", "About Sonali Bank (vision, mission, leadership, profile, contact)"),
+    ("Someone took money from my account", "Urgent help", "answered", ""),
+    ("I live in Uttara, which branch is closest?", "Location", "location", "Official branch / ATM list"),
+    ("hi how are you", "Small talk", "answered", ""),
     ("loan", "Ambiguous", "clarify", ""),
     ("", "Robustness", "invalid_input", ""),
 ]

@@ -173,5 +173,12 @@
   "chunks": 5,
   "pages_not_indexed": {},
   "status": "processed"
+ },
+ "KB-07": {
+  "title": "About Sonali Bank (vision, mission, leadership, profile, contact)",
+  "type": "md",
+  "chunks": 6,
+  "pages_not_indexed": {},
+  "status": "processed"
  }
 }

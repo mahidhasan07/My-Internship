@@ -7,3 +7,15 @@ base = "light"
 
 [client]
 toolbarMode = "minimal"
+showErrorDetails = "none"      # visitors never see stack traces or file paths
+
+[server]
+enableXsrfProtection = true    # blocks cross-site request forgery
+enableCORS = true
+maxUploadSize = 1              # the app takes no uploads
+maxMessageSize = 50
+runOnSave = false
+fileWatcherType = "none"
+
+[runner]
+magicEnabled = false

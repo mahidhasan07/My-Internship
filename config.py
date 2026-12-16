@@ -61,3 +61,18 @@ SUGGEST_MIN_SCORE = float(_env("SUGGEST_MIN_SCORE", "0.30"))  # offer it as "Did
 
 OFFICIAL_CONTACT = ("Please contact your nearest Sonali Bank branch or the official website "
                     "(www.sonalibank.com.bd) for confirmed information.")
+
+# ----- Speed: answer cache ----------------------------------------------------------
+CACHE_TTL_SECONDS = int(_env("CACHE_TTL_SECONDS", str(6 * 3600)))   # repeated questions come from memory
+CACHE_MAX_ITEMS = int(_env("CACHE_MAX_ITEMS", "500"))
+
+# ----- Live lookup on the official website (only www.sonalibank.com.bd) -------------
+WEB_LOOKUP = _env("WEB_LOOKUP", "on").lower() not in ("off", "0", "false", "no")
+WEB_TIMEOUT_SECONDS = float(_env("WEB_TIMEOUT_SECONDS", "6"))
+WEB_CACHE_SECONDS = int(_env("WEB_CACHE_SECONDS", str(24 * 3600)))
+
+# ----- Security ---------------------------------------------------------------------
+RATE_LIMIT_QUESTIONS = int(_env("RATE_LIMIT_QUESTIONS", "15"))      # per visitor ...
+RATE_LIMIT_WINDOW_SECONDS = int(_env("RATE_LIMIT_WINDOW_SECONDS", "60"))  # ... in this many seconds
+SAFE_LINK_HOSTS = ("sonalibank.com.bd", "www.sonalibank.com.bd", "www.google.com", "google.com",
+                   "play.google.com", "apps.apple.com", "www.bb.org.bd")

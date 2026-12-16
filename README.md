@@ -6,6 +6,19 @@ Sonali e-Wallet, Sonali eSheba and agent banking** from the bank's own published
 forms to download**, shows **app pictures**, and finds **branches and ATMs** from the official list.
 It understands **English and Bangla**, fixes small spelling mistakes, and offers **"Did you mean ...?"**
 buttons when a question is unclear. Chats are kept in a sidebar like ChatGPT/Claude (New chat, recent chats).
+
+**New in round 3:**
+- **About the bank:** vision, mission, chairman, managing director, profile and helpline, from the official pages.
+- **Urgent help:** "someone took money from my account" or "my account was hacked" gets the call centre
+  (16639), 999, the nearest police station (map), the branch contacts and the Bangladesh Bank hotline (16236).
+- **Nearest branch from a sentence:** "I live in Uttara, which branch is closest?"
+- **"I'm stuck at this step, what next?"** shows the current and next step of the guide being followed.
+- **Always an answer:** Banglish and typos are fixed, the closest guide is shown as a best guess, small talk
+  gets a friendly reply, and when the documents have nothing the official website is checked live.
+- **Fast:** repeated questions come from an answer cache (memory).
+- **UI:** English/বাংলা switch, Save buttons (answer or whole chat), call buttons for phone numbers, a
+  branch/ATM finder that lists results while you type (D, Dh, ...), and a **Minimum balance** page.
+- **Security:** see [docs/SECURITY.md](docs/SECURITY.md).
 Built by **Md. Mahid Hasan Remon** (Member 5, RAG backend) during the internship at the Information Technology
 Division (Business IT), Sonali Bank PLC, CSC 4299, AIUB.
 
@@ -22,16 +35,19 @@ Division (Business IT), Sonali Bank PLC, CSC 4299, AIUB.
 | `Model/document_processor.py` | HTML/PDF text extraction, cleaning, chunking with source metadata | 3 |
 | `Model/vector_store.py` | Embeddings and ChromaDB index; `search_chunks()` | 4 |
 | `Model/keyword_search.py`, `Model/retriever.py` | BM25 keyword search, spelling correction, hybrid ranking | 4 |
-| `Model/guides.py`, `data/knowledge/` | 41 step-by-step guides, 17 forms, curated e-Wallet/eSheba/agent banking documents | 2, 6 |
+| `Model/guides.py`, `data/knowledge/` | 47 step-by-step guides, 17 forms, minimum balances, curated e-Wallet/eSheba/agent banking documents | 2, 6 |
 | `Model/llm.py` | Ollama (PC) or OpenAI-compatible API (online), or none; clear errors; health check | 5 |
 | `Model/bootstrap.py` | Builds the database and the index on first start | 10 |
 | `Controller/chatbot_controller.py` | **RAG backend: `answer_question()`** | **6** |
 | `Controller/safety.py`, `router.py`, `prompt_builder.py` | Answer rules, routing, system prompt | **6** |
 | `Controller/guide_matcher.py` | Matches how-to questions to guides; "Did you mean ...?" suggestions | **6** |
+| `Controller/intents.py` | Urgent fraud help, small talk, "I'm stuck, what next?", off-topic replies | **6** |
+| `Model/answer_cache.py`, `Model/web_lookup.py` | Answer cache; live lookup on www.sonalibank.com.bd only | **6** |
+| `View/branch_finder.py`, `View/formatting.py` | Type-ahead branch/ATM finder; call buttons, minimum balance cards | 7 |
 | `View/chat_view.py`, `View/chat_state.py`, `app.py` | Streamlit chat with New chat and recent chats, forms, pictures | 7 |
 | `Asset/css/style.css`, `Asset/forms/`, `Asset/images/` | Theme; official PDF forms; app screenshots and lists | 7 |
 | `Model/location_db.py` | Branch/ATM SQLite database and free-text search | 8 |
-| `tests/`, `scripts/evaluate.py` | 95 automated tests and the 21-question evaluation | 9 |
+| `tests/`, `scripts/evaluate.py` | 145 automated tests and the 26-question evaluation | 9 |
 | `data/` | Source register, downloaded official documents, chunks, branch/ATM CSVs | 2, 3, 8 |
 | `docs/` | Backend contract and evaluation results | 6, 9, 10 |
 | `legacy-php-site/` | The earlier PHP website with an intent-classifier chatbot | – |
@@ -84,8 +100,8 @@ streamlit run app.py
 ## Tests
 
 ```
-python -m pytest -q tests          # 95 tests; the language model is replaced by fakes
-python scripts\evaluate.py         # 21 real questions end to end with Qwen2.5 (Ollama must run)
+python -m pytest -q tests          # 145 tests; the language model is replaced by fakes
+python scripts\evaluate.py         # 26 real questions end to end with Qwen2.5 (Ollama must run)
 ```
 
 Results are written to `docs/evaluation_results.md` and `.csv`. Latest run with Qwen2.5:7B: 19 of 21 passed (failed cases explained there).

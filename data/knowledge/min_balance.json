@@ -1,0 +1,18 @@
+[
+ {"id": "savings", "name": "Savings Account", "name_bn": "সঞ্চয়ী হিসাব", "amount": "BDT 1,000", "label": "Minimum initial deposit",
+  "rows": [["Joint account", "Allowed"], ["e-KYC", "e-Sheba app or branch"], ["Who can open", "Individuals 18+, organisations"]]},
+ {"id": "current", "name": "Current Account", "name_bn": "চলতি হিসাব", "amount": "BDT 2,000 – 5,000", "label": "Minimum deposit",
+  "rows": [["Interest", "None (business account)"], ["Cheque book & debit card", "Yes"], ["Who can open", "Individuals 18+, businesses"]]},
+ {"id": "snd", "name": "Special Notice Deposit (SND)", "name_bn": "এসএনডি হিসাব", "amount": "BDT 2,000 – 5,000", "label": "Minimum initial deposit",
+  "rows": [["Interest", "Daily basis"], ["Withdrawal", "Advance notice needed"], ["Who can open", "Individuals, organisations"]]},
+ {"id": "daily_profit", "name": "Daily Profit Account", "name_bn": "ডেইলি প্রফিট হিসাব", "amount": "BDT 20,000", "label": "Minimum deposit & balance",
+  "rows": [["Interest", "5% p.a. on daily balance"], ["Below BDT 20,000", "No interest that month"], ["Who can open", "Bangladeshi individuals 18+"]]},
+ {"id": "school", "name": "School Banking Account", "name_bn": "স্কুল ব্যাংকিং হিসাব", "amount": "BDT 100", "label": "Minimum deposit",
+  "rows": [["Age", "6 to below 18 (guardian operates)"], ["Debit card & SMS", "Free"], ["Service charge", "None"]]},
+ {"id": "rd", "name": "Recurring Deposit (DPS / RD)", "name_bn": "মাসিক সঞ্চয় স্কিম", "amount": "From BDT 100 / month", "label": "Monthly instalment",
+  "rows": [["Sonali Deposit Scheme", "BDT 500 – 10,000"], ["Rural Deposit Scheme", "BDT 100 – 1,000"], ["Deposit dates", "1st – 12th of each month"]]},
+ {"id": "fdr", "name": "Fixed Deposit (FDR)", "name_bn": "স্থায়ী আমানত", "amount": "Tenure 3, 6, 12 months+", "label": "Tenure",
+  "rows": [["Loan against FDR", "Up to 90%"], ["Renewal", "Automatic option"], ["Service charge", "None"]]},
+ {"id": "pfc", "name": "Private Foreign Currency Account", "name_bn": "বৈদেশিক মুদ্রা হিসাব", "amount": "No minimum", "label": "Minimum balance",
+  "rows": [["Currencies", "USD, EUR, GBP, JPY"], ["Interest", "On balances above USD 1,000"], ["Who can open", "NRBs, foreigners, missions"]]}
+]

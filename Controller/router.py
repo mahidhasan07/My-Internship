@@ -12,10 +12,22 @@ _TIME = r"\b(open|opening|close|closing|time|times|hours?|holiday|friday|saturda
 _FOLLOW_UP = r"^(and|what about|how about|also|then|is it|does it|can i|what if)\b|\b(it|its|that|this|those|them)\b"
 
 
+_LIVE = r"\b(i live|i am living|i'm living|i stay|i am staying|i'm staying|my home|my house|my area|near me|nearby|nearest|closest|close to)\b"
+_BANK = r"\b(sonali|bank|branch|branches|atm|atms|booth)\b"
+_BN_PLACE = r"(শাখা|এটিএম|বুথ)"
+_BN_WHERE = r"(কোথায়|কাছে|কাছের|নিকট|নিকটস্থ|ঠিকানা)"
+
+
 def route(question: str) -> str:
     """'location' or 'documents'."""
     lower = question.lower()
-    if re.search(_PLACE, lower) and re.search(_WHERE, lower) and not re.search(_TIME, lower):
+    if re.search(_TIME, lower) or re.search(r"\b(hack\w*|fraud|stole\w*|took)\b", lower):
+        return "documents"
+    if re.search(_PLACE, lower) and re.search(_WHERE, lower):
+        return "location"
+    if re.search(_LIVE, lower) and re.search(_BANK, lower):     # "I live in Uttara, closest Sonali Bank?"
+        return "location"
+    if re.search(_BN_PLACE, question) and re.search(_BN_WHERE, question):
         return "location"
     return "documents"
 

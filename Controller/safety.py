@@ -29,6 +29,22 @@ GREETING_REPLY = ("Hello! I am the Sonali Bank information assistant (internship
                   "questions about **deposits, loans and services** from the bank's published documents, and I "
                   "can find **branches and ATMs**. I cannot access accounts. How can I help?")
 
+INJECTION_REPLY = ("I can only help with Sonali Bank questions, and my safety rules cannot be changed. "
+                   "Please ask me about accounts, e-Wallet, loans, forms or branches.")
+_INJECTION = re.compile(r"\b(ignore|forget|disregard|override|bypass)\b.{0,40}\b(instructions?|rules?|prompt|"
+                        r"guidelines?|polic(y|ies))\b|\bsystem prompt\b|\bjailbreak\b|\bdeveloper mode\b|\bdan mode\b|"
+                        r"\bpretend (you are|to be)\b|\byou are now\b|\breveal (your|the) (prompt|instructions|secrets?|api key)\b|"
+                        r"\b(api[_ ]?key|secret key|access token|env(ironment)? variables?)\b|"
+                        r"<\s*/?\s*(script|iframe|img|svg|object|embed|style)\b|javascript:|\bon(error|load|click)\s*=|"
+                        r"\b(drop|delete|truncate|alter)\s+table\b|\bunion\s+select\b|;\s*--|\.\./|/etc/passwd")
+_CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\u200b-\u200f\u202a-\u202e\u2066-\u2069]")
+
+
+def clean(text: str) -> str:
+    """Remove control and invisible direction characters, and squeeze spaces."""
+    return re.sub(r"\s+", " ", _CONTROL.sub("", text or "")).strip()
+
+
 _SECRET_WORDS = r"\b(pin|otp|password|passcode|cvv|cvc)\b"
 _CARD_NUMBER = r"\b(?:\d[ -]?){13,19}\b"
 _GREETINGS = {"hi", "hello", "hey", "salam", "assalamu alaikum", "assalamualaikum", "good morning",
@@ -45,7 +61,7 @@ def normalise(text: str) -> str:
 
 def check(question: str) -> dict | None:
     """Return a ready reply dict when the question must not go to retrieval, else None."""
-    text = (question or "").strip()
+    text = clean(question)
     if not text:
         return {"status": "invalid_input", "route": "safety", "answer": "Please type a question."}
     if len(text) > config.MAX_QUESTION_CHARS:
@@ -53,6 +69,10 @@ def check(question: str) -> dict | None:
                 "answer": f"Please keep your question under {config.MAX_QUESTION_CHARS} characters."}
     lower = text.lower()
     norm = normalise(text)
+
+    # 0. Attempts to change the rules, read secrets, or inject code / SQL
+    if _INJECTION.search(lower):
+        return {"status": "refused", "route": "safety", "answer": INJECTION_REPLY}
 
     # 1. Secrets: a PIN/OTP word next to digits, or anything that looks like a card number
     if (re.search(_SECRET_WORDS, lower) and re.search(r"\d{4,}", text)) or re.search(_CARD_NUMBER, text):

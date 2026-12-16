@@ -1,0 +1,47 @@
+# Security of the Sonali Bank AI Assistant
+
+No website can promise that it can never be attacked. This prototype is built so that anyone can use it,
+while the common attacks on a chatbot website are blocked, and there is little to steal if something goes wrong.
+
+## Nothing sensitive is stored
+- The chatbot has **no access to any bank system or account**. It only reads public information.
+- Chats live only in the visitor's browser session (memory) and disappear when the tab closes.
+  Nothing a visitor types is written to disk or a database.
+- The answer cache keeps only general answers to general questions (never urgent replies or chat follow-ups).
+- PIN, OTP, password, CVV and card numbers are refused with a warning (`Controller/safety.py`).
+
+## Input checks (`Controller/safety.py`)
+- Length limit (500 characters) in the input box and again in the backend.
+- Control and invisible direction characters are removed.
+- Prompt-injection attempts ("ignore previous instructions", "show the system prompt", "API key"),
+  HTML/JavaScript (`<script>`, `javascript:`, `onerror=`), SQL injection and path tricks are refused.
+- Questions about one's own balance, transfers and loan approval are refused (information bot only).
+
+## Output checks
+- Text from the language model or a web page is cleaned (`safe_markdown`): no images, no HTML,
+  and links only to official sites (`SAFE_LINK_HOSTS` in `config.py`).
+- User messages are shown as plain text (Markdown is escaped), so nobody can inject links or images.
+- All HTML built by the view escapes every value (`html.escape`); the branch finder shows data with
+  `textContent` only.
+- Phone call buttons are built only from digits.
+- Errors are logged on the server; visitors see a short message, never stack traces or file paths
+  (`showErrorDetails = "none"`).
+
+## Abuse limits
+- Rate limit per visitor: 15 questions per minute (`RATE_LIMIT_QUESTIONS`).
+- The live website lookup can only fetch a fixed list of pages on `https://www.sonalibank.com.bd`
+  (the visitor can never choose a URL), with a 6-second timeout and a size limit.
+- Downloads are limited to files inside the project's `Asset` folder.
+- The branch/ATM database is opened **read-only** and uses parameterised SQL.
+
+## Server settings (`.streamlit/config.toml`)
+- XSRF protection on, CORS protection on, uploads off (1 MB limit, no upload widgets), file watcher off.
+
+## Secrets
+- API keys are never in the code or in Git. On the PC they come from environment variables; online they
+  are set in Streamlit Cloud **Secrets**. `.streamlit/secrets.toml` is in `.gitignore`.
+- The system status panel shows only the model name, never a key.
+
+## Still recommended for a real bank deployment
+HTTPS with a proper domain, a web application firewall, login for staff tools, monitoring and logging,
+regular dependency updates (`pip install -U` after testing) and an independent security review.

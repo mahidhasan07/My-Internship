@@ -17,7 +17,7 @@ in on at for from by with and or but if then so can could should would will shal
 when where why please tell about give get want need know any some there their them they he she his her not no yes also
 just only than too very much many more most one all each other such own same into out up down over under again""".split())
 _ALIASES = [(r"\be[\s-]?wallet\b", "ewallet"), (r"\be[\s-]?sheba\b|\be[\s-]?seba\b|\be[\s-]?sheva\b", "esheba"),
-            (r"ই-ওয়ালেট|ই ওয়ালেট", "ইওয়ালেট"), (r"ই-সেবা|ই সেবা", "ইসেবা"), (r"\batm\b", "atm"), (r"\bcheck ?book\b", "cheque book")]
+            (r"ই-ওয়ালেট|ই ওয়ালেট", "ইওয়ালেট"), (r"ওটিপি", "otp"), (r"ই-সেবা|ই সেবা", "ইসেবা"), (r"\batm\b", "atm"), (r"\bcheck ?book\b", "cheque book")]
 
 
 def normalise(text: str) -> str:
@@ -38,6 +38,28 @@ def _stem(token: str) -> str:
 def tokens(text: str, keep_stopwords=False) -> list[str]:
     words = _TOKEN.findall(normalise(text))
     return [_stem(w) for w in words if keep_stopwords or w not in STOPWORDS]
+
+
+# Frequent misspellings and Banglish words (Bangla written in English letters) -> what they mean.
+COMMON_FIXES = {
+    "acc": "account", "a/c": "account", "acnt": "account", "accnt": "account", "accunt": "account",
+    "acount": "account", "akount": "account", "ekaunt": "account", "lon": "loan", "lone": "loan",
+    "brunch": "branch", "brach": "branch", "branc": "branch", "bransh": "branch", "shakha": "branch",
+    "chairmen": "chairman", "cheirman": "chairman", "minimun": "minimum", "minimam": "minimum",
+    "balence": "balance", "ballance": "balance", "deposite": "deposit", "diposit": "deposit",
+    "vission": "vision", "visson": "vision", "mision": "mission", "misson": "mission",
+    "kivabe": "how", "kibhabe": "how", "kemne": "how", "khulbo": "open", "khulte": "open", "khola": "open",
+    "lagbe": "need", "koto": "how much", "kothay": "where", "kotay": "where", "kache": "near",
+    "hacked": "hacked", "pasword": "password", "pasward": "password", "mobil": "mobile", "nombor": "number",
+    "hw": "how", "opn": "open", "bnk": "bank", "wat": "what", "wht": "what", "whr": "where", "te": "the",
+    "chq": "cheque", "cheq": "cheque", "plz": "please", "pls": "please",
+}
+
+
+# Everyday words that must never be "corrected" into document words ("live" -> "lives").
+KEEP = set("""live lives living stay home house near nearest closest close stuck next hack hacked hacker took took
+stole stolen someone money help hello thanks thank joke good fine okay sure what which where when mission vision
+chairman director chief team step steps after then cannot working work problem please also today""".split())
 
 
 class KeywordIndex:
@@ -61,10 +83,14 @@ class KeywordIndex:
         """Fix obvious typos ("acount", "chequebok") using words from the documents and guides."""
         out = []
         for word in re.findall(r"\S+", text):
-            bare = re.sub(r"[^\w-]", "", word.lower())
-            if (bare.isascii() and bare.isalpha() and len(bare) >= 4 and bare not in STOPWORDS
+            bare = re.sub(r"[^\w/-]", "", word.lower())
+            if bare in COMMON_FIXES:
+                out.append(COMMON_FIXES[bare])
+                continue
+            bare = bare.replace("/", "")
+            if (bare.isascii() and bare.isalpha() and len(bare) >= 4 and bare not in STOPWORDS and bare not in KEEP
                     and bare not in self.vocabulary):
-                match = difflib.get_close_matches(bare, self.vocabulary, n=1, cutoff=0.8)
+                match = difflib.get_close_matches(bare, self.vocabulary, n=1, cutoff=0.8 if len(bare) < 7 else 0.75)
                 if match:
                     word = word.lower().replace(bare, match[0])
             out.append(word)

@@ -21,14 +21,18 @@ Returns a dict (the contract the Streamlit view uses):
 
 The search, generate and location functions can be passed in, so tests can replace them.
 """
+import logging
 import re
 import time
+from urllib.parse import quote_plus, urlparse
 
 import config
-from Controller import guide_matcher, prompt_builder, router, safety
+from Controller import guide_matcher, intents, prompt_builder, router, safety
+from Model import answer_cache
 
 FALLBACK = (f"{prompt_builder.NO_INFO_PHRASE} {config.OFFICIAL_CONTACT}")
 PASSAGE_MIN_SCORE = 0.5   # without a language model, only clearly relevant text is shown
+BEST_GUESS_SCORE = 0.35   # nothing else answered: show the closest guide as a best guess
 RATE_WORDS = r"\b(rate|rates|interest|fee|fees|charge|charges|commission|vat|profit)\b"
 
 
@@ -55,77 +59,133 @@ def _default_locations(query):
     return search_locations(query)
 
 
-def answer_question(question, history=None, *, search=None, generate=None, find_locations=None,
-                    correct=None, guides=None) -> dict:
-    """guides: None = the catalogue in data/knowledge/guides.json; [] switches guides off (tests)."""
+def answer_question(question, history=None, *, lang=None, search=None, generate=None, find_locations=None,
+                    correct=None, guides=None, web=None, cache=None) -> dict:
+    """lang: "en" or "bn" (the language the user picked; a Bangla question is always answered in Bangla).
+    guides: None = the catalogue in data/knowledge/guides.json; [] switches guides off (tests).
+    web: live lookup on the official website (None = Model.web_lookup when enabled; False = off).
+    cache: repeated questions come from memory (default on, off when tests pass their own functions)."""
     started = time.perf_counter()
-    reply = _answer(question or "", history, search or _default_search, generate or _default_generate,
-                    find_locations or _default_locations, correct or _default_correct, guides)
-    reply.setdefault("sources", [])
-    reply.setdefault("suggestions", [])
-    reply.setdefault("category", router.category(question or ""))
+    question = safety.clean(question or "")
+    use_cache = cache if cache is not None else (search is None and generate is None and guides is None)
+    cacheable = use_cache and _cacheable(question, history)
+    reply = answer_cache.get(question, lang) if cacheable else None
+    if reply:
+        reply["cached"] = True
+    else:
+        reply = _answer(question, history, lang, search or _default_search, generate or _default_generate,
+                        find_locations or _default_locations, correct or _default_correct, guides,
+                        (_default_web if search is None else None) if web is None else (web or None))
+        reply.setdefault("sources", [])
+        reply.setdefault("suggestions", [])
+        reply.setdefault("category", router.category(question))
+        if cacheable:
+            answer_cache.put(question, lang, reply)
     reply["latency_ms"] = round((time.perf_counter() - started) * 1000, 1)
     return reply
 
 
-def _answer(question, history, search, generate, find_locations, correct, guides) -> dict:
+def _cacheable(question, history):
+    """Answers that depend on the chat (follow-ups, "I'm stuck") or are urgent are never cached."""
+    if intents.is_stuck(question) or intents.is_fraud(question):
+        return False
+    return router.retrieval_query(question, history) == question
+
+
+def _answer(question, history, lang, search, generate, find_locations, correct, guides, web) -> dict:
     use_guides = guides is None or len(guides) > 0
+    guide_list = guides if use_guides else []
+    bangla = guide_matcher.is_bangla(question) or lang == "bn"
+
     blocked = safety.check(question)
+    if blocked and blocked["status"] == "invalid_input":
+        return blocked
+    injection = blocked and blocked.get("answer") == safety.INJECTION_REPLY
+    # ---- Urgent: money taken / account hacked (before the refusal rules, which would block "my account") ----
+    if not injection and intents.is_fraud(question):
+        return intents.fraud_reply(question, bangla, find_locations)
+    if blocked and blocked["status"] == "refused":
+        return blocked
+    # ---- Greetings and chit-chat ----
+    chat = intents.small_talk(question, bangla)
+    if chat:
+        return chat
     if blocked:
         if blocked["status"] == "clarify" and use_guides:
-            bangla = guide_matcher.is_bangla(question)
             blocked["suggestions"] = (guide_matcher.topic_suggestions(question, bangla)
-                                      or guide_matcher.suggestions(question, guides))
+                                      or guide_matcher.suggestions(question, guides, bangla=bangla))
             if blocked["suggestions"]:
-                blocked["answer"] = ("Could you be a little more specific? Pick one of these, or type your "
+                blocked["answer"] = ("একটু নির্দিষ্ট করে বলবেন? নিচের একটি বেছে নিন, অথবা নিজের ভাষায় প্রশ্ন লিখুন।" if bangla else
+                                     "Could you be a little more specific? Pick one of these, or type your "
                                      "question in your own words.")
+        if blocked["status"] == "no_information" and web:   # e.g. Islami banking: try the live website
+            found = _web_answer(question, web, bangla)
+            if found:
+                return found
         return blocked
-    question = question.strip()
     fixed = correct(question) or question          # "acount" -> "account"
+    corrected = fixed if fixed.lower() != question.lower() else None
 
-    if router.route(fixed) == "location":
-        return _location_answer(fixed, find_locations)
+    # ---- "I'm stuck at this step, what next?" ----
+    if use_guides and intents.is_stuck(fixed):
+        stuck = intents.stuck_reply(fixed, history, bangla, guides)
+        if stuck:
+            return stuck
+
+    if router.route(question) == "location" or router.route(fixed) == "location":
+        return _location_answer(fixed, find_locations, bangla)
 
     # ---- 0. Step-by-step guides (how to open an account, change a mobile number, forms...) ----
     if use_guides:
         guide = guide_matcher.best_guide(fixed, guides)
         if guide:
-            reply = guide_matcher.render(guide, question)
+            reply = guide_matcher.render(guide, question, bangla=bangla)
             reply["sources"] = _guide_sources(guide)
-            if fixed.lower() != question.lower():
-                reply["corrected"] = fixed
+            if corrected:
+                reply["corrected"] = corrected
             return reply
 
     # ---- 1. Retrieve -------------------------------------------------------------
     query = router.retrieval_query(fixed, history)
     try:
         chunks = search(query)
-    except Exception as error:  # knowledge base missing or broken
+    except Exception:  # knowledge base missing or broken (details stay in the server log)
+        logging.exception("search failed")
+        found = _best_effort(fixed, guide_list, web, bangla)
+        if found:
+            return found
         return {"status": "error", "route": "documents",
                 "answer": "The knowledge base is not available right now, so I cannot answer safely.",
-                "notice": str(error)}
+                "notice": "Search is unavailable. Please try again in a moment."}
     if not chunks:
-        return _no_information(fixed, guides if use_guides else [])
+        return _best_effort(fixed, guide_list, web, bangla) or _no_information(fixed, guide_list, bangla)
 
     # ---- 2. Generate from the retrieved context only ---------------------------------
     context, used = prompt_builder.build_context(_unique(chunks))
+    user_prompt = prompt_builder.build_user_prompt(question if not corrected else f"{question} (meaning: {fixed})",
+                                                   context, bangla=bangla)
     try:
-        raw = generate(prompt_builder.SYSTEM_PROMPT, prompt_builder.build_user_prompt(question, context))
+        raw = generate(prompt_builder.SYSTEM_PROMPT, user_prompt)
     except Exception as error:  # no model reachable (Ollama off, no API key, timeout): show the documents
-        strong = [c for c in used if c.get("rank_score", c.get("score") or 0) >= PASSAGE_MIN_SCORE]
+        logging.info("language model unavailable: %s", error)
+        strong = [c for c in used if c.get("rank_score", c.get("score") or 0) >= PASSAGE_MIN_SCORE and _readable(c)]
         if not strong:
-            return _no_information(fixed, guides if use_guides else [])
+            return _best_effort(fixed, guide_list, web, bangla) or _no_information(fixed, guide_list, bangla)
         used = strong
-        return {"status": "passages", "route": "documents",
-                "answer": "Here is what the bank's documents say about this:\n\n" + _passages_markdown(used[:2]),
-                "sources": _sources(used[:2]), "notice": f"AI writing is not available ({error}), so the "
-                "matching text from the documents is shown.",
-                "suggestions": guide_matcher.suggestions(fixed, guides, min_score=0.45) if use_guides else []}
+        reply = {"status": "passages", "route": "documents",
+                 "answer": "Here is what the bank's documents say about this:\n\n" + _passages_markdown(used[:2]),
+                 "sources": _sources(used[:2]), "notice": "AI writing is not available right now, so the "
+                 "matching text from the documents is shown.",
+                 "suggestions": guide_matcher.suggestions(fixed, guides, min_score=0.45, bangla=bangla)
+                 if use_guides else []}
+        if corrected:
+            reply["corrected"] = corrected
+        return reply
 
     # ---- 3. Check the answer ------------------------------------------------------------
-    answer = _strip_no_info(raw or "")
+    answer = safe_markdown(_strip_no_info(raw or ""))
     if len(answer) < 25:  # empty, or the model said only that it has no information
-        return _no_information(fixed, guides if use_guides else [])
+        return _best_effort(fixed, guide_list, web, bangla) or _no_information(fixed, guide_list, bangla)
 
     cited = sorted({int(n) for n in re.findall(r"\[(\d+)\]", answer) if 0 < int(n) <= len(used)})
     sources = _sources([used[i - 1] for i in cited] if cited else used)
@@ -138,23 +198,81 @@ def _answer(question, history, search, generate, find_locations, correct, guides
         notices.append("Rates and charges change from time to time. Please confirm the current figure "
                        "with your branch.")
     reply = {"status": "answered", "route": "documents", "answer": answer, "sources": sources,
-             "suggestions": guide_matcher.suggestions(fixed, guides, limit=3, min_score=0.45) if use_guides else []}
-    if fixed.lower() != question.lower():
-        reply["corrected"] = fixed
+             "suggestions": guide_matcher.suggestions(fixed, guides, limit=3, min_score=0.45, bangla=bangla)
+             if use_guides else []}
+    if corrected:
+        reply["corrected"] = corrected
     if notices:
         reply["notice"] = " ".join(notices)
     return reply
 
 
+def _default_web(question):
+    from Model.web_lookup import lookup
+    return lookup(question)
+
+
+def _web_answer(question, web, bangla):
+    try:
+        found = web(question)
+    except Exception:
+        found = None
+    if not found or not found.get("answer"):
+        return None
+    intro = "অফিসিয়াল ওয়েবসাইট থেকে সংক্ষেপে:" if bangla else "From the official Sonali Bank website (live):"
+    return {"status": "answered", "route": "web", "answer": f"{intro}\n\n> {safe_markdown(found['answer'])}",
+            "sources": [{"title": "sonalibank.com.bd (live)", "section": found.get("title", ""), "url": found["url"],
+                         "page": None, "score": None}],
+            "notice": "Taken from the official website just now. Please confirm important details with your branch."}
+
+
+def _best_effort(question, guides, web, bangla):
+    """The documents had no answer. Try, in order: the live official website, the closest guide,
+    and a friendly reply for questions that are not about banking. None = show "Did you mean ...?"."""
+    if web and intents.BANK_WORDS.search(question.lower()):
+        found = _web_answer(question, web, bangla)
+        if found:
+            return found
+    if guides != []:
+        ranked = guide_matcher.rank(question, guides or None, limit=1)
+        if ranked and ranked[0][0] >= BEST_GUESS_SCORE:
+            reply = guide_matcher.render(ranked[0][1], question, bangla=bangla)
+            reply["sources"] = _guide_sources(ranked[0][1])
+            reply["notice"] = ("আপনার প্রশ্নের সবচেয়ে কাছের উত্তর এটি। ভুল হলে প্রশ্নটি অন্যভাবে লিখুন।" if bangla else
+                               "This is my best guess for your question. If it is not what you meant, please ask in "
+                               "another way.")
+            return reply
+    return intents.off_topic(question, bangla)
+
+
 # ------------------------------------------------------------------------------ helpers
-def _no_information(question, guides):
+def _no_information(question, guides, bangla=False):
     """Not in the documents: say so, and offer the closest topics as "Did you mean ...?"."""
-    options = guide_matcher.suggestions(question, guides) if guides != [] else []
+    options = guide_matcher.suggestions(question, guides or None, bangla=bangla) if guides != [] else []
     answer = FALLBACK
     if options:
-        answer = ("I couldn't find an exact answer to that in the Sonali Bank documents. "
+        answer = ("এ বিষয়ে সঠিক উত্তর খুঁজে পাইনি। আপনি কি এগুলোর কোনোটি জানতে চাচ্ছেন?" if bangla else
+                  "I couldn't find an exact answer to that in the Sonali Bank documents. "
                   "Did you mean one of these?")
+    elif bangla:
+        answer = ("দুঃখিত, এ বিষয়ে তথ্য পাইনি। নিশ্চিত তথ্যের জন্য নিকটস্থ শাখায় বা 16639 নম্বরে যোগাযোগ করুন।")
     return {"status": "no_information", "route": "documents", "answer": answer, "suggestions": options}
+
+
+_IMAGE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
+_LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)[^)]*\)")
+_TAG = re.compile(r"</?[a-zA-Z][^>]*>")
+
+
+def safe_markdown(text: str) -> str:
+    """Text from the language model or a web page: no images, no HTML, links only to official sites."""
+    text = _IMAGE.sub("", text or "")
+    text = _TAG.sub("", text)
+
+    def link(match):
+        host = (urlparse(match.group(2)).hostname or "").lower()
+        return match.group(0) if host in config.SAFE_LINK_HOSTS else match.group(1)
+    return _LINK.sub(link, text).strip()
 
 
 def _guide_sources(guide):
@@ -176,6 +294,14 @@ def _strip_no_info(text):
     Repeated citation markers ("[2][2]") are also tidied."""
     text = re.sub(r"(\[\d+\])(\s*\1)+", r"\1", text)
     return _NO_INFO.sub("", text).strip()
+
+
+_ORPHAN_MARK = re.compile(r"(?:^|[\s(/|])[\u0981-\u0983\u09be-\u09cc\u09cd\u25cc]")
+
+
+def _readable(chunk):
+    """Scanned Bangla PDFs sometimes extract as broken text (vowel signs without letters): don't show it."""
+    return len(_ORPHAN_MARK.findall(chunk.get("text", ""))) < 4
 
 
 def _unique(chunks):
@@ -217,7 +343,7 @@ def _unsupported_numbers(answer, context):
     return missing
 
 
-def _location_answer(question, find_locations):
+def _location_answer(question, find_locations, bangla=False):
     try:
         result = find_locations(question)
     except Exception as error:
@@ -237,8 +363,9 @@ def _location_answer(question, find_locations):
         lines.append(f"**Branches** (showing {len(branches)} of {result.get('total_branches', len(branches))}):")
         for b in branches:
             extra = "; ".join(x for x in (f"Routing: {b['routing_number']}" if b.get("routing_number") else "",
-                                           b.get("phone") or "") if x)
-            lines.append(f"- **{b['branch_name'].title()}**, {b['address']} ({b['district']})"
+                                           f"📞 {b['phone']}" if b.get("phone") else "") if x)
+            maps = "https://www.google.com/maps/search/" + quote_plus(f"Sonali Bank {b['branch_name']} {b['address']}")
+            lines.append(f"- **{b['branch_name'].title()}**, {b['address']} ({b['district']}) [map]({maps})"
                          + (f"  \n  {extra}" if extra else ""))
     if atms:
         if lines:

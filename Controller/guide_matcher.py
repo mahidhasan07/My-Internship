@@ -93,16 +93,21 @@ FACT_MIN_SCORE = 0.85
 
 
 def best_guide(question: str, guides=None):
-    ranked = rank(question, guides, limit=2)
-    needed = FACT_MIN_SCORE if FACT_QUESTION.search(normalise(question)) else config.GUIDE_MIN_SCORE
-    if not ranked or ranked[0][0] < needed:
+    ranked = rank(question, guides, limit=3)
+    if not ranked:
         return None
-    return ranked[0][1]
+    if FACT_QUESTION.search(normalise(question)):
+        # "How much do I need to open an account?" -> a fact guide (minimum balance) beats a how-to guide
+        for s, g in ranked:
+            if g.get("fact") and s >= config.GUIDE_MIN_SCORE:
+                return g
+        return ranked[0][1] if ranked[0][0] >= FACT_MIN_SCORE else None
+    return ranked[0][1] if ranked[0][0] >= config.GUIDE_MIN_SCORE else None
 
 
-def suggestions(question: str, guides=None, limit=4, exclude=(), min_score=None) -> list[str]:
+def suggestions(question: str, guides=None, limit=4, exclude=(), min_score=None, bangla=None) -> list[str]:
     """Example questions of the closest guides, for "Did you mean ...?" buttons."""
-    bangla = is_bangla(question)
+    bangla = is_bangla(question) if bangla is None else bangla
     min_score = config.SUGGEST_MIN_SCORE if min_score is None else min_score
     out = []
     for s, g in rank(question, guides, limit=limit + len(exclude)):
@@ -129,13 +134,31 @@ def _suggestion_text(guide, bangla):
     return guide["questions"][0] if guide.get("questions") else guide["title"]
 
 
-def render(guide: dict, question: str = "") -> dict:
-    """Turn a guide into the reply contract (answer markdown + forms, images, links, suggestions)."""
-    bangla = is_bangla(question)
+_ACCOUNT_WORDS = {"savings": ("saving", "savings", "সঞ্চয়ী"), "current": ("current", "চলতি"), "snd": ("snd", "notice"),
+                  "daily_profit": ("daily", "profit"), "school": ("school", "student", "স্কুল"),
+                  "rd": ("dps", "rd", "recurring", "monthly"), "fdr": ("fdr", "fixed"), "pfc": ("foreign", "dollar", "usd")}
+
+
+def _min_balance_lines(question, bangla):
+    rows = guide_store.load_min_balance()
+    text = (question or "").lower()
+    asked = [r for r in rows if any(w in text for w in _ACCOUNT_WORDS.get(r["id"], ()))]
+    lines = [f"**{(r['name_bn'] if bangla else r['name'])}: {r['amount']}** ({r['label'].lower()})" for r in asked]
+    header = "| হিসাব | সর্বনিম্ন |\n|---|---|" if bangla else "| Account | Minimum |\n|---|---|"
+    table = "\n".join(f"| {r['name_bn'] if bangla else r['name']} | {r['amount']} |" for r in rows)
+    return lines + [header + "\n" + table]
+
+
+def render(guide: dict, question: str = "", bangla=None) -> dict:
+    """Turn a guide into the reply contract (answer markdown + forms, images, links, suggestions).
+    bangla: None = decide from the question; True/False = the language the user picked."""
+    bangla = is_bangla(question) if bangla is None else bangla
     pick = (lambda key: guide.get(f"{key}_bn") or guide.get(key)) if bangla else guide.get
     lines = [f"### {pick('title')}"]
     if pick("intro"):
         lines.append(pick("intro"))
+    if guide.get("cards") == "min_balance":
+        lines.extend(_min_balance_lines(question, bangla))
     if pick("steps"):
         lines.append("\n".join(f"{i}. {step}" for i, step in enumerate(pick("steps"), start=1)))
     if pick("bullets"):
@@ -150,5 +173,5 @@ def render(guide: dict, question: str = "") -> dict:
               for name, caption in guide.get("images", [])]
     links = [{"label": label, "url": url} for label, url in guide.get("links", [])]
     return {"status": "answered", "route": "guide", "guide_id": guide["id"], "answer": "\n\n".join(lines),
-            "forms": forms, "images": images, "links": links,
+            "forms": forms, "images": images, "links": links, "cards": guide.get("cards"),
             "suggestions": related_suggestions(guide, bangla)}

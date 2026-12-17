@@ -25,7 +25,7 @@ BROAD_REPLY = ("Could you be a little more specific? For example:\n"
                "- *How do I register for SMS banking?*\n"
                "- *ATM in Sylhet* or *branch in Bogura*")
 
-GREETING_REPLY = ("Hello! I am the Sonali Bank information assistant (internship prototype). I answer general "
+GREETING_REPLY = ("Hello! I am SARA, the Sonali Bank information assistant (internship prototype). I answer general "
                   "questions about **deposits, loans and services** from the bank's published documents, and I "
                   "can find **branches and ATMs**. I cannot access accounts. How can I help?")
 
@@ -50,8 +50,7 @@ _CARD_NUMBER = r"\b(?:\d[ -]?){13,19}\b"
 _GREETINGS = {"hi", "hello", "hey", "salam", "assalamu alaikum", "assalamualaikum", "good morning",
               "good afternoon", "good evening", "thanks", "thank you", "who are you", "what can you do"}
 _BROAD = {"loan", "loans", "deposit", "deposits", "service", "services", "account", "accounts", "bank",
-          "banking", "info", "information", "help", "card", "cards", "tell me everything", "everything",
-          "tell me about sonali bank", "sonali bank"}
+          "banking", "info", "information", "help", "card", "cards", "tell me everything", "everything"}
 _QUESTION_START = r"^(how|can|could|where|what are the|what is the process|is it possible|do i need|which)\b"
 
 

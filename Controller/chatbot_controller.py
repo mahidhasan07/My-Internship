@@ -28,7 +28,7 @@ from urllib.parse import quote_plus, urlparse
 
 import config
 from Controller import guide_matcher, intents, prompt_builder, router, safety
-from Model import answer_cache
+from Model import answer_cache, learned_memory
 
 FALLBACK = (f"{prompt_builder.NO_INFO_PHRASE} {config.OFFICIAL_CONTACT}")
 PASSAGE_MIN_SCORE = 0.5   # without a language model, only clearly relevant text is shown
@@ -60,11 +60,14 @@ def _default_locations(query):
 
 
 def answer_question(question, history=None, *, lang=None, search=None, generate=None, find_locations=None,
-                    correct=None, guides=None, web=None, cache=None) -> dict:
+                    correct=None, guides=None, web=None, cache=None, learned_from=None) -> dict:
     """lang: "en" or "bn" (the language the user picked; a Bangla question is always answered in Bangla).
     guides: None = the catalogue in data/knowledge/guides.json; [] switches guides off (tests).
     web: live lookup on the official website (None = Model.web_lookup when enabled; False = off).
-    cache: repeated questions come from memory (default on, off when tests pass their own functions)."""
+    cache: repeated questions come from memory, and good answers are shared with later users through
+           the learning memory (default on, off when tests pass their own functions).
+    learned_from: the unclear question the user asked just before picking this one from "Did you mean";
+           SARA remembers the link so the next user who asks it that way is answered directly."""
     started = time.perf_counter()
     question = safety.clean(question or "")
     use_cache = cache if cache is not None else (search is None and generate is None and guides is None)
@@ -75,12 +78,17 @@ def answer_question(question, history=None, *, lang=None, search=None, generate=
     else:
         reply = _answer(question, history, lang, search or _default_search, generate or _default_generate,
                         find_locations or _default_locations, correct or _default_correct, guides,
-                        (_default_web if search is None else None) if web is None else (web or None))
+                        (_default_web if search is None else None) if web is None else (web or None),
+                        learning=use_cache)
         reply.setdefault("sources", [])
         reply.setdefault("suggestions", [])
         reply.setdefault("category", router.category(question))
         if cacheable:
             answer_cache.put(question, lang, reply)
+            if not reply.get("learned"):
+                learned_memory.remember(question, reply)
+    if use_cache and learned_from and reply.get("status") in ("answered", "location"):
+        learned_memory.learn_alias(learned_from, question)
     reply["latency_ms"] = round((time.perf_counter() - started) * 1000, 1)
     return reply
 
@@ -92,7 +100,7 @@ def _cacheable(question, history):
     return router.retrieval_query(question, history) == question
 
 
-def _answer(question, history, lang, search, generate, find_locations, correct, guides, web) -> dict:
+def _answer(question, history, lang, search, generate, find_locations, correct, guides, web, learning=False) -> dict:
     use_guides = guides is None or len(guides) > 0
     guide_list = guides if use_guides else []
     bangla = guide_matcher.is_bangla(question) or lang == "bn"
@@ -145,8 +153,26 @@ def _answer(question, history, lang, search, generate, find_locations, correct, 
                 reply["corrected"] = corrected
             return reply
 
+    # ---- 0b. Shared learning memory: what earlier users asked and were satisfied with ----
+    if learning and router.retrieval_query(fixed, history) == fixed:
+        meant = learned_memory.alias(question) or learned_memory.alias(fixed)
+        if meant and meant != question:
+            reply = _answer(meant, history, lang, search, generate, find_locations, correct, guides, web, False)
+            if reply.get("status") in ("answered", "location"):
+                reply["corrected"] = meant
+                reply["learned"] = True
+                return reply
+        remembered = learned_memory.recall(fixed)
+        if remembered:
+            remembered["learned"] = True
+            return remembered
+
     # ---- 1. Retrieve -------------------------------------------------------------
     query = router.retrieval_query(fixed, history)
+    # "Sonali Bank" is in every document: searching for it makes weak matches look strong.
+    trimmed = re.sub(r"\b(of|from|in|at|by)?\s*sonali\s+bank('?s)?(\s+plc)?\b|সোনালী\s*ব্যাংকের?", " ", query, flags=re.I)
+    if len(re.findall(r"\w{3,}", trimmed)) >= 1:
+        query = " ".join(trimmed.split())
     try:
         chunks = search(query)
     except Exception:  # knowledge base missing or broken (details stay in the server log)
@@ -158,6 +184,9 @@ def _answer(question, history, lang, search, generate, find_locations, correct, 
                 "answer": "The knowledge base is not available right now, so I cannot answer safely.",
                 "notice": "Search is unavailable. Please try again in a moment."}
     if not chunks:
+        return _best_effort(fixed, guide_list, web, bangla) or _no_information(fixed, guide_list, bangla)
+    # A weak match would only make the model slow and vague: answer at once in another way instead.
+    if max(c.get("rank_score", c.get("score") or 0) for c in chunks) < config.LLM_MIN_RANK:
         return _best_effort(fixed, guide_list, web, bangla) or _no_information(fixed, guide_list, bangla)
 
     # ---- 2. Generate from the retrieved context only ---------------------------------
@@ -233,8 +262,9 @@ def _best_effort(question, guides, web, bangla):
         found = _web_answer(question, web, bangla)
         if found:
             return found
-    if guides != []:
-        ranked = guide_matcher.rank(question, guides or None, limit=1)
+    topic = re.sub(r"\b(sonali|bank|banks|plc|sbl|limited)\b|সোনালী|ব্যাংক", " ", question, flags=re.I).strip()
+    if guides != [] and len(topic.split()) >= 1 and re.search(r"\w{3,}", topic):
+        ranked = guide_matcher.rank(topic, guides or None, limit=1)
         if ranked and ranked[0][0] >= BEST_GUESS_SCORE:
             reply = guide_matcher.render(ranked[0][1], question, bangla=bangla)
             reply["sources"] = _guide_sources(ranked[0][1])

@@ -49,18 +49,18 @@ LLM_API_MODEL = _env("LLM_API_MODEL", "openai/gpt-oss-120b")   # a Groq producti
 OLLAMA_URL = _env("OLLAMA_URL", "http://localhost:11434")
 LLM_MODEL = _env("LLM_MODEL", "qwen2.5:7b")       # use qwen2.5:3b on a PC with less than 16 GB RAM
 LLM_TEMPERATURE = float(_env("LLM_TEMPERATURE", "0"))
-LLM_TIMEOUT_SECONDS = int(_env("LLM_TIMEOUT_SECONDS", "300"))
-LLM_MAX_TOKENS = int(_env("LLM_MAX_TOKENS", "400"))
+LLM_TIMEOUT_SECONDS = int(_env("LLM_TIMEOUT_SECONDS", "60"))   # never keep a user waiting minutes
+LLM_MAX_TOKENS = int(_env("LLM_MAX_TOKENS", "300"))
 
 # ----- Phase 6: answer rules ---------------------------------------------------------
 MAX_QUESTION_CHARS = 500
-MAX_CONTEXT_CHARS = 6000          # context passed to the model (keeps 7B models fast)
+MAX_CONTEXT_CHARS = 4000          # context passed to the model (keeps 7B models fast)
 HISTORY_TURNS = 2                 # earlier turns used to understand follow-up questions
 GUIDE_MIN_SCORE = float(_env("GUIDE_MIN_SCORE", "0.60"))      # show a step-by-step guide directly
 SUGGEST_MIN_SCORE = float(_env("SUGGEST_MIN_SCORE", "0.30"))  # offer it as "Did you mean ...?"
 
-OFFICIAL_CONTACT = ("Please contact your nearest Sonali Bank branch or the official website "
-                    "(www.sonalibank.com.bd) for confirmed information.")
+OFFICIAL_CONTACT = ("Please call the Sonali Bank call centre at 16639, visit your nearest branch, or see "
+                    "www.sonalibank.com.bd for confirmed information.")
 
 # ----- Speed: answer cache ----------------------------------------------------------
 CACHE_TTL_SECONDS = int(_env("CACHE_TTL_SECONDS", str(6 * 3600)))   # repeated questions come from memory
@@ -76,3 +76,16 @@ RATE_LIMIT_QUESTIONS = int(_env("RATE_LIMIT_QUESTIONS", "15"))      # per visito
 RATE_LIMIT_WINDOW_SECONDS = int(_env("RATE_LIMIT_WINDOW_SECONDS", "60"))  # ... in this many seconds
 SAFE_LINK_HOSTS = ("sonalibank.com.bd", "www.sonalibank.com.bd", "www.google.com", "google.com",
                    "play.google.com", "apps.apple.com", "www.bb.org.bd")
+
+# ----- Accuracy and speed ---------------------------------------------------------------
+# The language model is only asked when the documents clearly match (hybrid rank score); otherwise
+# SARA answers at once from a guide, the shared memory or the official website, or asks "Did you mean".
+LLM_MIN_RANK = float(_env("LLM_MIN_RANK", "0.65"))
+LEARNING = _env("LEARNING", "on").lower() not in ("off", "0", "false", "no")
+LEARNED_DB = Path(_env("LEARNED_DB", ROOT / "storage" / "learned.db"))
+
+# ----- Uploads (kept in the browser session only, never written to disk) ---------------------
+UPLOAD_MAX_MB = int(_env("UPLOAD_MAX_MB", "10"))
+UPLOAD_TYPES = ["pdf", "docx", "txt", "csv", "png", "jpg", "jpeg", "webp"]
+IDLE_WARN_SECONDS = int(_env("IDLE_WARN_SECONDS", str(8 * 60)))
+IDLE_LOGOUT_SECONDS = int(_env("IDLE_LOGOUT_SECONDS", str(10 * 60)))

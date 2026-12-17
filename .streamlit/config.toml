@@ -2,7 +2,7 @@
 gatherUsageStats = false
 
 [theme]
-primaryColor = "#0b6b3a"
+primaryColor = "#0b3d91"
 base = "light"
 
 [client]
@@ -12,7 +12,7 @@ showErrorDetails = "none"      # visitors never see stack traces or file paths
 [server]
 enableXsrfProtection = true    # blocks cross-site request forgery
 enableCORS = true
-maxUploadSize = 1              # the app takes no uploads
+maxUploadSize = 10             # attachments (checked in Model/uploads.py)
 maxMessageSize = 50
 runOnSave = false
 fileWatcherType = "none"

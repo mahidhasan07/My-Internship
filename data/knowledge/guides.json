@@ -1388,7 +1388,11 @@
    "I forgot my e-wallet PIN",
    "e wallet locked",
    "change phone for e-wallet",
-   "ই-ওয়ালেট পিন ভুলে গেছি"
+   "ই-ওয়ালেট পিন ভুলে গেছি",
+   "I forgot my e-wallet password, how can I log in?",
+   "forgot e wallet password",
+   "reset e-wallet password",
+   "ই-ওয়ালেটের পাসওয়ার্ড ভুলে গেছি"
   ],
   "keywords": [
    "forgot pin",
@@ -1398,7 +1402,13 @@
    "device change",
    "new phone",
    "পিন রিসেট",
-   "লক"
+   "লক",
+   "forgot password",
+   "forget password",
+   "password reset",
+   "reset password",
+   "forgot pin",
+   "পাসওয়ার্ড ভুলে"
   ],
   "steps": [
    "Download the **Customer Service Application** form below (English or Bangla), or collect it at your branch.",
@@ -2088,6 +2098,129 @@
   "related": [
    "open_account_branch",
    "esheba_open_account"
+  ]
+ },
+ {
+  "id": "personal_loan",
+  "title": "Personal loan: amount, eligibility and documents",
+  "title_bn": "পার্সোনাল লোন: পরিমাণ, যোগ্যতা ও কাগজপত্র",
+  "questions": [
+   "What documents do I need for a personal loan?",
+   "personal loan documents",
+   "how much personal loan can I get",
+   "who can get a personal loan",
+   "personal loan eligibility",
+   "পার্সোনাল লোনের জন্য কি কি কাগজ লাগে",
+   "ব্যক্তিগত ঋণ"
+  ],
+  "keywords": [
+   "personal loan",
+   "any purpose loan",
+   "পার্সোনাল লোন",
+   "ব্যক্তিগত ঋণ"
+  ],
+  "fact": true,
+  "intro": "**BDT 1 lakh to 20 lakh**, repaid over **12 to 60 months**, with no collateral (a personal guarantee is needed) and **no processing fee** from the bank.",
+  "bullets": [
+   "**Who can apply:** permanent officers/employees of government, semi-government and autonomous bodies, state-owned banks and insurers, universities, research institutes, recognised NGOs and international organisations; usually at least 5 years of service.",
+   "**Your documents:** 2 passport-size photos, National ID (NID) copy, e-TIN certificate, office ID copy, latest salary certificate, CPF/GPF statement (if any), last 3 months' bank statement, 2 cheque leaves.",
+   "**Guarantor's documents:** 1 photo, NID, e-TIN and office ID copies, latest salary certificate, last 3 months' bank statement.",
+   "**Charges:** stamp, CIB and NID verification charges may apply."
+  ],
+  "note": "The branch decides after credit scoring; please confirm details at your branch.",
+  "links": [
+   [
+    "Personal loan page",
+    "https://www.sonalibank.com.bd/loan-and-advances/personal-loan.php"
+   ]
+  ],
+  "source": "LOAN-01",
+  "related": [
+   "open_account_branch",
+   "contact_helpline"
+  ]
+ },
+ {
+  "id": "dps_rd",
+  "title": "DPS / recurring deposit (RD) schemes",
+  "title_bn": "ডিপিএস / মাসিক সঞ্চয় স্কিম",
+  "questions": [
+   "How does the DPS / recurring deposit scheme work?",
+   "how does dps work",
+   "DPS rules",
+   "recurring deposit scheme",
+   "monthly savings scheme",
+   "RD scheme interest rate",
+   "dps interest rate",
+   "ডিপিএস কিভাবে কাজ করে",
+   "মাসিক সঞ্চয় স্কিম"
+  ],
+  "keywords": [
+   "dps",
+   "recurring deposit",
+   "rd scheme",
+   "rd account",
+   "monthly savings scheme",
+   "sonali deposit scheme",
+   "ডিপিএস",
+   "মাসিক সঞ্চয়"
+  ],
+  "fact": true,
+  "intro": "A DPS (recurring deposit) is a **monthly savings scheme**: you pay a fixed instalment every month and get the total with interest at maturity.",
+  "bullets": [
+   "**Who can open:** any Bangladeshi national aged 18 or above; individual or joint accounts.",
+   "**When to pay:** the monthly instalment must be deposited between the **1st and 12th** of each month.",
+   "**Loan facility:** up to **90%** of the amount you have deposited, as per bank rules.",
+   "**Example schemes:** Sonali Deposit Scheme 6.50% (compounded), Tk 500 to 10,000 a month for 5 years; Education and Medical Deposit Schemes 6.50%, 10 years; Rural Deposit Scheme 6.50% (simple), Tk 100 to 1,000 a month, 7 years.",
+   "**Documents:** NID / smart card / passport / driving licence copy, 2 passport-size photos attested by the introducer, 1 nominee photo attested by you.",
+   "**Charges:** no service charge for opening or keeping an RD account; free online transactions and SMS alerts."
+  ],
+  "note": "Interest rates can change under Bangladesh Bank and Sonali Bank policy; please confirm the current rate at your branch.",
+  "links": [
+   [
+    "Deposit schemes page",
+    "https://www.sonalibank.com.bd/"
+   ]
+  ],
+  "source": "DEP-01",
+  "related": [
+   "open_account_branch",
+   "contact_helpline"
+  ]
+ },
+ {
+  "id": "hajj_savings",
+  "title": "Hajj savings scheme",
+  "title_bn": "হজ্জ সঞ্চয় প্রকল্প",
+  "questions": [
+   "Tell me about the Hajj savings scheme",
+   "hajj savings scheme",
+   "hajj deposit scheme",
+   "how to save for hajj",
+   "hajj account",
+   "হজ্জ সঞ্চয় প্রকল্প",
+   "হজ্জ এর জন্য সঞ্চয়"
+  ],
+  "keywords": [
+   "hajj",
+   "haj",
+   "হজ্জ",
+   "হজ"
+  ],
+  "fact": true,
+  "intro": "Sonali Bank's **Mudaraba Hajj Savings Scheme** helps you save monthly so you can pay for Hajj later.",
+  "bullets": [
+   "**Account type:** opened in a single person's name only (no joint accounts).",
+   "**Saving period:** you choose a term from **1 to 25 years**; the longer the term, the smaller the monthly instalment.",
+   "**Monthly instalment:** set from the bank's instalment table based on the estimated Hajj cost and your chosen term (for example, around Tk 1,000 to 1,100 a month over 25 years in the published table).",
+   "**Profit:** paid on the Mudaraba (Islamic profit-sharing) basis."
+  ],
+  "note": "The instalment table in our documents is from 2014 to 2016, so today's amounts will be different. Please ask your branch for the current table.",
+  "links": [],
+  "source": "DEP-02",
+  "related": [
+   "dps_rd",
+   "contact_helpline"
   ]
  }
 ]

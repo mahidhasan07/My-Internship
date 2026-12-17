@@ -1,10 +1,14 @@
-"""Phase 7: Streamlit chat interface. It only displays; all logic is in Controller.answer_question.
+"""Phase 7: SARA (Sonali Automated Response Assistant), the Streamlit chat interface.
+It only displays; all answering logic is in Controller.answer_question.
 
-Header: English / বাংলা switch and the Chat / Minimum balance pages.
-Sidebar: New chat, branch & ATM finder (results while typing), recent chats (like ChatGPT/Claude),
+Login: the user gives a name and how SARA should address them (nothing is stored; logging out, or 10
+minutes without activity, clears everything).
+Header: SARA logo, English / বাংলা switch, Chat / Minimum balance pages.
+Sidebar: the user, New chat, branch & ATM finder (results while typing), My files, recent chats,
 Save chat, example questions and system status.
-Answers can show numbered steps, downloadable official PDF forms, pictures, links, call buttons,
-sources, a Save button and "Did you mean ...?" buttons.
+Message box: file upload (+), voice typing (mic) and voice chat (wave) like ChatGPT, Gemini or Claude.
+Answers can show steps, forms, pictures, links and call buttons; warnings and sources are behind a
+"!" button; "Did you mean ...?" buttons teach SARA what users mean.
 """
 import html
 import time
@@ -14,8 +18,12 @@ import streamlit as st
 
 import config
 from Controller import answer_question
+from Controller.file_answers import answer_about_files
+from Controller.guide_matcher import is_bangla
+from Model.uploads import UploadRejected, read_upload
 from View import branch_finder, chat_state
-from View.formatting import call_buttons_html, min_balance_cards_html, plain
+from View.client_extras import extras_html
+from View.formatting import call_buttons_html, min_balance_cards_html, plain, speech_text
 
 EXAMPLES = {
     "📱 Apps: e-Wallet & eSheba": ["How do I open an account online?", "What is Sonali e-Wallet?", "How do I send money with e-Wallet?",
@@ -95,16 +103,55 @@ def _lang():
 def _t(key):
     return TEXT[_lang()][key]
 
-STATUS_LABEL = {"answered": "Answer", "passages": "From documents (AI writing off)", "location": "Location search",
+TEXT["en"].update({
+    "login_title": "Welcome to SARA", "login_sub": "Sonali Automated Response Assistant · Your banking help",
+    "name": "Your name", "name_ph": "e.g. Mahid Hasan", "address": "How should SARA address you?",
+    "sir": "Sir (👨‍💼)", "madam": "Madam (👩‍💼)", "plain": "Just my name (🧑‍💼)", "start": "Start chatting",
+    "bad_name": "Please type your name (letters only, 2 to 40 characters).",
+    "login_note": "SARA keeps nothing about you: your name, chats and files disappear when you log out or "
+                  "after 10 minutes without activity.",
+    "logout": "Log out", "logged_out_idle": "You were logged out after 10 minutes without activity. Your chats "
+                                            "and files were removed.", "logged_out": "You have logged out. Everything was cleared.",
+    "files": "🗂️ My files", "no_files": "Files and photos you attach appear here until you log out.",
+    "info": "Warnings and sources", "intro": "Hi {first}, this is **SARA**, your Sonali Bank assistant. How can I help "
+                                             "you today{title}?",
+    "morning": "Good Morning", "afternoon": "Good Afternoon", "evening": "Good Evening", "night": "Good Night",
+    "wait": ["I'm looking for your answer…", "Please wait a bit, I'm almost there…", "Thanks for waiting!"],
+    "learned": "🧠 answered from SARA's memory", "file_err": "Some files were not accepted:",
+})
+TEXT["bn"].update({
+    "login_title": "সারা-তে স্বাগতম", "login_sub": "সোনালী অটোমেটেড রেসপন্স অ্যাসিস্ট্যান্ট · স্মার্ট ব্যাংকিং সহকারী",
+    "name": "আপনার নাম", "name_ph": "যেমন: মাহিদ হাসান", "address": "সারা আপনাকে কীভাবে সম্বোধন করবে?",
+    "sir": "স্যার (👨‍💼)", "madam": "ম্যাডাম (👩‍💼)", "plain": "শুধু নাম (🧑‍💼)", "start": "চ্যাট শুরু করুন",
+    "bad_name": "অনুগ্রহ করে আপনার নাম লিখুন (২ থেকে ৪০ অক্ষর)।",
+    "login_note": "সারা আপনার কিছুই সংরক্ষণ করে না: লগ আউট করলে বা ১০ মিনিট নিষ্ক্রিয় থাকলে নাম, চ্যাট ও ফাইল মুছে যায়।",
+    "logout": "লগ আউট", "logged_out_idle": "১০ মিনিট কোনো কাজ না হওয়ায় আপনাকে লগ আউট করা হয়েছে। চ্যাট ও ফাইল মুছে ফেলা হয়েছে।",
+    "logged_out": "আপনি লগ আউট করেছেন। সব তথ্য মুছে ফেলা হয়েছে।",
+    "files": "🗂️ আমার ফাইল", "no_files": "সংযুক্ত ফাইল ও ছবি লগ আউট পর্যন্ত এখানে থাকবে।",
+    "info": "সতর্কতা ও সূত্র", "intro": "হাই {first}, আমি **সারা**, আপনার সোনালী ব্যাংক সহকারী। আজ আপনাকে কীভাবে "
+                                         "সাহায্য করতে পারি{title}?",
+    "morning": "শুভ সকাল", "afternoon": "শুভ অপরাহ্ন", "evening": "শুভ সন্ধ্যা", "night": "শুভ রাত্রি",
+    "wait": ["আপনার উত্তর খুঁজছি…", "একটু অপেক্ষা করুন, প্রায় হয়ে গেছে…", "অপেক্ষার জন্য ধন্যবাদ!"],
+    "learned": "🧠 সারার মেমরি থেকে", "file_err": "কিছু ফাইল গ্রহণ করা যায়নি:",
+})
+STATUS_LABEL = {"answered": "Answer", "passages": "From bank documents", "location": "Location search",
                 "no_information": "Not in documents", "refused": "Safety rule", "clarify": "Needs detail",
                 "invalid_input": "Input check", "error": "Error"}
-ROUTE_LABEL = {"guide": "Step-by-step guide", "documents": "From bank documents", "location": "Branch/ATM list"}
+ROUTE_LABEL = {"guide": "Step-by-step guide", "documents": "From bank documents", "location": "Branch/ATM list",
+               "web": "Official website (live)", "files": "From your file", "emergency": "Urgent help",
+               "small_talk": "SARA"}
+SARA_AVATAR = str(config.ROOT / "Asset" / "images" / "sara_avatar.png")
+SARA_LOGO = str(config.ROOT / "Asset" / "images" / "sara_logo.png")
+USER_AVATAR = {"sir": "👨‍💼", "madam": "👩‍💼", "plain": "🧑‍💼"}
+MAX_SESSION_FILES = 20
 
 
 # ------------------------------------------------------------------------------ setup
-@st.cache_resource(show_spinner="Preparing the knowledge base (first start only)...")
+@st.cache_resource(show_spinner="Preparing SARA's knowledge (first start only)...")
 def _prepare():
     from Model.bootstrap import ensure_ready
+    from Model.llm import warm_up
+    warm_up()
     try:
         return ensure_ready(log=lambda *_: None)
     except Exception as error:  # shown in the status panel; answers still explain the problem
@@ -127,8 +174,9 @@ def _load_css():
     st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
 
-def _ask(question):
+def _ask(question, learned_from=None):
     st.session_state["pending_question"] = question
+    st.session_state["learned_from"] = learned_from
     st.session_state["page"] = "chat"
 
 
@@ -143,18 +191,96 @@ def _allowed_now():
     return True
 
 
+def _profile():
+    return st.session_state.get("profile")
+
+
+def _user_avatar():
+    return USER_AVATAR.get((_profile() or {}).get("title", "plain"), "🧑‍💼")
+
+
+def _greeting_word():
+    """Morning / afternoon / evening in the visitor's own time zone (from the browser)."""
+    from datetime import datetime
+    try:
+        from zoneinfo import ZoneInfo
+        now = datetime.now(ZoneInfo(st.context.timezone)) if st.context.timezone else datetime.now()
+    except Exception:
+        now = datetime.now()
+    hour = now.hour
+    key = "morning" if 5 <= hour < 12 else "afternoon" if hour < 17 else "evening" if hour < 22 else "night"
+    return _t(key)
+
+
+def _title_word():
+    title = (_profile() or {}).get("title")
+    if title == "sir":
+        return ", স্যার" if _lang() == "bn" else ", Sir"
+    if title == "madam":
+        return ", ম্যাডাম" if _lang() == "bn" else ", Madam"
+    return ""
+
+
+def _logout(reason="logged_out"):
+    lang = _lang()
+    for key in list(st.session_state.keys()):
+        del st.session_state[key]
+    st.session_state["lang"] = lang
+    st.session_state["flash"] = reason
+
+
+# ------------------------------------------------------------------------------ login
+def _login_page():
+    st.markdown("<div class='sara-login'>", unsafe_allow_html=True)
+    st.image(SARA_LOGO, width=360)
+    flash = st.session_state.pop("flash", None)
+    if flash:
+        st.info(_t(flash))
+    st.markdown(f"<h2 class='sara-login-title'>{html.escape(_t('login_title'))}</h2>"
+                f"<p class='sara-login-sub'>{html.escape(_t('login_sub'))}</p>", unsafe_allow_html=True)
+    with st.form("login", border=True):
+        name = st.text_input(_t("name"), placeholder=_t("name_ph"), max_chars=40)
+        title = st.radio(_t("address"), ["sir", "madam", "plain"], format_func=_t, horizontal=True, index=2)
+        ok = st.form_submit_button(_t("start"), type="primary", width="stretch")
+    st.caption(_t("login_note"))
+    st.markdown("</div>", unsafe_allow_html=True)
+    if ok:
+        clean = " ".join((name or "").split())
+        if not (2 <= len(clean) <= 40) or not all(ch.isalpha() or ch in " .'-" for ch in clean):
+            st.error(_t("bad_name"))
+            return
+        st.session_state["profile"] = {"name": clean, "title": title, "since": time.time()}
+        st.rerun()
+
+
 # ------------------------------------------------------------------------------ sidebar
 def _sidebar():
     with st.sidebar:
-        st.markdown("<div class='sb-side-brand'><span class='sb-logo sm'>SB</span> Sonali Bank Assistant</div>",
-                    unsafe_allow_html=True)
+        st.image(SARA_LOGO, width="stretch")
+        profile = _profile()
+        cols = st.columns([0.68, 0.32], vertical_alignment="center")
+        cols[0].markdown(f"<div class='sara-user'>{_user_avatar()} <b>{html.escape(profile['name'])}</b></div>",
+                         unsafe_allow_html=True)
+        if cols[1].button(_t("logout"), key="logout", type="tertiary"):
+            _logout()
+            st.rerun()
         if st.button(_t("new"), type="primary", width="stretch", key="new_chat"):
             chat_state.new_chat(st.session_state)
             st.session_state["page"] = "chat"
             st.rerun()
 
-        with st.expander(_t("finder"), expanded=True):
+        with st.expander(_t("finder"), expanded=False):
             st.iframe(branch_finder.widget_html(_lang() == "bn"), height=400)
+
+        files = st.session_state.get("files", [])
+        with st.expander(f"{_t('files')} ({len(files)})", expanded=False):
+            if not files:
+                st.caption(_t("no_files"))
+            for i, f in enumerate(files):
+                if f["kind"] == "image":
+                    st.image(f["thumb"], caption=f["name"], width="stretch")
+                else:
+                    st.markdown(f"📄 **{plain(f['name'])}**" + (f" · {f['pages']} p." if f.get("pages") else ""))
 
         chats = chat_state.list_chats(st.session_state)
         if chats:
@@ -171,7 +297,7 @@ def _sidebar():
                     chat_state.delete(st.session_state, chat_id)
                     st.rerun()
             st.download_button(_t("save_chat"), data=chat_state.export_text(st.session_state).encode("utf-8"),
-                               file_name="sonali-bank-chat.txt", mime="text/plain", width="stretch",
+                               file_name="sara-chat.txt", mime="text/plain", width="stretch",
                                key="save_chat", on_click="ignore")
 
         st.markdown(f"<div class='sb-side-label'>{_t('try')}</div>", unsafe_allow_html=True)
@@ -211,22 +337,26 @@ def _health():
     st.markdown(f"<span class='{'sb-status-ok' if db else 'sb-status-bad'}'>● Branch/ATM database "
                 f"{'ready' if db else 'not built'}</span>", unsafe_allow_html=True)
     web = "on" if config.WEB_LOOKUP else "off"
-    st.markdown(f"<span class='sb-status-ok'>● Live website lookup {web} · {size()} answers in memory</span>",
+    st.markdown(f"<span class='sb-status-ok'>● Live website lookup {web} · {size()} answers in fast memory</span>",
                 unsafe_allow_html=True)
 
 
 # ------------------------------------------------------------------------------ header and pages
-def _header():
-    cols = st.columns([0.74, 0.26], vertical_alignment="center")
-    cols[0].markdown("<div class='sb-title'><div class='sb-logo'>SB</div><div><h1>Sonali Bank AI Assistant</h1>"
-                     "<p class='sb-sub'>Accounts • e-Wallet & eSheba • Forms • Deposits • Loans • Branch &amp; ATM finder"
-                     "</p></div></div>", unsafe_allow_html=True)
-    choice = cols[1].segmented_control("Language", ["English", "বাংলা"], default="বাংলা" if _lang() == "bn" else "English",
-                                       key="lang_switch", label_visibility="collapsed")
+def _language_switch(target):
+    choice = target.segmented_control("Language", ["English", "বাংলা"], default="বাংলা" if _lang() == "bn" else "English",
+                                      key=f"lang_switch_{'in' if _profile() else 'out'}", label_visibility="collapsed")
     new_lang = "bn" if choice == "বাংলা" else "en"
-    if new_lang != _lang():
+    if choice and new_lang != _lang():
         st.session_state["lang"] = new_lang
         st.rerun()
+
+
+def _header():
+    cols = st.columns([0.72, 0.28], vertical_alignment="center")
+    cols[0].markdown("<div class='sb-title'><div><h1>SARA <span class='sara-ai'>AI</span></h1>"
+                     "<p class='sb-sub'>Sonali Automated Response Assistant · Sonali Bank PLC</p></div></div>",
+                     unsafe_allow_html=True)
+    _language_switch(cols[1])
     pages = {"chat": _t("chat_tab"), "min_balance": _t("mb_tab")}
     current = st.session_state.get("page", "chat")
     picked = st.pills("Page", list(pages.values()), default=pages[current], key=f"page_pills_{current}_{_lang()}",
@@ -238,8 +368,16 @@ def _header():
 
 
 def _welcome():
-    st.markdown(f"<div class='sb-welcome'><h3>{html.escape(_t('welcome'))}</h3><p>{html.escape(_t('welcome_p'))}</p></div>",
+    profile = _profile()
+    first = profile["name"].split()[0]
+    st.markdown(f"<div class='sara-hello'>{html.escape(_greeting_word())}, {html.escape(profile['name'])}"
+                f"{html.escape(_title_word().replace(', ', ' ') if _title_word() else '')} 👋</div>",
                 unsafe_allow_html=True)
+    with st.chat_message("assistant", avatar=SARA_AVATAR):
+        intro = _t("intro").format(first=plain(first), title=_title_word())
+        st.markdown(intro)
+        st.markdown(f"<span class='sara-say' data-key='intro_{st.session_state['current_chat']}' "
+                    f"data-say='{html.escape(speech_text(intro))}'></span>", unsafe_allow_html=True)
     cols = st.columns(3)
     for i, (icon, label, question) in enumerate(QUICK_START_BN if _lang() == "bn" else QUICK_START):
         cols[i % 3].button(f"{icon}  {label}", key=f"qs_{_lang()}_{i}", on_click=_ask, args=(question,), width="stretch")
@@ -256,10 +394,16 @@ def _min_balance_page():
                   "Amounts can change; please confirm with your branch."))
 
 
+def _waiting_html():
+    lines = "".join(f"<span>{html.escape(t)}</span>" for t in _t("wait"))
+    return (f"<div class='sara-wait'><span class='sara-dots'><i></i><i></i><i></i></span>"
+            f"<span class='sara-wait-msgs'>{lines}</span></div>")
+
+
 # ------------------------------------------------------------------------------ messages
 def _image(target, image):
     try:
-        target.image(image["file"], caption=image.get("caption"), width="stretch")
+        target.image(image["file"], caption=image.get("caption"), width=200 if image.get("small") else "stretch")
     except Exception:  # a missing picture must not break the answer
         pass
 
@@ -268,11 +412,16 @@ def _render_reply(reply, key, question=""):
     if reply.get("corrected"):
         st.caption(f"🔎 {_t('shown_for')}: *{plain(reply['corrected'])}*")
     st.markdown(reply["answer"])
+    st.markdown(f"<span class='sara-say' data-key='{html.escape(key)}' "
+                f"data-say='{html.escape(speech_text(reply['answer']))}'></span>", unsafe_allow_html=True)
 
     images = reply.get("images") or []
     phones = [i for i in images if not i.get("wide")]
     pages = [i for i in images if i.get("wide")]
-    if phones:
+    if phones and all(i.get("small") for i in phones):
+        for image in phones:
+            _image(st, image)
+    elif phones:
         cols = st.columns(3)
         for i, image in enumerate(phones[:3]):
             _image(cols[i], image)
@@ -299,10 +448,38 @@ def _render_reply(reply, key, question=""):
         st.markdown(calls, unsafe_allow_html=True)
     if reply.get("links"):
         st.markdown(" · ".join(f"🔗 [{plain(l['label'])}]({l['url']})" for l in reply["links"]))
-    if reply.get("notice") and reply.get("status") != "error":
+
+    suggestions = reply.get("suggestions") or []
+    unclear = reply.get("status") in ("no_information", "clarify") or "best guess" in (reply.get("notice") or "")
+    if suggestions:
+        label = _t("did_you_mean") if unclear else _t("related")
+        st.markdown(f"<div class='sb-side-label'>{html.escape(label)}</div>", unsafe_allow_html=True)
+        cols = st.columns(min(len(suggestions), 2))
+        for i, s in enumerate(suggestions):
+            cols[i % len(cols)].button(f"↪ {s}", key=f"sg_{key}_{i}", on_click=_ask,
+                                       args=(s, question if unclear and question else None), width="stretch")
+
+    status = STATUS_LABEL.get(reply.get("status"), "")
+    if reply.get("status") == "answered":
+        status = ROUTE_LABEL.get(reply.get("route"), status)
+    if reply.get("learned"):
+        speed = _t("learned")
+    elif reply.get("cached"):
+        speed = _t("cached")
+    else:
+        speed = f"{reply.get('latency_ms', 0) / 1000:.1f} s"
+    has_info = reply.get("notice") or reply.get("sources")
+    cols = st.columns([0.86, 0.14] if has_info else [1], vertical_alignment="center")
+    cols[0].markdown(f"<div class='sb-meta'>{html.escape(status)} · {speed}</div>", unsafe_allow_html=True)
+    if has_info:
+        with cols[1].popover("!", help=_t("info"), type="tertiary"):
+            _info(reply)
+
+
+def _info(reply):
+    """Warnings and sources, shown only when the user taps the "!" button."""
+    if reply.get("notice"):
         st.markdown(f"<div class='sb-caution'>⚠️ {html.escape(reply['notice'])}</div>", unsafe_allow_html=True)
-    if reply.get("status") == "error" and reply.get("notice"):
-        st.caption(reply["notice"])
     if reply.get("sources"):
         items = []
         for s in reply["sources"]:
@@ -314,36 +491,57 @@ def _render_reply(reply, key, question=""):
         st.markdown(f"<div class='sb-source'>📚 <b>{_t('sources')}:</b> " + " · ".join(items) + "</div>",
                     unsafe_allow_html=True)
 
-    suggestions = reply.get("suggestions") or []
-    if suggestions:
-        label = _t("did_you_mean") if reply.get("status") in ("no_information", "clarify") else _t("related")
-        st.markdown(f"<div class='sb-side-label'>{html.escape(label)}</div>", unsafe_allow_html=True)
-        cols = st.columns(min(len(suggestions), 2))
-        for i, s in enumerate(suggestions):
-            cols[i % len(cols)].button(f"↪ {s}", key=f"sg_{key}_{i}", on_click=_ask, args=(s,), width="stretch")
 
-    status = STATUS_LABEL.get(reply.get("status"), "")
-    if reply.get("status") == "answered":
-        status = ROUTE_LABEL.get(reply.get("route"), status)
-    speed = _t("cached") if reply.get("cached") else f"{reply.get('latency_ms', 0) / 1000:.1f} s"
-    cols = st.columns([0.78, 0.22], vertical_alignment="center")
-    cols[0].markdown(f"<div class='sb-meta'>{html.escape(status)} · {speed}</div>", unsafe_allow_html=True)
-    text = (f"Question: {question}\n\n" if question else "") + reply["answer"]
-    cols[1].download_button(_t("save"), data=text.encode("utf-8"), file_name="sonali-bank-answer.txt",
-                            mime="text/plain", key=f"save_{key}", type="tertiary", on_click="ignore")
+def _read_files(uploaded):
+    """Check and read attached files; keep them in this session only."""
+    accepted, rejected = [], []
+    files = st.session_state.setdefault("files", [])
+    for f in uploaded or []:
+        try:
+            item = read_upload(f.name, f.getvalue())
+        except UploadRejected as error:
+            rejected.append(str(error))
+            continue
+        accepted.append(item)
+    files.extend(accepted)
+    del files[:-MAX_SESSION_FILES]
+    return accepted, rejected
+
+
+def _file_generate():
+    from Model.llm import generate, status
+    try:
+        llm = status()
+        if llm["provider"] == "none" or (llm["provider"] == "ollama" and not llm.get("model_ready")):
+            return None
+    except Exception:
+        return None
+    return generate
 
 
 def main():
-    st.set_page_config(page_title="Sonali Bank AI Assistant", page_icon="🏦", layout="centered",
-                       initial_sidebar_state="expanded")
+    st.set_page_config(page_title="SARA · Sonali Bank AI Assistant", page_icon=SARA_AVATAR, layout="centered",
+                       initial_sidebar_state="auto")
     _load_css()
+    if st.query_params.get("logout"):
+        reason = "logged_out_idle" if st.query_params.get("logout") == "idle" else "logged_out"
+        _logout(reason)
+        st.query_params.clear()
+    st.iframe(extras_html(_lang(), bool(_profile())), height=1)
+    if not _profile():
+        cols = st.columns([0.7, 0.3])
+        _language_switch(cols[1])
+        _login_page()
+        return
     _prepare()
     chat_state.ensure(st.session_state)
     _sidebar()
     _header()
 
-    typed = st.chat_input(_t("input"), max_chars=config.MAX_QUESTION_CHARS)
-    if typed:
+    sent = st.chat_input(_t("input"), max_chars=config.MAX_QUESTION_CHARS, accept_file="multiple",
+                         file_type=config.UPLOAD_TYPES, max_upload_size=config.UPLOAD_MAX_MB)
+    typed, uploads = (sent.text, sent.files) if sent is not None else (None, [])
+    if sent is not None:
         st.session_state["page"] = "chat"
     if st.session_state.get("page", "chat") == "min_balance":
         _min_balance_page()
@@ -355,31 +553,52 @@ def main():
         _welcome()
     previous = ""
     for n, m in enumerate(chat["messages"]):
-        with st.chat_message(m["role"], avatar="🏦" if m["role"] == "assistant" else "🙂"):
+        is_user = m["role"] == "user"
+        with st.chat_message(m["role"], avatar=_user_avatar() if is_user else SARA_AVATAR):
             if m.get("reply"):
                 _render_reply(m["reply"], f"{chat_id}_{n}", previous)
             else:
                 st.markdown(plain(m["content"]))
                 previous = m["content"]
 
-    question = typed or st.session_state.pop("pending_question", None)
-    if not question:
+    question = (typed or "").strip() or None
+    learned_from = None
+    if question is None and not uploads:
+        question = st.session_state.pop("pending_question", None)
+        learned_from = st.session_state.pop("learned_from", None)
+    if not question and not uploads:
         return
+
+    new_files, rejected = _read_files(uploads)
+    shown = question or ""
+    if uploads:
+        shown = (shown + "\n\n" if shown else "") + "📎 " + ", ".join(f.name for f in uploads)
     history = chat_state.history(st.session_state, config.HISTORY_TURNS)
-    chat_state.add_message(st.session_state, "user", question)
-    with st.chat_message("user", avatar="🙂"):
-        st.markdown(plain(question))
-    with st.chat_message("assistant", avatar="🏦"):
+    chat_state.add_message(st.session_state, "user", shown)
+    with st.chat_message("user", avatar=_user_avatar()):
+        st.markdown(plain(shown))
+    with st.chat_message("assistant", avatar=SARA_AVATAR):
+        waiting = st.empty()
         if not _allowed_now():
             reply = {"status": "invalid_input", "route": "safety", "answer": _t("slow")}
         else:
-            with st.spinner(_t("thinking")):
-                try:
-                    reply = answer_question(question, history, lang=_lang())
-                except Exception:  # the UI must never crash, and must not show internal details
-                    import logging
-                    logging.exception("answer_question failed")
-                    reply = {"status": "error", "answer": "Something went wrong. Please try again."}
-        _render_reply(reply, f"{chat_id}_{len(chat['messages'])}", question)
+            waiting.markdown(_waiting_html(), unsafe_allow_html=True)
+            try:
+                if uploads:
+                    bangla = _lang() == "bn" or is_bangla(question or "")
+                    reply = answer_about_files(question or "", new_files, _file_generate(), bangla)
+                    if rejected:
+                        reply["answer"] = (reply["answer"] + "\n\n" if new_files else "") + _t("file_err") + "\n" + \
+                            "\n".join(f"- {plain(r)}" for r in rejected)
+                        if not new_files:
+                            reply["status"] = "invalid_input"
+                else:
+                    reply = answer_question(question, history, lang=_lang(), learned_from=learned_from)
+            except Exception:  # the UI must never crash, and must not show internal details
+                import logging
+                logging.exception("answering failed")
+                reply = {"status": "error", "answer": "Something went wrong. Please try again."}
+        waiting.empty()
+        _render_reply(reply, f"{chat_id}_{len(chat['messages'])}", question or "")
     chat_state.add_message(st.session_state, "assistant", reply["answer"], reply)
     st.rerun()

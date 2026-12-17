@@ -1,4 +1,6 @@
-# Sonali Bank AI Chatbot (RAG)
+# SARA: Sonali Automated Response Assistant (Sonali Bank AI chatbot, RAG)
+
+![SARA](Asset/images/sara_logo.png)
 
 An information chatbot for Sonali Bank PLC that answers questions about **deposits, loans, banking services,
 Sonali e-Wallet, Sonali eSheba and agent banking** from the bank's own published documents, shows
@@ -6,6 +8,23 @@ Sonali e-Wallet, Sonali eSheba and agent banking** from the bank's own published
 forms to download**, shows **app pictures**, and finds **branches and ATMs** from the official list.
 It understands **English and Bangla**, fixes small spelling mistakes, and offers **"Did you mean ...?"**
 buttons when a question is unclear. Chats are kept in a sidebar like ChatGPT/Claude (New chat, recent chats).
+
+**New in round 4 (SARA):**
+- **Branding:** SARA logo and avatar; login with your name and how to be addressed (Sir / Madam / name);
+  greeting by time of day ("Good Evening, Mahid Hasan Sir") and "Hi Mahid, this is SARA…"; 👨‍💼/👩‍💼 avatars.
+- **Faster and more accurate:** the language model is only used when the documents clearly match (otherwise
+  SARA answers at once from a guide, its memory or the official website, or asks "Did you mean"); 60-second
+  limit, the model is kept loaded, real English words are never "corrected" (password ≠ passport), and
+  "Sonali Bank" in a question no longer pulls in unrelated answers.
+- **Shared learning memory** (`Model/learned_memory.py`): good answers are remembered for all later users, and
+  when a user clicks a "Did you mean" button SARA learns what the unclear question meant.
+- **Voice:** mic button for voice typing and a wave button for hands-free voice chat (SARA reads answers aloud).
+- **Files:** attach PDF, Word, text or photos with "+"; SARA answers from the file. Files stay in **My files**
+  until logout (never saved on disk); type and content checks protect against harmful files.
+- **"Please wait" messages** while searching; warnings and sources are behind a **!** button.
+- **Idle logout:** "Are you there?" after 8 minutes, logout after 10 minutes, and everything is cleared.
+- **Fun:** a draggable SARA pet that springs back, and a money plant that grows taka notes and blows them away.
+- **Every screen:** phone, tablet, laptop and very small screens (watches) are supported.
 
 **New in round 3:**
 - **About the bank:** vision, mission, chairman, managing director, profile and helpline, from the official pages.
@@ -35,7 +54,7 @@ Division (Business IT), Sonali Bank PLC, CSC 4299, AIUB.
 | `Model/document_processor.py` | HTML/PDF text extraction, cleaning, chunking with source metadata | 3 |
 | `Model/vector_store.py` | Embeddings and ChromaDB index; `search_chunks()` | 4 |
 | `Model/keyword_search.py`, `Model/retriever.py` | BM25 keyword search, spelling correction, hybrid ranking | 4 |
-| `Model/guides.py`, `data/knowledge/` | 47 step-by-step guides, 17 forms, minimum balances, curated e-Wallet/eSheba/agent banking documents | 2, 6 |
+| `Model/guides.py`, `data/knowledge/` | 48 step-by-step guides, 17 forms, minimum balances, curated e-Wallet/eSheba/agent banking documents | 2, 6 |
 | `Model/llm.py` | Ollama (PC) or OpenAI-compatible API (online), or none; clear errors; health check | 5 |
 | `Model/bootstrap.py` | Builds the database and the index on first start | 10 |
 | `Controller/chatbot_controller.py` | **RAG backend: `answer_question()`** | **6** |
@@ -44,10 +63,12 @@ Division (Business IT), Sonali Bank PLC, CSC 4299, AIUB.
 | `Controller/intents.py` | Urgent fraud help, small talk, "I'm stuck, what next?", off-topic replies | **6** |
 | `Model/answer_cache.py`, `Model/web_lookup.py` | Answer cache; live lookup on www.sonalibank.com.bd only | **6** |
 | `View/branch_finder.py`, `View/formatting.py` | Type-ahead branch/ATM finder; call buttons, minimum balance cards | 7 |
+| `View/client_extras.py` | Voice typing/chat, idle logout, pet and money plant (browser side) | 7 |
+| `Model/learned_memory.py`, `Model/uploads.py`, `Controller/file_answers.py` | Shared learning memory; safe file reading; answers from files | 6 |
 | `View/chat_view.py`, `View/chat_state.py`, `app.py` | Streamlit chat with New chat and recent chats, forms, pictures | 7 |
 | `Asset/css/style.css`, `Asset/forms/`, `Asset/images/` | Theme; official PDF forms; app screenshots and lists | 7 |
 | `Model/location_db.py` | Branch/ATM SQLite database and free-text search | 8 |
-| `tests/`, `scripts/evaluate.py` | 145 automated tests and the 26-question evaluation | 9 |
+| `tests/`, `scripts/evaluate.py` | 165 automated tests and the 26-question evaluation | 9 |
 | `data/` | Source register, downloaded official documents, chunks, branch/ATM CSVs | 2, 3, 8 |
 | `docs/` | Backend contract and evaluation results | 6, 9, 10 |
 | `legacy-php-site/` | The earlier PHP website with an intent-classifier chatbot | – |
@@ -100,7 +121,7 @@ streamlit run app.py
 ## Tests
 
 ```
-python -m pytest -q tests          # 145 tests; the language model is replaced by fakes
+python -m pytest -q tests          # 165 tests; the language model is replaced by fakes
 python scripts\evaluate.py         # 26 real questions end to end with Qwen2.5 (Ollama must run)
 ```
 

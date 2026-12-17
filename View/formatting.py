@@ -62,3 +62,13 @@ def min_balance_cards_html(rows: list[dict], bangla: bool = False) -> str:
             "<div class='mb-src'>Source: Deposit Accounts, sonalibank.com.bd</div>"
             "</div>")
     return "<div class='mb-grid'>" + "".join(cards) + "</div>"
+
+
+def speech_text(markdown: str, limit: int = 600) -> str:
+    """Answer text for reading aloud: no Markdown symbols, links or emoji clutter."""
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", markdown or "")
+    text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"^#+\s*|[*_`>|#]+", "", text, flags=re.M)
+    text = re.sub(r"\|?-{3,}\|?", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text[:limit]

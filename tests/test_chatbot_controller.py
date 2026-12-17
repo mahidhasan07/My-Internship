@@ -4,7 +4,7 @@ from Controller import answer_question, prompt_builder
 CHUNKS = [
     {"chunk_id": "LOAN-01_p01_c004", "title": "Personal Loan", "section": "Borrower's Documents",
      "text": "Personal Loan > Borrower's Documents\nNID copy, 2 photos, salary certificate. Loan BDT 1,00,000 to 20,00,000.",
-     "url": "https://www.sonalibank.com.bd/loan-and-advances/personal-loan.php", "page": 1, "score": 0.55,
+     "url": "https://www.sonalibank.com.bd/loan-and-advances/personal-loan.php", "page": 1, "score": 0.55, "rank_score": 1.0,
      "category": "loan"},
     {"chunk_id": "LOAN-01_p01_c005", "title": "Personal Loan", "section": "Processing Fee & Other Charges",
      "text": "Personal Loan > Processing Fee\nNo processing fee is charged by the Bank.",
@@ -41,6 +41,7 @@ def ask(q, **kw):
     kw.setdefault("search", search_ok)
     kw.setdefault("generate", model_says("You need your NID, 2 photos and a salary certificate [1]."))
     kw.setdefault("find_locations", lambda q: {"status": "not_found", "message": "none", "kind": "any"})
+    kw.setdefault("guides", [])          # these tests check the document (RAG) path
     return answer_question(q, **kw)
 
 
@@ -66,7 +67,7 @@ def test_no_retrieval_result_gives_fallback_without_calling_model():
     gen = model_says("should not be used")
     r = ask("Car loan for a Tesla?", search=search_empty, generate=gen)
     assert r["status"] == "no_information" and r["sources"] == [] and gen.calls == []
-    assert "contact" in r["answer"].lower()
+    assert "16639" in r["answer"]
 
 
 def test_off_topic_question_gets_a_friendly_reply():

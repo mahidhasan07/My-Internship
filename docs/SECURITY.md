@@ -10,6 +10,27 @@ while the common attacks on a chatbot website are blocked, and there is little t
 - The answer cache keeps only general answers to general questions (never urgent replies or chat follow-ups).
 - PIN, OTP, password, CVV and card numbers are refused with a warning (`Controller/safety.py`).
 
+## Login, logout and idle time
+- The "login" only asks for a name and how to be addressed; there is no password and nothing is saved.
+- Log out clears the whole session (name, chats, files). After 8 minutes without activity SARA asks
+  "Are you there?"; after 10 minutes the user is logged out automatically and everything is cleared.
+
+## Attached files (`Model/uploads.py`)
+- Allowed: PDF, Word (.docx), TXT/CSV, PNG/JPG/WEBP, up to 10 MB. The first bytes must match the type
+  (a renamed program is rejected). File names are cleaned.
+- Files are read in memory and kept only in the user's session (My files); they are never written to disk,
+  never run, and are deleted at logout.
+- PDFs: at most 30 pages, encrypted PDFs refused. Word: "zip bomb" size check. Pictures: verified, size-limited
+  and re-encoded to a fresh PNG (removes hidden content).
+
+## Shared learning memory (`Model/learned_memory.py`)
+- Only general questions with good answers are kept (storage/learned.db). Questions with long numbers,
+  e-mail addresses, names ("my name is"), urgent fraud reports, small talk and refusals are never stored.
+  Nothing identifies a user.
+
+## Voice
+- Speech is recognised and spoken by the user's own browser (Web Speech API); SARA's server never receives audio.
+
 ## Input checks (`Controller/safety.py`)
 - Length limit (500 characters) in the input box and again in the backend.
 - Control and invisible direction characters are removed.

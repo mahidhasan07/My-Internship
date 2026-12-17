@@ -1,5 +1,5 @@
-/* Sonali Bank chatbot theme for Streamlit (loaded by View/chat_view.py) */
-:root { --sb-green: #0b6b3a; --sb-green-dark: #08502b; --sb-gold: #e0a800; --sb-gold-soft: #fff6dc; --sb-ink: #22302a; }
+/* SARA (Sonali Automated Response Assistant) theme: navy and gold from the SARA logo for Streamlit (loaded by View/chat_view.py) */
+:root { --sb-green: #0b3d91; --sb-green-dark: #082a66; --sb-gold: #e0a800; --sb-gold-soft: #fff6dc; --sb-ink: #22302a; }
 header[data-testid="stHeader"] { background: var(--sb-green); }
 .block-container { padding-top: 3.2rem; max-width: 900px; }
 .sb-title { display: flex; align-items: center; gap: .8rem; margin-bottom: .6rem; }
@@ -44,17 +44,17 @@ section[data-testid="stSidebar"] .stButton button[kind="primary"] { background: 
            padding: .32rem .75rem; border-radius: 999px; font-size: .85rem; font-weight: 600; }
 .sb-call:hover { background: var(--sb-green-dark); }
 /* Minimum balance page: receipt-style cards (design from the reference screenshot) */
-.mb-hero { background: #0f4d36; color: #fff; border-radius: 14px; padding: 1.1rem 1.3rem; margin: .3rem 0 1rem; }
+.mb-hero { background: #0b2a66; color: #fff; border-radius: 14px; padding: 1.1rem 1.3rem; margin: .3rem 0 1rem; }
 .mb-hero h2 { color: #fff; margin: 0 0 .25rem; font-size: 1.5rem; padding: 0; }
 .mb-hero p { margin: 0; color: #d6e8de; font-size: .92rem; }
 .mb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1rem; }
-.mb-card { background: #fff; border: 1px solid #e3e8e5; border-radius: 6px; box-shadow: 0 4px 14px rgba(15, 77, 54, .10);
+.mb-card { background: #fff; border: 1px solid #e3e8e5; border-radius: 6px; box-shadow: 0 4px 14px rgba(11, 42, 102, .10);
            padding: .9rem 1rem .8rem; position: relative; }
 .mb-kicker { font-size: .74rem; color: #7b8781; }
 .mb-q { font-weight: 700; color: #1f2a25; font-size: .98rem; margin-top: .1rem; }
 .mb-cut { border-top: 2px dashed #cfd8d3; margin: .75rem -1rem; position: relative; }
 .mb-cut::before, .mb-cut::after { content: ""; position: absolute; top: -7px; width: 12px; height: 12px; border-radius: 50%;
-           background: #0f4d36; }
+           background: #0b2a66; }
 .mb-cut::before { left: -6px; } .mb-cut::after { right: -6px; }
 .mb-name { color: var(--sb-green); font-weight: 700; font-size: .9rem; margin-bottom: .35rem; }
 .mb-row { display: flex; justify-content: space-between; gap: .6rem; font-size: .84rem; color: #5d6a64; padding: .32rem 0; }
@@ -63,3 +63,44 @@ section[data-testid="stSidebar"] .stButton button[kind="primary"] { background: 
 .mb-row.mb-main b { font-size: 1.12rem; color: #0f241b; white-space: nowrap; }
 .mb-src { border-top: 1px solid #eef1ef; margin-top: .45rem; padding-top: .45rem; font-size: .74rem; color: #7b8781; }
 section[data-testid="stSidebar"] iframe { border-radius: 8px; }
+
+/* ---------- SARA branding ---------- */
+.sb-title h1 { font-size: 1.9rem; letter-spacing: .04em; }
+.sara-ai { background: var(--sb-gold); color: #0b2a66; font-size: .9rem; border-radius: 6px; padding: .05rem .35rem;
+           vertical-align: super; letter-spacing: 0; }
+.sara-hello { font-size: 1.6rem; font-weight: 700; color: var(--sb-green-dark); margin: .6rem 0 .4rem; }
+.sara-user { font-size: .95rem; color: var(--sb-ink); }
+.sara-login-title { text-align: center; color: var(--sb-green-dark); margin: .4rem 0 0; }
+.sara-login-sub { text-align: center; color: #5d6a64; margin: 0 0 .8rem; }
+div[data-testid="stImage"]:has(img[src*="sara_logo"]) { display: flex; justify-content: center; }
+/* the hidden frame that adds voice, idle check, pet and plant */
+div[data-testid="stElementContainer"]:has(> iframe[height="1"]), .stElementContainer:has(iframe[height="1"]) {
+  height: 0 !important; overflow: hidden; margin: 0 !important; }
+/* "please wait" messages that change while SARA searches */
+.sara-wait { display: flex; align-items: center; gap: .6rem; color: #44505c; font-size: .95rem; min-height: 1.6rem; }
+.sara-dots i { display: inline-block; width: 7px; height: 7px; margin-right: 3px; border-radius: 50%; background: var(--sb-gold);
+               animation: saraDot 1s infinite ease-in-out; }
+.sara-dots i:nth-child(2) { animation-delay: .15s; } .sara-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes saraDot { 0%, 80%, 100% { transform: scale(.5); opacity: .4; } 40% { transform: scale(1); opacity: 1; } }
+.sara-wait-msgs { position: relative; display: inline-block; height: 1.4rem; min-width: 18rem; }
+.sara-wait-msgs span { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; animation: saraMsg 9s infinite; }
+.sara-wait-msgs span:nth-child(2) { animation-delay: 3s; } .sara-wait-msgs span:nth-child(3) { animation-delay: 6s; }
+@keyframes saraMsg { 0% { opacity: 0; transform: translateY(6px); } 5%, 30% { opacity: 1; transform: none; }
+                     36%, 100% { opacity: 0; transform: translateY(-6px); } }
+/* the "!" info button */
+div[data-testid="stPopover"] button { font-weight: 800; color: var(--sb-green); border-radius: 50%; min-height: 1.8rem; }
+/* ---------- every screen: phone, tablet, laptop, watch ---------- */
+@media (max-width: 640px) {
+  .block-container { padding: 2.6rem .7rem 6rem; }
+  .sb-title h1 { font-size: 1.45rem; } .sb-sub { font-size: .78rem; }
+  .sara-hello { font-size: 1.25rem; }
+  .mb-grid { grid-template-columns: 1fr; }
+  .sara-wait-msgs { min-width: 12rem; }
+}
+@media (max-width: 360px) {          /* smart watches and very small screens */
+  .block-container { padding: 2.2rem .35rem 5rem; }
+  .sb-sub, .sb-notice, div[data-testid="stButtonGroup"] { display: none; }
+  .sb-title h1 { font-size: 1.1rem; } .sara-hello { font-size: 1rem; }
+  div[data-testid="stChatMessage"] { padding: .35rem; font-size: .85rem; }
+  .sb-call { font-size: .75rem; padding: .25rem .5rem; }
+}

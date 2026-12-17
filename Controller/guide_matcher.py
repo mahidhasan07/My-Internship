@@ -13,6 +13,7 @@ from Model import guides as guide_store
 from Model.keyword_search import normalise, tokens
 
 WIDE_IMAGES = ("esheba_manual", "locker_", "branches_by")
+SMALL_IMAGES = ("chairman", "md")          # portraits are shown small
 BANGLA = re.compile(r"[ঀ-৿]")
 
 
@@ -47,14 +48,27 @@ def _keyword_score(text_norm, query_tokens, keywords):
     return min(score, 1.0)
 
 
+# The bank's own name is in almost every question; it must not make an unrelated guide look like a match.
+GENERIC = {"sonali", "plc", "sbl", "সোনালী"}
+_BANK_NAME = re.compile(r"\bsonali\s+bank\w*(\s+plc)?\b|সোনালী\s*ব্যাংক\S*", re.I)
+
+
+def _core_tokens(text):
+    """Tokens without the bank's own name ("Sonali Bank"), or all tokens if nothing else is left."""
+    words = tokens(_BANK_NAME.sub(" sonali ", text or ""))
+    core = [w for w in words if w not in GENERIC]
+    return core or words
+
+
 def score(question: str, guide: dict) -> float:
     q_tokens = tokens(question)
     if not q_tokens:
         return 0.0
+    q_core = _core_tokens(question)
     text_norm = normalise(question)
     examples = guide.get("questions", []) + [guide["title"], guide.get("title_bn", "")]
-    overlap = max((_f1(q_tokens, tokens(e)) for e in examples if e), default=0.0)
-    return round(0.6 * overlap + 0.4 * _keyword_score(text_norm, set(q_tokens), guide.get("keywords", [])), 3)
+    overlap = max((_f1(q_core, _core_tokens(e)) for e in examples if e), default=0.0)
+    return round(0.6 * overlap + 0.4 * _keyword_score(text_norm, set(q_core), guide.get("keywords", [])), 3)
 
 
 def rank(question: str, guides=None, limit=5) -> list[tuple[float, dict]]:
@@ -169,7 +183,8 @@ def render(guide: dict, question: str = "", bangla=None) -> dict:
     if forms:
         lines.append("📄 " + ("নিচ থেকে PDF ডাউনলোড করুন।" if bangla else "Download the PDF below."))
     # Phone screenshots are shown side by side; document pages and lists ("wide") full width on request.
-    images = [{"file": guide_store.image_path(name), "caption": caption, "wide": name.startswith(WIDE_IMAGES)}
+    images = [{"file": guide_store.image_path(name), "caption": caption, "wide": name.startswith(WIDE_IMAGES),
+               "small": name.startswith(SMALL_IMAGES)}
               for name, caption in guide.get("images", [])]
     links = [{"label": label, "url": url} for label, url in guide.get("links", [])]
     return {"status": "answered", "route": "guide", "guide_id": guide["id"], "answer": "\n\n".join(lines),

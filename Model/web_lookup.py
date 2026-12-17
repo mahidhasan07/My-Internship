@@ -30,7 +30,7 @@ OFFICIAL_PAGES = {
     "credit-rating.php": "credit rating",
     "sonali_corporate_ibanking.php": "internet banking corporate ibanking",
     "binimoy.php": "binimoy",
-    "passport_br.php": "passport fee",
+    "passport_br.php": "passport fee fees",
     "list-of-exchange.php": "exchange house houses remittance foreign abroad",
     "representative.php": "representative office",
     "swift_branch.php": "swift branch branches",
@@ -47,15 +47,25 @@ _cache: dict[str, tuple[float, str]] = {}
 _lock = threading.Lock()
 
 
-def _pick_page(question: str) -> str | None:
+GENERIC = {"sonali", "bank", "banking", "service", "branch", "list", "how", "what", "account"}
+
+
+def _wanted(question):
     from Model.keyword_search import tokens
-    wanted = set(tokens(question))
+    return set(tokens(question)) - GENERIC
+
+
+def _pick_page(question: str) -> str | None:
+    """The official page whose topic words match the question best (a clear match only)."""
+    from Model.keyword_search import tokens
+    wanted = _wanted(question)
     best, best_hits = None, 0
     for page, words in OFFICIAL_PAGES.items():
-        hits = len(wanted & set(tokens(words)))
+        hits = len(wanted & (set(tokens(words)) - GENERIC))
         if hits > best_hits:
             best, best_hits = page, hits
-    return best
+    # one topic word is enough only for a short question ("swift code", "locker")
+    return best if best_hits >= 2 or (best_hits == 1 and len(wanted) <= 2) else None
 
 
 def _fetch_text(page: str) -> str | None:
@@ -95,7 +105,7 @@ def lookup(question: str) -> dict | None:
     if not text or len(text) < 150 or "404" in text[:60] or "Under Construction" in text[:200]:
         return None
     from Model.keyword_search import tokens
-    wanted = set(tokens(question))
+    wanted = _wanted(question)
     sentences = []
     for part in re.split(r"(?<=[.!?।])\s+", text):
         part = part.strip()
@@ -106,10 +116,9 @@ def lookup(question: str) -> dict | None:
         if len(part) >= 30:
             sentences.append(part)
     scored = sorted(((len(wanted & set(tokens(s))), i) for i, s in enumerate(sentences)), reverse=True)
-    chosen = sorted(i for score, i in scored[:3] if score > 0)
-    if not chosen:
-        chosen = list(range(min(2, len(sentences))))
-    if not chosen:
+    needed = 2 if len(wanted) >= 3 else 1
+    chosen = sorted(i for score, i in scored[:3] if score >= needed)
+    if not chosen:          # the page does not really answer it: better no answer than a wrong one
         return None
     quote = " ".join(sentences[i] for i in chosen)
     return {"answer": quote[:700], "url": BASE + page, "title": page.split("/")[0].replace(".php", "")}

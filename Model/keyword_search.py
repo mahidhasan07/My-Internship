@@ -27,6 +27,22 @@ def normalise(text: str) -> str:
     return text
 
 
+_english = None
+
+
+def english_words() -> set:
+    """Common English words (data/knowledge/english_words.txt, from the MIT-licensed pyspellchecker
+    frequency list). A real English word is never "corrected" ("password" must not become "passport")."""
+    global _english
+    if _english is None:
+        try:
+            path = config.KNOWLEDGE_DIR / "english_words.txt"
+            _english = set(path.read_text(encoding="utf-8").split())
+        except OSError:
+            _english = set()
+    return _english
+
+
 def _stem(token: str) -> str:
     if token.isascii() and len(token) > 4:
         for suffix in ("ing", "es", "s"):
@@ -50,7 +66,8 @@ COMMON_FIXES = {
     "vission": "vision", "visson": "vision", "mision": "mission", "misson": "mission",
     "kivabe": "how", "kibhabe": "how", "kemne": "how", "khulbo": "open", "khulte": "open", "khola": "open",
     "lagbe": "need", "koto": "how much", "kothay": "where", "kotay": "where", "kache": "near",
-    "hacked": "hacked", "pasword": "password", "pasward": "password", "mobil": "mobile", "nombor": "number",
+    "closet": "closest", "clossest": "closest", "nearist": "nearest", "forgt": "forgot", "pasword": "password",
+    "pasword": "password", "pasward": "password", "mobil": "mobile", "nombor": "number",
     "hw": "how", "opn": "open", "bnk": "bank", "wat": "what", "wht": "what", "whr": "where", "te": "the",
     "chq": "cheque", "cheq": "cheque", "plz": "please", "pls": "please",
 }
@@ -89,6 +106,7 @@ class KeywordIndex:
                 continue
             bare = bare.replace("/", "")
             if (bare.isascii() and bare.isalpha() and len(bare) >= 4 and bare not in STOPWORDS and bare not in KEEP
+                    and bare not in english_words()
                     and bare not in self.vocabulary):
                 match = difflib.get_close_matches(bare, self.vocabulary, n=1, cutoff=0.8 if len(bare) < 7 else 0.75)
                 if match:

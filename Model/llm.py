@@ -40,9 +40,9 @@ def _generate_ollama(system, user, model, temperature, timeout):
     try:
         response = requests.post(
             f"{config.OLLAMA_URL}/api/chat",
-            json={"model": model, "stream": False,
+            json={"model": model, "stream": False, "keep_alive": "30m",   # stay loaded: no slow reload per question
                   "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-                  "options": {"temperature": temperature, "num_predict": config.LLM_MAX_TOKENS}},
+                  "options": {"temperature": temperature, "num_predict": config.LLM_MAX_TOKENS, "num_ctx": 4096}},
             timeout=timeout,
         )
     except requests.exceptions.ConnectionError as error:
@@ -110,3 +110,19 @@ def status(model=None) -> dict:
     names = {m.get("name", "") for m in tags}
     return {"provider": "ollama", "running": True, "model_ready": model in names or f"{model}:latest" in names,
             "model": model}
+
+
+def warm_up() -> None:
+    """Load the local model into memory in the background when the app starts, so the first question
+    does not wait for it. Errors are ignored (no Ollama, or an online API is used)."""
+    import threading
+
+    def run():
+        try:
+            if provider() == "ollama":
+                import requests
+                requests.post(f"{config.OLLAMA_URL}/api/generate", json={"model": config.LLM_MODEL, "prompt": "",
+                              "keep_alive": "30m"}, timeout=120)
+        except Exception:
+            pass
+    threading.Thread(target=run, daemon=True).start()

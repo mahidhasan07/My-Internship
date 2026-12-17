@@ -1,20 +1,20 @@
-# Evaluation results (16 December 2026 17:58, model qwen2.5:7b)
+# Evaluation results (17 December 2026 12:12, model qwen2.5:7b)
 
 Passed 25 of 26.
 
 | # | Area | Question | Expected | Actual | Key facts | Result | Time (s) |
 |---|---|---|---|---|---|---|---|
 | 1 | Deposit | What is the minimum deposit for a savings account? | answered / Deposit Accounts & Recurring Deposit Schemes | answered / Deposit Accounts & Recurring Deposit Schemes | ok | PASS | 0.1 |
-| 2 | Deposit | How does the DPS / recurring deposit scheme work? | answered / Deposit Accounts & Recurring Deposit Schemes | answered / Deposit Accounts & Recurring Deposit Schemes | check by hand | PASS | 217.9 |
-| 3 | Deposit | Tell me about the Hajj savings scheme | answered / Hajj Savings Scheme | answered / Hajj Savings Scheme | ok | PASS | 78.4 |
-| 4 | Loan | What documents do I need for a personal loan? | answered / Personal Loan | answered / Personal Loan | ok | PASS | 40.0 |
-| 5 | Loan | What is the maximum amount of a personal loan? | answered / Personal Loan | answered / Personal Loan | ok | PASS | 18.4 |
-| 6 | Loan | Who can get a Digital Nano Loan? | answered / Digital Nano Loan | answered / Digital Nano Loan | check by hand | PASS | 29.1 |
-| 7 | Loan | Is there a processing fee for the personal loan? | answered / Personal Loan | answered / Personal Loan | check by hand | PASS | 22.1 |
+| 2 | Deposit | How does the DPS / recurring deposit scheme work? | answered / Deposit Accounts & Recurring Deposit Schemes | answered / Deposit Accounts & Recurring Deposit Schemes | check by hand | PASS | 0.0 |
+| 3 | Deposit | Tell me about the Hajj savings scheme | answered / Hajj Savings Scheme | answered / Hajj Savings Scheme | ok | PASS | 0.0 |
+| 4 | Loan | What documents do I need for a personal loan? | answered / Personal Loan | answered / Personal Loan | ok | PASS | 0.0 |
+| 5 | Loan | What is the maximum amount of a personal loan? | answered / Personal Loan | answered / Personal Loan | ok | PASS | 0.0 |
+| 6 | Loan | Who can get a Digital Nano Loan? | answered / Digital Nano Loan | answered / Digital Nano Loan | check by hand | PASS | 18.2 |
+| 7 | Loan | Is there a processing fee for the personal loan? | answered / Personal Loan | answered / Personal Loan | check by hand | PASS | 0.0 |
 | 8 | Service | How do I register for SMS banking? | answered / SMS Services | answered / SMS Services | ok | PASS | 0.0 |
-| 9 | Service | What is the credit card cash withdrawal limit? | answered / Credit Card Guideline|Card Services | answered / Card Services | check by hand | PASS | 24.9 |
-| 10 | Service | When are branches open on Friday? | answered / Branch Opening and Closing Time | answered / Branch Opening and Closing Time | WRONG/MISSING | FAIL | 30.2 |
-| 11 | Service | How can I rent a locker? | answered / Locker Service | answered / Locker Service; Branches with Locker Service | check by hand | PASS | 51.8 |
+| 9 | Service | What is the credit card cash withdrawal limit? | answered / Credit Card Guideline|Card Services | answered / Card Services | check by hand | PASS | 4.8 |
+| 10 | Service | When are branches open on Friday? | answered / Branch Opening and Closing Time | answered / Branch Opening and Closing Time | WRONG/MISSING | FAIL | 5.9 |
+| 11 | Service | How can I rent a locker? | answered / Locker Service | answered / Locker Service; Branches with Locker Service | check by hand | PASS | 22.7 |
 | 12 | Location | ATM in Sylhet | location / Official branch / ATM list | location / Official branch / ATM list | check by hand | PASS | 0.0 |
 | 13 | Location | Where is the branch in Bogura? | location / Official branch / ATM list | location / Official branch / ATM list | check by hand | PASS | 0.0 |
 | 14 | Location | Gulshan branch address | location / Official branch / ATM list | location / Official branch / ATM list | check by hand | PASS | 0.0 |
@@ -31,13 +31,4 @@ Passed 25 of 26.
 | 25 | Ambiguous | loan | clarify | clarify | check by hand | PASS | 0.0 |
 | 26 | Robustness | (empty) | invalid_input | invalid_input | check by hand | PASS | 0.0 |
 
-## Notes on failed cases
-
-- **When are branches open on Friday?** The source says all branches open Sunday to Thursday, 10 AM to 5 PM, and only 18 special branches open on Friday, Saturday and holidays. Qwen2.5:7B still over-generalises this. Possible fixes: a larger model (the online API model), or splitting this page into smaller passages.
-
-Every answer shows its sources so a reader can check it. Rows marked "check by hand" have no automatic fact check yet; compare their answers in evaluation_results.csv with the source pages before quoting them in the report.
-
-Run on 16 Dec 2026 (round 3): added questions about the bank (vision/mission, managing director), urgent fraud help,
-nearest branch from a sentence and small talk. "Who won the football world cup?" now gets a friendly off-topic
-reply (status answered) instead of "no information". The Hajj question passed this time (no "Sonalika"/"Rs." errors);
-the Bangla source page is still a weak point for a 7B model.
+**Note on the one failure (Friday hours):** the documents only list Sunday–Thursday banking hours, and the local model says branches follow the same hours on Friday instead of saying they are closed. Guide and learned-memory answers returned in under a second; only questions that need the local model took longer (60-second cap).

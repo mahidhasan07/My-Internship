@@ -95,7 +95,7 @@ _SMALL_TALK = [
     (r"^(hi+|hello+|hey+|hlw|helo|salam|assalamu ?alaikum|assalamualaikum|asalamualaikum|good (morning|afternoon|"
      r"evening|night|day))\b|^(হাই|হ্যালো|আসসালামু আলাইকুম|সালাম|শুভ সকাল)", "greet"),
     (r"\bhow are (you|u)\b|\bhow r u\b|\bhow do you do\b|\bwhat'?s up\b|\bkemon acho\b|\bkemon achen\b|কেমন আছ", "how"),
-    (r"\b(who|what) are (you|u)\b|\byour name\b|\bwho (made|built|created) you\b|তুমি কে|আপনি কে", "who"),
+    (r"\b(who|what) are (you|u)\b|\bwho is sara\b|\bwhat is sara\b|\byour name\b|\bwho (made|built|created) you\b|তুমি কে|আপনি কে", "who"),
     (r"\bwhat can (you|u) do\b|\bhow can you help\b|\bhelp me\b$|কি করতে পার", "can"),
     (r"^(thanks?|thank (you|u)|thx|ty|dhonnobad|ধন্যবাদ)\b", "thanks"),
     (r"^(bye|goodbye|see (you|u)|allah hafez|আল্লাহ হাফেজ|বিদায়)\b", "bye"),
@@ -105,13 +105,13 @@ _SMALL_TALK = [
 _HELP_EN = "If you need any help with Sonali Bank (accounts, e-Wallet, loans, forms, branches), just ask me! 😊"
 _HELP_BN = "সোনালী ব্যাংকের যেকোনো বিষয়ে (একাউন্ট, ই-ওয়ালেট, ঋণ, ফরম, শাখা) সাহায্য লাগলে আমাকে জিজ্ঞেস করুন! 😊"
 _REPLIES = {
-    "greet": (["Hello! 👋 Welcome to the Sonali Bank assistant.", "Hi there! 👋 Nice to see you."],
-              ["আসসালামু আলাইকুম! 👋 সোনালী ব্যাংক সহকারীতে স্বাগতম।"]),
+    "greet": (["Hello! 👋 This is SARA, your Sonali Bank assistant.", "Hi there! 👋 Nice to see you."],
+              ["আসসালামু আলাইকুম! 👋 আমি সারা, আপনার সোনালী ব্যাংক সহকারী।"]),
     "how": (["I'm doing great, thank you for asking! 😊 I hope you are well too.",
              "I'm fine and ready to help. Thanks for asking! 😊"], ["আমি ভালো আছি, ধন্যবাদ! আশা করি আপনিও ভালো আছেন। 😊"]),
-    "who": (["I'm the Sonali Bank AI Assistant, an internship prototype. I answer questions from the bank's official "
+    "who": (["I'm **SARA**, the Sonali Automated Response Assistant (an internship prototype). I answer questions from the bank's official "
              "information, show step-by-step guides and forms, and find branches and ATMs."],
-            ["আমি সোনালী ব্যাংক এআই সহকারী (ইন্টার্নশিপ প্রোটোটাইপ)। ব্যাংকের অফিসিয়াল তথ্য থেকে উত্তর দিই, ধাপে ধাপে "
+            ["আমি **সারা** (সোনালী অটোমেটেড রেসপন্স অ্যাসিস্ট্যান্ট), একটি ইন্টার্নশিপ প্রোটোটাইপ। ব্যাংকের অফিসিয়াল তথ্য থেকে উত্তর দিই, ধাপে ধাপে "
              "গাইড ও ফরম দেখাই এবং শাখা/এটিএম খুঁজে দিই।"]),
     "can": (["I can explain how to open an account, use e-Wallet and eSheba, give you official forms, tell you minimum "
              "balances, loan documents, the helpline, and find the nearest branch or ATM."],
@@ -159,8 +159,15 @@ def off_topic(question: str, bangla: bool) -> dict | None:
     """A question with no banking words at all ("what's the weather?") gets a polite, positive reply."""
     if BANK_WORDS.search(normalise(question)):
         return None
+    try:   # words that appear in the bank's documents ("cash", "capital") mean it may be a banking question
+        from Model.keyword_search import get_index
+        known = [t for t in tokens(question) if len(t) >= 4 and t in get_index().vocabulary and t not in {"world", "what"}]
+        if known:
+            return None
+    except Exception:
+        pass
     answer = (("এটি আমার জানা বিষয়ের বাইরে, দুঃখিত! আমি সোনালী ব্যাংকের তথ্য সহকারী। " + _HELP_BN) if bangla else
-              ("That's a good question, but it's outside what I know. I'm the Sonali Bank assistant, so I'm best at "
+              ("That's a good question, but it's outside what I know. I'm SARA, the Sonali Bank assistant, so I'm best at "
                "banking topics. " + _HELP_EN))
     return {"status": "answered", "route": "small_talk", "answer": answer,
             "suggestions": list(_SMALL_TALK_SUGGESTIONS[1 if bangla else 0])}

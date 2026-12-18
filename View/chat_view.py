@@ -527,7 +527,9 @@ def main():
         reason = "logged_out_idle" if st.query_params.get("logout") == "idle" else "logged_out"
         _logout(reason)
         st.query_params.clear()
-    st.iframe(extras_html(_lang(), bool(_profile())), height=1)
+    first = (_profile() or {}).get("name", "").split(" ")[0]
+    st.iframe(extras_html(_lang(), bool(_profile()), first,
+                          {"files": _t("files"), "mb": _t("mb_tab"), "chat": _t("chat_tab")}), height=1)
     if not _profile():
         cols = st.columns([0.7, 0.3])
         _language_switch(cols[1])

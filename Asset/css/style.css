@@ -104,3 +104,6 @@ div[data-testid="stPopover"] button { font-weight: 800; color: var(--sb-green); 
   div[data-testid="stChatMessage"] { padding: .35rem; font-size: .85rem; }
   .sb-call { font-size: .75rem; padding: .25rem .5rem; }
 }
+
+/* Voice buttons sit where the character counter was; the 600-character limit still applies. */
+[data-testid="stChatInput"] [data-testid="InputInstructions"] { display: none !important; }

@@ -18,7 +18,13 @@ buttons when a question is unclear. Chats are kept in a sidebar like ChatGPT/Cla
   "Sonali Bank" in a question no longer pulls in unrelated answers.
 - **Shared learning memory** (`Model/learned_memory.py`): good answers are remembered for all later users, and
   when a user clicks a "Did you mean" button SARA learns what the unclear question meant.
-- **Voice:** mic button for voice typing and a wave button for hands-free voice chat (SARA reads answers aloud).
+- **Voice typing (mic button):** keeps listening and writes your words live into the message box; you can still type and
+  edit while it listens. Tap the mic again to stop.
+- **Voice chat (wave button):** opens a pop-up with a talking gold taka coin. Speak, and SARA answers in text in the
+  pop-up and out loud, then listens again. Tap the coin to interrupt. Voice commands: "new chat", "switch to Bangla" /
+  "English", "repeat", "scroll up/down", "my files", "minimum balance page", "call the helpline", "log out", "stop".
+- **If voice does nothing:** use Chrome or Edge, open SARA at `http://localhost:8501`, and allow the microphone
+  (lock icon in the address bar). Chrome and Edge need internet for speech recognition. SARA now says which of these is wrong.
 - **Files:** attach PDF, Word, text or photos with "+"; SARA answers from the file. Files stay in **My files**
   until logout (never saved on disk); type and content checks protect against harmful files.
 - **"Please wait" messages** while searching; warnings and sources are behind a **!** button.
@@ -68,7 +74,7 @@ Division (Business IT), Sonali Bank PLC, CSC 4299, AIUB.
 | `View/chat_view.py`, `View/chat_state.py`, `app.py` | Streamlit chat with New chat and recent chats, forms, pictures | 7 |
 | `Asset/css/style.css`, `Asset/forms/`, `Asset/images/` | Theme; official PDF forms; app screenshots and lists | 7 |
 | `Model/location_db.py` | Branch/ATM SQLite database and free-text search | 8 |
-| `tests/`, `scripts/evaluate.py` | 165 automated tests and the 26-question evaluation | 9 |
+| `tests/`, `scripts/evaluate.py` | 167 automated tests and the 26-question evaluation | 9 |
 | `data/` | Source register, downloaded official documents, chunks, branch/ATM CSVs | 2, 3, 8 |
 | `docs/` | Backend contract and evaluation results | 6, 9, 10 |
 | `legacy-php-site/` | The earlier PHP website with an intent-classifier chatbot | – |
@@ -121,7 +127,7 @@ streamlit run app.py
 ## Tests
 
 ```
-python -m pytest -q tests          # 165 tests; the language model is replaced by fakes
+python -m pytest -q tests          # 167 tests; the language model is replaced by fakes
 python scripts\evaluate.py         # 26 real questions end to end with Qwen2.5 (Ollama must run)
 ```
 

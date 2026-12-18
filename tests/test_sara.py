@@ -126,5 +126,19 @@ def test_extras_html_is_safe_and_has_the_features():
     assert "?logout=idle" in page and '"warn": 480' in page and '"logout": 600' in page
 
 
+
+def test_voice_chat_and_typing_are_built_in():
+    page = extras_html("bn", True, "Mahid", {"files": "My files"})
+    assert "sara-vc" in page and "vcPoll" in page and "continuous = true" in page      # pop-up and live typing
+    assert '"lang": "bn-BD"' in page and '"first": "Mahid"' in page
+    for words in ("new chat", "switch to Bangla", "log out"):                               # voice commands hint
+        assert words in page
+    assert "getUserMedia" in page and "not-allowed" in page                                 # clear mic errors
+
+
+def test_extras_name_cannot_break_out_of_the_script():
+    page = extras_html("en", True, "</script><img src=x onerror=alert(1)>")
+    assert page.count("</script>") == 1
+
 def test_speech_text_has_no_markdown():
     assert speech_text("### Title\n1. **Call** [16639](tel:16639) now") == "Title 1. Call 16639 now"

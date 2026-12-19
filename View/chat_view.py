@@ -91,7 +91,7 @@ TEXT = {
            "mb_sub": "প্রতিটি হিসাব খুলতে প্রথমবার কত টাকা জমা দিতে হয় (অফিসিয়াল ওয়েবসাইট থেকে)।",
            "shown_for": "এই প্রশ্নের ফলাফল", "did_you_mean": "আপনি কি এটি বোঝাতে চেয়েছেন:", "related": "সম্পর্কিত:",
            "cached": "⚡ তাৎক্ষণিক (মেমরি থেকে)", "sources": "সূত্র", "slow": "খুব দ্রুত প্রশ্ন করছেন। কয়েক সেকেন্ড "
-           "অপেক্ষা করে আবার চেষ্টা করুন।", "download": "⬇️ PDF ডাউনলোড", "official": "অফিসিয়াল লিংক ↗",
+           "অপেক্ষা করে আবার চেষ্টা করুন।", "download": "⬇️ ডাউনলোড", "official": "অফিসিয়াল লিংক ↗",
            "pictures": "🖼️ ছবি দেখুন"},
 }
 
@@ -156,6 +156,12 @@ def _prepare():
         return ensure_ready(log=lambda *_: None)
     except Exception as error:  # shown in the status panel; answers still explain the problem
         return {"error": str(error)}
+
+
+def _mime(file_name):
+    """Download type by extension; only files from Asset/forms are ever offered."""
+    return {"doc": "application/msword", "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            }.get(file_name.rsplit(".", 1)[-1].lower(), "application/pdf")
 
 
 @st.cache_data(show_spinner=False)
@@ -436,7 +442,7 @@ def _render_reply(reply, key, question=""):
                          f"</span></div>", unsafe_allow_html=True)
         try:
             cols[1].download_button(_t("download"), data=_file_bytes(form["path"]), file_name=form["file"],
-                                    mime="application/pdf", key=f"dl_{key}_{i}", width="stretch", on_click="ignore")
+                                    mime=_mime(form["file"]), key=f"dl_{key}_{i}", width="stretch", on_click="ignore")
         except OSError:
             pass
         if form.get("url"):

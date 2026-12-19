@@ -40,7 +40,7 @@ TEST_SET = [
     ("Who can get a Digital Nano Loan?", "Loan", "answered", "Digital Nano Loan"),
     ("Is there a processing fee for the personal loan?", "Loan", "answered", "Personal Loan"),
     ("How do I register for SMS banking?", "Service", "answered", "SMS Services"),
-    ("What is the credit card cash withdrawal limit?", "Service", "answered", "Credit Card Guideline|Card Services"),
+    ("What is the credit card cash withdrawal limit?", "Service", "answered", "Credit Card Guideline|Card Services|Sonali Credit Card Guideline 2020 and card forms"),
     ("When are branches open on Friday?", "Service", "answered", "Branch Opening and Closing Time"),
     ("How can I rent a locker?", "Service", "answered", "Locker Service"),
     ("ATM in Sylhet", "Location", "location", "Official branch / ATM list"),

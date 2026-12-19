@@ -181,7 +181,7 @@ def render(guide: dict, question: str = "", bangla=None) -> dict:
         lines.append(f"💡 {guide['note']}")
     forms = [f for f in (guide_store.form_info(fid) for fid in guide.get("forms", [])) if f]
     if forms:
-        lines.append("📄 " + ("নিচ থেকে PDF ডাউনলোড করুন।" if bangla else "Download the PDF below."))
+        lines.append("📄 " + ("নিচ থেকে ফরম ডাউনলোড করুন।" if bangla else "Download the form below."))
     # Phone screenshots are shown side by side; document pages and lists ("wide") full width on request.
     images = [{"file": guide_store.image_path(name), "caption": caption, "wide": name.startswith(WIDE_IMAGES),
                "small": name.startswith(SMALL_IMAGES)}

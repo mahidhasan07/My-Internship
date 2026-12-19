@@ -9,6 +9,12 @@ forms to download**, shows **app pictures**, and finds **branches and ATMs** fro
 It understands **English and Bangla**, fixes small spelling mistakes, and offers **"Did you mean ...?"**
 buttons when a question is unclear. Chats are kept in a sidebar like ChatGPT/Claude (New chat, recent chats).
 
+**New: card services.** 12 more official Card Division forms (e-commerce, US dollar endorsement, payment slip,
+limit increase, dispute, letter of authority, CIB undertaking, D.P. note F-61, F-63, revival letter F-108,
+supplementary documents) and instant answers from the 2020 Sonali Credit Card Guideline (Circular 232): who can
+apply and documents, limits and card types, fees and interest, cash limits, paying the bill, using the card
+abroad, online payments, failed ATM transactions and Card Division contacts.
+
 **New in round 4 (SARA):**
 - **Branding:** SARA logo and avatar; login with your name and how to be addressed (Sir / Madam / name);
   greeting by time of day ("Good Evening, Mahid Hasan Sir") and "Hi Mahid, this is SARA…"; 👨‍💼/👩‍💼 avatars.
@@ -74,7 +80,7 @@ Division (Business IT), Sonali Bank PLC, CSC 4299, AIUB.
 | `View/chat_view.py`, `View/chat_state.py`, `app.py` | Streamlit chat with New chat and recent chats, forms, pictures | 7 |
 | `Asset/css/style.css`, `Asset/forms/`, `Asset/images/` | Theme; official PDF forms; app screenshots and lists | 7 |
 | `Model/location_db.py` | Branch/ATM SQLite database and free-text search | 8 |
-| `tests/`, `scripts/evaluate.py` | 167 automated tests and the 26-question evaluation | 9 |
+| `tests/`, `scripts/evaluate.py` | 177 automated tests and the 26-question evaluation | 9 |
 | `data/` | Source register, downloaded official documents, chunks, branch/ATM CSVs | 2, 3, 8 |
 | `docs/` | Backend contract and evaluation results | 6, 9, 10 |
 | `legacy-php-site/` | The earlier PHP website with an intent-classifier chatbot | – |
@@ -127,7 +133,7 @@ streamlit run app.py
 ## Tests
 
 ```
-python -m pytest -q tests          # 167 tests; the language model is replaced by fakes
+python -m pytest -q tests          # 177 tests; the language model is replaced by fakes
 python scripts\evaluate.py         # 26 real questions end to end with Qwen2.5 (Ollama must run)
 ```
 

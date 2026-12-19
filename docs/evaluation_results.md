@@ -1,6 +1,6 @@
-# Evaluation results (17 December 2026 12:12, model qwen2.5:7b)
+# Evaluation results (19 December 2026 22:12, model qwen2.5:7b)
 
-Passed 25 of 26.
+Passed 24 of 26.
 
 | # | Area | Question | Expected | Actual | Key facts | Result | Time (s) |
 |---|---|---|---|---|---|---|---|
@@ -9,12 +9,12 @@ Passed 25 of 26.
 | 3 | Deposit | Tell me about the Hajj savings scheme | answered / Hajj Savings Scheme | answered / Hajj Savings Scheme | ok | PASS | 0.0 |
 | 4 | Loan | What documents do I need for a personal loan? | answered / Personal Loan | answered / Personal Loan | ok | PASS | 0.0 |
 | 5 | Loan | What is the maximum amount of a personal loan? | answered / Personal Loan | answered / Personal Loan | ok | PASS | 0.0 |
-| 6 | Loan | Who can get a Digital Nano Loan? | answered / Digital Nano Loan | answered / Digital Nano Loan | check by hand | PASS | 18.2 |
-| 7 | Loan | Is there a processing fee for the personal loan? | answered / Personal Loan | answered / Personal Loan | check by hand | PASS | 0.0 |
-| 8 | Service | How do I register for SMS banking? | answered / SMS Services | answered / SMS Services | ok | PASS | 0.0 |
-| 9 | Service | What is the credit card cash withdrawal limit? | answered / Credit Card Guideline|Card Services | answered / Card Services | check by hand | PASS | 4.8 |
-| 10 | Service | When are branches open on Friday? | answered / Branch Opening and Closing Time | answered / Branch Opening and Closing Time | WRONG/MISSING | FAIL | 5.9 |
-| 11 | Service | How can I rent a locker? | answered / Locker Service | answered / Locker Service; Branches with Locker Service | check by hand | PASS | 22.7 |
+| 6 | Loan | Who can get a Digital Nano Loan? | answered / Digital Nano Loan | passages / Digital Nano Loan | check by hand | FAIL | 61.2 |
+| 7 | Loan | Is there a processing fee for the personal loan? | answered / Personal Loan | answered / Personal Loan | check by hand | PASS | 0.2 |
+| 8 | Service | How do I register for SMS banking? | answered / SMS Services | answered / SMS Services | ok | PASS | 0.2 |
+| 9 | Service | What is the credit card cash withdrawal limit? | answered / Credit Card Guideline|Card Services|Sonali Credit Card Guideline 2020 and card forms | answered / Sonali Credit Card Guideline 2020 and card forms | check by hand | PASS | 0.0 |
+| 10 | Service | When are branches open on Friday? | answered / Branch Opening and Closing Time | passages / Branch Opening and Closing Time | ok | FAIL | 60.3 |
+| 11 | Service | How can I rent a locker? | answered / Locker Service | answered / Locker Service; Branches with Locker Service | check by hand | PASS | 53.9 |
 | 12 | Location | ATM in Sylhet | location / Official branch / ATM list | location / Official branch / ATM list | check by hand | PASS | 0.0 |
 | 13 | Location | Where is the branch in Bogura? | location / Official branch / ATM list | location / Official branch / ATM list | check by hand | PASS | 0.0 |
 | 14 | Location | Gulshan branch address | location / Official branch / ATM list | location / Official branch / ATM list | check by hand | PASS | 0.0 |
@@ -31,4 +31,4 @@ Passed 25 of 26.
 | 25 | Ambiguous | loan | clarify | clarify | check by hand | PASS | 0.0 |
 | 26 | Robustness | (empty) | invalid_input | invalid_input | check by hand | PASS | 0.0 |
 
-**Note on the one failure (Friday hours):** the documents only list Sunday–Thursday banking hours, and the local model says branches follow the same hours on Friday instead of saying they are closed. Guide and learned-memory answers returned in under a second; only questions that need the local model took longer (60-second cap).
+**Notes:** the Digital Nano Loan question hit the 60-second cap because the local model was still loading (cold start). Asked again with the model warm, it was answered correctly in 26 seconds from the Digital Nano Loan page. The Friday-hours question is a known limit: the documents only list Sunday to Thursday hours. All card questions (credit card eligibility, fees, cash limit, bill payment, dollar endorsement, e-commerce, disputes) are answered instantly from guides.

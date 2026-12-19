@@ -142,3 +142,29 @@ def test_extras_name_cannot_break_out_of_the_script():
 
 def test_speech_text_has_no_markdown():
     assert speech_text("### Title\n1. **Call** [16639](tel:16639) now") == "Title 1. Call 16639 now"
+
+
+# ---------------------------------------------------------------- card forms and guideline (Circular 232)
+@pytest.mark.parametrize("question, guide_id", [
+    ("What is the credit card cash withdrawal limit?", "credit_card_charges"),
+    ("credit card annual fee", "credit_card_charges"),
+    ("how do i pay my credit card bill", "credit_card_payment"),
+    ("dollar endorsement", "credit_card_usd"),
+    ("how to enable e-commerce on my credit card", "card_ecommerce"),
+    ("ATM did not give money but my account was debited", "card_dispute"),
+    ("increase my credit card limit", "credit_card_manage"),
+    ("card division phone number", "card_contacts"),
+    ("How do I block my debit card?", "debit_card_services"),
+])
+def test_card_questions_get_instant_answers(question, guide_id):
+    r = answer_question(question, search=never, generate=never, web=False)
+    assert r["status"] == "answered" and r["guide_id"] == guide_id
+
+
+def test_every_form_file_exists_and_links_to_the_official_site():
+    import json
+    import config
+    forms = json.loads((config.KNOWLEDGE_DIR / "forms.json").read_text(encoding="utf-8"))
+    for f in forms:
+        assert (config.FORMS_DIR / f["file"]).is_file(), f["file"]
+        assert f["url"].startswith("https://www.sonalibank.com.bd/"), f["id"]

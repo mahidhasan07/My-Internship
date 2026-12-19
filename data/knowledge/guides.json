@@ -1527,40 +1527,78 @@
  },
  {
   "id": "credit_card_apply",
-  "title": "Apply for a credit or prepaid card",
+  "title": "Apply for a Sonali credit card (or prepaid card)",
   "title_bn": "ক্রেডিট / প্রিপেইড কার্ডের আবেদন",
   "questions": [
    "How do I apply for a credit card?",
    "credit card application form",
    "prepaid card",
-   "ক্রেডিট কার্ড পাব কিভাবে"
+   "ক্রেডিট কার্ড পাব কিভাবে",
+   "Who can get a credit card?",
+   "credit card eligibility",
+   "documents for credit card",
+   "what papers do I need for a credit card",
+   "credit card age limit",
+   "how much credit card limit can I get",
+   "credit card limit for government employee",
+   "credit card against FDR",
+   "supplementary credit card",
+   "ক্রেডিট কার্ডের জন্য কি কি কাগজ লাগে"
   ],
   "keywords": [
    "credit card",
    "prepaid card",
    "ক্রেডিট কার্ড",
-   "প্রিপেইড"
+   "প্রিপেইড",
+   "credit card eligibility",
+   "credit card documents",
+   "supplementary card",
+   "visa platinum",
+   "visa gold",
+   "visa silver",
+   "ক্রেডিট কার্ডের যোগ্যতা"
   ],
   "steps": [
-   "Download the **credit card application form** (or the **prepaid card form**) below.",
-   "Fill it in and sign it.",
-   "Submit it at your branch with the documents the branch asks for."
+   "Download the **credit card application form** below (or the **prepaid card form** for a prepaid card).",
+   "Attach 1 attested passport-size colour photo, attested copies of your **NID/passport** and **e-TIN**, your latest **salary statement**, the employer's **NOC** and the **Letter of Authority**.",
+   "Fill in the **CIB undertaking** and the loan declaration, and give 2 references.",
+   "Submit everything at your branch. The branch forwards it to the Card Division, Head Office.",
+   "When approved, sign the charge documents (**D.P. note F-61, delivery letter F-63, revival letter F-108**)."
   ],
-  "note": "Ask me about card limits and charges, for example 'What is the credit card cash withdrawal limit?'.",
+  "note": "Business owners need a trade licence, 3 years in business, 6 months' bank statement and a guarantee from a Sonali Bank officer (Principal Officer or above). Deposit-backed cards need a lien on the deposit.",
   "forms": [
    "credit_card",
-   "prepaid_card"
+   "prepaid_card",
+   "cc_authority",
+   "cib_undertaking",
+   "cc_supplementary",
+   "dp_note",
+   "dp_delivery",
+   "revival_letter"
   ],
   "links": [
+   [
+    "Credit card guideline (Circular 232)",
+    "https://www.sonalibank.com.bd/PDF_file/cards/Circular-232.pdf"
+   ],
    [
     "Card services page",
     "https://www.sonalibank.com.bd/card.php"
    ]
   ],
-  "source": "KB-06",
+  "source": "KB-08",
   "related": [
+   "credit_card_charges",
+   "credit_card_payment",
    "debit_card_apply"
-  ]
+  ],
+  "intro": "You need a **savings or current account at Sonali Bank** and a **valid e-TIN**. Age **18 to 59** (60 for freedom fighters; up to 65 if retired).",
+  "bullets": [
+   "**Limit:** salaried people up to 6 months' basic salary (net salary at least Tk 20,000 for government and similar staff); pensioners up to 6 months' pension; businessmen up to Tk 2.25 lakh; against FDR/deposit schemes up to 80% of the balance (max Tk 25 lakh).",
+   "**Card type:** Silver up to Tk 4 lakh, Gold above Tk 4 lakh, Platinum Tk 8 lakh or more. Valid for 5 years.",
+   "**Supplementary card:** for family members aged 18+ (students 16 to 18 too) on the main cardholder's request."
+  ],
+  "fact": true
  },
  {
   "id": "locker_branches",
@@ -1635,7 +1673,12 @@
    "visa_debit",
    "credit_card",
    "prepaid_card",
-   "nid_fee"
+   "nid_fee",
+   "card_ecom",
+   "usd_endorse",
+   "cc_payment_slip",
+   "card_dispute",
+   "cc_limit_increase"
   ],
   "links": [
    [
@@ -2221,6 +2264,317 @@
   "related": [
    "dps_rd",
    "contact_helpline"
+  ]
+ },
+ {
+  "id": "credit_card_charges",
+  "title": "Credit card fees, interest and limits",
+  "title_bn": "ক্রেডিট কার্ডের ফি, সুদ ও লিমিট",
+  "questions": [
+   "What are the credit card fees and charges?",
+   "What are the credit card charges?",
+   "credit card annual fee",
+   "credit card interest rate",
+   "What is the credit card cash withdrawal limit?",
+   "how much cash can I withdraw with credit card",
+   "credit card late payment fee",
+   "credit card daily limit",
+   "credit card minimum payment",
+   "credit card EMI",
+   "ক্রেডিট কার্ডের বার্ষিক ফি কত",
+   "ক্রেডিট কার্ডের সুদের হার"
+  ],
+  "keywords": [
+   "credit card fee",
+   "annual fee",
+   "credit card charge",
+   "credit card interest",
+   "cash withdrawal limit",
+   "cash advance",
+   "late payment fee",
+   "minimum payment",
+   "minimum due",
+   "emi",
+   "over limit",
+   "ক্রেডিট কার্ডের ফি",
+   "credit card fees",
+   "fees and charges",
+   "credit card charges",
+   "card charges",
+   "charges",
+   "credit card cost",
+   "cost of credit card"
+  ],
+  "fact": true,
+  "intro": "Charges for customers (Sonali Bank staff pay less). VAT is extra.",
+  "bullets": [
+   "**Annual fee:** Silver Tk 800, Gold Tk 1,700, Platinum Tk 2,500 (staff Tk 500). Renewal is the same.",
+   "**Interest:** 16% a year (staff 14%). **No interest for up to 50 days** on purchases if you pay the full bill by the due date.",
+   "**Cash limit:** up to **50%** of your limit from ATMs; purchases up to 100%. Per day Tk 1,00,000 (Silver/Gold) or Tk 2,00,000 (Platinum); Tk 40,000 per ATM withdrawal, Tk 50,000 per POS purchase, 8 transactions a day.",
+   "**Cash advance fee:** free at Sonali Bank ATMs; other banks' ATMs Tk 100 or 1.5% (whichever is higher).",
+   "**Minimum payment:** 5% of the outstanding or Tk 500, whichever is higher. **Late fee:** Tk 400 (staff Tk 200). **Over limit:** Tk 500.",
+   "**Other:** card replacement Tk 300, PIN change Tk 100, supplementary card Tk 300, endorsement Tk 200, e-commerce activation Tk 100, duplicate statement Tk 50.",
+   "**EMI:** 0% instalments up to 6 months at listed shops for purchases of Tk 20,000 or more."
+  ],
+  "note": "From the Sonali Credit Card Guideline (Circular 232, 2020). Charges can change; please confirm with the Card Division or your branch.",
+  "links": [
+   [
+    "Credit card guideline (Circular 232)",
+    "https://www.sonalibank.com.bd/PDF_file/cards/Circular-232.pdf"
+   ]
+  ],
+  "source": "KB-08",
+  "related": [
+   "credit_card_payment",
+   "credit_card_apply"
+  ]
+ },
+ {
+  "id": "credit_card_payment",
+  "title": "Pay your credit card bill",
+  "title_bn": "ক্রেডিট কার্ডের বিল পরিশোধ",
+  "questions": [
+   "How do I pay my credit card bill?",
+   "credit card bill payment",
+   "where can I pay credit card bill",
+   "credit card payment slip",
+   "pay credit card dues",
+   "ক্রেডিট কার্ডের বিল কিভাবে দিব"
+  ],
+  "keywords": [
+   "credit card bill",
+   "card bill",
+   "credit card payment",
+   "payment slip",
+   "pay credit card",
+   "credit card due",
+   "ক্রেডিট কার্ডের বিল"
+  ],
+  "fact": true,
+  "steps": [
+   "Download the **credit card payment slip** below or take one at any Sonali Bank branch.",
+   "Write your **16-digit card number**, name and mobile number clearly, and the amount (Taka, or the dollar part).",
+   "Pay at **any Sonali Bank branch** by cash, cheque or a debit instruction from your Sonali account.",
+   "Pay at least the **minimum due** (5% of the outstanding or Tk 500, whichever is higher) by the due date."
+  ],
+  "note": "Deposit a cheque at least one week before the due date; cash 1 day before (inside Dhaka) or 3 days before (outside Dhaka). Pay the full bill by the due date to avoid interest.",
+  "forms": [
+   "cc_payment_slip"
+  ],
+  "source": "KB-08",
+  "related": [
+   "credit_card_charges"
+  ]
+ },
+ {
+  "id": "credit_card_usd",
+  "title": "Use your credit card abroad: US dollar endorsement",
+  "title_bn": "বিদেশে ক্রেডিট কার্ড: ডলার এনডোর্সমেন্ট",
+  "questions": [
+   "How do I use my credit card abroad?",
+   "dollar endorsement on credit card",
+   "activate USD limit on credit card",
+   "endorse dollar in passport",
+   "credit card for travel abroad",
+   "international credit card",
+   "ক্রেডিট কার্ডে ডলার এনডোর্স"
+  ],
+  "keywords": [
+   "dollar endorsement",
+   "usd limit",
+   "endorse",
+   "passport endorsement",
+   "abroad",
+   "travel abroad",
+   "international",
+   "foreign currency",
+   "ডলার এনডোর্স",
+   "বিদেশে"
+  ],
+  "fact": true,
+  "steps": [
+   "Download the **US dollar limit activation** form below.",
+   "Write the dollar amount, your card number, passport number, purpose of travel and your return date, and sign it.",
+   "Submit it to the **Card Division** or an **AD (authorised dealer) branch** with your passport; they endorse the dollars in your passport. No cash dollars are needed.",
+   "The Card Division activates the dollar limit. **After you return, tell the Card Division** so the dollar limit is made inactive."
+  ],
+  "note": "Endorsement fee Tk 200. Dollars you spend are repaid in Taka at any Sonali Bank branch. Your Taka limit goes down by the dollar amount while it is active.",
+  "forms": [
+   "usd_endorse"
+  ],
+  "source": "KB-08",
+  "related": [
+   "card_ecommerce",
+   "credit_card_charges"
+  ]
+ },
+ {
+  "id": "card_ecommerce",
+  "title": "Turn on online (e-commerce) payments on your card",
+  "title_bn": "কার্ডে অনলাইন (ই-কমার্স) পেমেন্ট চালু",
+  "questions": [
+   "How do I enable e-commerce on my credit card?",
+   "e-commerce form for card",
+   "activate online payment on credit card",
+   "international online payment with card",
+   "card e-commerce application",
+   "ই-কমার্স চালু করব কিভাবে"
+  ],
+  "keywords": [
+   "e-commerce form",
+   "ecommerce application",
+   "enable e-commerce",
+   "online payment credit card",
+   "international online",
+   "cardactivation",
+   "ই-কমার্স"
+  ],
+  "fact": true,
+  "steps": [
+   "Download the **e-commerce application** below.",
+   "Write your card number, the amount you want (up to **Tk 50,000** per transaction), account number, mobile and email, and sign it.",
+   "Scan it and email it with your documents to **cardactivation@sonalibank.com.bd**, copy to **dgmcard@sonalibank.com.bd**. Your signature is verified.",
+   "For **international** online payments, endorse and activate the dollar part of your card first."
+  ],
+  "note": "Your mobile number must match the one in your card application. If your phone or card is lost, call the Card Division at once to stop online payments: 01708128999, 01708452493, 01755-583686, 01755-583687. Debit card holders can also change the e-commerce limit with the Customer Service Application at the branch.",
+  "forms": [
+   "card_ecom"
+  ],
+  "source": "KB-08",
+  "related": [
+   "credit_card_usd",
+   "debit_card_services",
+   "card_contacts"
+  ]
+ },
+ {
+  "id": "card_dispute",
+  "title": "ATM, POS or online payment failed but money was taken",
+  "title_bn": "এটিএম/পস/অনলাইনে টাকা কেটে নিয়েছে কিন্তু টাকা পাইনি",
+  "questions": [
+   "ATM did not give money but my account was debited",
+   "money deducted but ATM no cash",
+   "failed ATM transaction refund",
+   "POS payment failed but money cut",
+   "card dispute",
+   "dispute application",
+   "এটিএম থেকে টাকা বের হয়নি কিন্তু কেটে নিয়েছে",
+   "ATM took my money",
+   "atm cut my money but no cash",
+   "ATM কার্ডে টাকা কেটেছে"
+  ],
+  "keywords": [
+   "dispute",
+   "atm dispute",
+   "failed transaction",
+   "debited but",
+   "money deducted",
+   "no cash",
+   "refund",
+   "reversal",
+   "টাকা কেটে",
+   "টাকা বের হয়নি",
+   "atm took",
+   "took my money"
+  ],
+  "fact": true,
+  "steps": [
+   "Download the **ATM/POS/e-commerce dispute application** below (Word file) or take it at your branch.",
+   "Write your card and account number, the **date and time**, the **exact amount** of each transaction, the ATM (bank and branch) or shop name, and how many times your account was debited.",
+   "Sign the declaration and submit it at **your branch**; the dealing officer or manager signs it and sends it on.",
+   "You can also email the Card Division at **atmdispute@sonalibank.com.bd**."
+  ],
+  "note": "Keep the ATM slip or SMS if you have it. Do not share your card PIN or OTP with anyone.",
+  "forms": [
+   "card_dispute"
+  ],
+  "source": "KB-08",
+  "related": [
+   "card_contacts",
+   "debit_card_services"
+  ]
+ },
+ {
+  "id": "credit_card_manage",
+  "title": "Activate, replace or raise the limit of a credit card",
+  "title_bn": "ক্রেডিট কার্ড চালু, পরিবর্তন বা লিমিট বাড়ানো",
+  "questions": [
+   "How do I activate my credit card?",
+   "credit card activation",
+   "increase credit card limit",
+   "credit card limit increase application",
+   "lost credit card",
+   "replace expired credit card",
+   "renew credit card",
+   "ক্রেডিট কার্ডের লিমিট বাড়াতে চাই",
+   "increase my credit card limit",
+   "credit card limit increase"
+  ],
+  "keywords": [
+   "activate credit card",
+   "card activation",
+   "limit increase",
+   "increase limit",
+   "raise limit",
+   "credit card lost",
+   "expired card",
+   "renew credit card",
+   "লিমিট বাড়া"
+  ],
+  "fact": true,
+  "steps": [
+   "**Activate:** sign the Acknowledgement Slip that comes with the card and email the scan to **cardactivation@sonalibank.com.bd**, or activate it through your branch.",
+   "**Raise the limit:** fill in the **limit increase letter** (or the **new card and limit increase letter**) below, attach updated documents and submit it at your branch.",
+   "**Lost, damaged or expired card:** apply for a new card through your branch. Return the old card if it is damaged or expired.",
+   "The branch sends it to the Card Division, Head Office, for approval."
+  ],
+  "note": "If a card is lost or stolen, call the Card Division help desk at once: 01708128999, 01708452493, 01755-583686, 01755-583687. Card replacement fee Tk 300.",
+  "forms": [
+   "cc_limit_increase",
+   "cc_new_card_limit",
+   "credit_card"
+  ],
+  "source": "KB-08",
+  "related": [
+   "card_contacts",
+   "credit_card_charges"
+  ]
+ },
+ {
+  "id": "card_contacts",
+  "title": "Contact the Sonali Bank Card Division",
+  "title_bn": "কার্ড ডিভিশনের সাথে যোগাযোগ",
+  "questions": [
+   "Card Division phone number",
+   "card division email",
+   "who do I contact about my card",
+   "card helpdesk number",
+   "কার্ড ডিভিশনের নম্বর"
+  ],
+  "keywords": [
+   "card division",
+   "card helpdesk",
+   "card help desk",
+   "card hotline",
+   "dgmcard",
+   "কার্ড ডিভিশন"
+  ],
+  "fact": true,
+  "intro": "Card Division, Sonali Bank Head Office, Motijheel C/A, Dhaka-1000.",
+  "bullets": [
+   "**Help desk (mobile):** 01708128999, 01708452493, 01755-583686, 01755-583687",
+   "**Telephone:** 02-9560366, 02-9588675",
+   "**Card activation:** cardactivation@sonalibank.com.bd",
+   "**ATM / card disputes:** atmdispute@sonalibank.com.bd",
+   "**Credit and prepaid card deposits:** creditdeposit@sonalibank.com.bd",
+   "**ATM and booth problems:** atmsupport@sonalibank.com.bd",
+   "**Card Division head (DGM):** dgmcard@sonalibank.com.bd"
+  ],
+  "note": "For anything else, call the Sonali Bank call centre at 16639.",
+  "source": "KB-08",
+  "related": [
+   "card_dispute",
+   "credit_card_manage"
   ]
  }
 ]

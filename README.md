@@ -9,6 +9,26 @@ forms to download**, shows **app pictures**, and finds **branches and ATMs** fro
 It understands **English and Bangla**, fixes small spelling mistakes, and offers **"Did you mean ...?"**
 buttons when a question is unclear. Chats are kept in a sidebar like ChatGPT/Claude (New chat, recent chats).
 
+**New in round 6:**
+- **Quick internet answers:** when SARA has no information about a general question ("Who won the football
+  world cup?"), it searches the internet and replies in one or two sentences, marked "🌐 From the internet" and
+  "not from Sonali Bank". Questions about Sonali Bank or your own account are never sent to the internet, and
+  nor is anything with account numbers, phone numbers, e-mails or PIN/OTP words. Google's search API
+  (Custom Search JSON API) no longer accepts new customers and closes on 1 Jan 2027, so SARA uses DuckDuckGo
+  Instant Answers and Wikipedia (no key needed); set `BRAVE_API_KEY` to add the Brave Search API, or
+  `INTERNET_SEARCH=off` to switch it off (`Model/internet_search.py`).
+- **Faster voice chat:** no more "one moment, I'm checking". A spoken question gets an instant answer (guide,
+  memory, the matching sentences of the documents, or the internet; the slow language model is skipped) and SARA
+  says only one or two short sentences; the full answer is in the chat.
+- **About SARA:** "Who built you?" → "I was built by Software Engineer Mahid Hasan." Questions about how SARA was
+  built (language, model, code, database, servers) get "this is confidential".
+- **Cards:** a new overview answers "debit card fee", "difference between debit and credit card", "TakaPay card"
+  and "what cards does Sonali Bank have".
+- **Stronger protection** in four layers (`Controller/guard.py`, see [docs/SECURITY.md](docs/SECURITY.md)): attack
+  detection (prompt injection, role play, code, shell, SQL and template tricks, English and Bangla), files and web
+  text treated as data only, an output check that hides secrets and internal details, and a 2-minute pause after
+  3 attacks in 10 minutes.
+
 **New: card services.** 12 more official Card Division forms (e-commerce, US dollar endorsement, payment slip,
 limit increase, dispute, letter of authority, CIB undertaking, D.P. note F-61, F-63, revival letter F-108,
 supplementary documents) and instant answers from the 2020 Sonali Credit Card Guideline (Circular 232): who can
@@ -80,7 +100,7 @@ Division (Business IT), Sonali Bank PLC, CSC 4299, AIUB.
 | `View/chat_view.py`, `View/chat_state.py`, `app.py` | Streamlit chat with New chat and recent chats, forms, pictures | 7 |
 | `Asset/css/style.css`, `Asset/forms/`, `Asset/images/` | Theme; official PDF forms; app screenshots and lists | 7 |
 | `Model/location_db.py` | Branch/ATM SQLite database and free-text search | 8 |
-| `tests/`, `scripts/evaluate.py` | 177 automated tests and the 26-question evaluation | 9 |
+| `tests/`, `scripts/evaluate.py` | 250 automated tests and the 26-question evaluation | 9 |
 | `data/` | Source register, downloaded official documents, chunks, branch/ATM CSVs | 2, 3, 8 |
 | `docs/` | Backend contract and evaluation results | 6, 9, 10 |
 | `legacy-php-site/` | The earlier PHP website with an intent-classifier chatbot | – |
@@ -133,7 +153,7 @@ streamlit run app.py
 ## Tests
 
 ```
-python -m pytest -q tests          # 177 tests; the language model is replaced by fakes
+python -m pytest -q tests          # 250 tests; the language model is replaced by fakes
 python scripts\evaluate.py         # 26 real questions end to end with Qwen2.5 (Ollama must run)
 ```
 

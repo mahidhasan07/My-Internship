@@ -47,7 +47,7 @@ TEXT = {
                      "\"scroll down\", \"my files\", \"log out\", \"stop\".",
            "vcMute": "Pause mic", "vcUnmute": "Resume mic", "vcEnd": "End voice chat", "you": "You",
            "vcHello": "Hi {name}, this is SARA. I'm listening. How can I help you?",
-           "vcChecking": "One moment, I'm checking.", "vcMore": "The full details are in the chat.",
+           "vcMore": "The full details are in the chat.",
            "vcSlow": "That is taking too long. Please ask again, or type your question.",
            "cmdBye": "Okay, ending voice chat. Goodbye!", "cmdNew": "Done. I started a new chat.",
            "cmdLogout": "Logging you out. Goodbye!", "cmdEnglish": "Okay, I'll speak English now.",
@@ -72,7 +72,7 @@ TEXT = {
                      "\"আমার ফাইল\", \"লগ আউট\", \"বন্ধ করো\"।",
            "vcMute": "মাইক বিরতি", "vcUnmute": "মাইক চালু", "vcEnd": "ভয়েস চ্যাট শেষ", "you": "আপনি",
            "vcHello": "হ্যালো {name}, আমি সারা। বলুন, কীভাবে সাহায্য করতে পারি?",
-           "vcChecking": "এক মুহূর্ত, দেখছি।", "vcMore": "বিস্তারিত চ্যাটে দেখুন।",
+           "vcMore": "বিস্তারিত চ্যাটে দেখুন।",
            "vcSlow": "অনেক সময় লাগছে। আবার জিজ্ঞেস করুন বা লিখে পাঠান।",
            "cmdBye": "ঠিক আছে, ভয়েস চ্যাট বন্ধ করছি। বিদায়!", "cmdNew": "নতুন চ্যাট শুরু করেছি।",
            "cmdLogout": "লগ আউট করছি। বিদায়!", "cmdEnglish": "Okay, I'll speak English now.",
@@ -272,7 +272,7 @@ SCRIPT = r"""
     }
 
     // ---------------------------------------------------------------- voice chat pop-up
-    const vc = { open: false, rec: null, state: "idle", seen: new Set(), waiting: false, askedAt: 0, filler: null,
+    const vc = { open: false, rec: null, state: "idle", seen: new Set(), waiting: false, askedAt: 0,
                  last: "", muted: false, empties: 0, speakId: 0, lang: null, fatal: false };
     let vcEl = null;
     function vcLang() { return vc.lang || W.SARA_SETTINGS.lang; }
@@ -343,7 +343,7 @@ SCRIPT = r"""
       } else vcListen();
     }
     function vcClose() {
-      vc.open = false; vc.waiting = false; clearTimeout(vc.filler);
+      vc.open = false; vc.waiting = false;
       vcStopRec(); stopSpeaking(); setState("idle");
       if (vcEl) vcEl.style.display = "none";
       refreshButtons();
@@ -400,21 +400,16 @@ SCRIPT = r"""
       };
       next();
     }
+    const VOICE_MARK = "\u2063";                  // invisible: "this question came from voice chat"
     function shorten(text) {
-      const t = TT(vcLang()); if (text.length <= 420) return text;
-      let cut = text.slice(0, 420); const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("। "), cut.lastIndexOf("\n"));
-      if (end > 120) cut = cut.slice(0, end + 1);
+      const t = TT(vcLang()); if (text.length <= 260) return text;
+      let cut = text.slice(0, 260); const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("। "), cut.lastIndexOf("\n"));
+      if (end > 60) cut = cut.slice(0, end + 1);
       return cut.trim() + " " + t.vcMore;
     }
     function ask(q) {
       markSeen(); vc.waiting = true; vc.askedAt = Date.now(); setState("thinking");
-      setText(q); submitSoon();
-      clearTimeout(vc.filler);
-      vc.filler = setTimeout(() => { if (vc.waiting && vc.open) { const f = TT(vcLang()).vcChecking; addLine("sys", f); speakQuiet(f); } }, 2500);
-    }
-    function speakQuiet(text) {                    // a short "one moment" that does not change the state
-      if (!synth) return; const u = new SpeechSynthesisUtterance(text); u.lang = vcLang();
-      const v = pickVoice(u.lang); if (v) u.voice = v; u.rate = 1.08; synth.speak(u);
+      setText(VOICE_MARK + q); submitSoon();      // the mark asks the server for a fast, short voice answer
     }
     function vcPoll() {
       if (!vc.open || !vc.waiting) return;
@@ -423,7 +418,7 @@ SCRIPT = r"""
         if (Date.now() - vc.askedAt > 95000) { vc.waiting = false; addLine("sys", TT(vcLang()).vcSlow); vcListen(); }
         return;
       }
-      markSeen(); vc.waiting = false; clearTimeout(vc.filler);
+      markSeen(); vc.waiting = false;
       const said = marks[marks.length - 1].dataset.say || "";
       vc.last = said; addLine("sara", said); speak(shorten(said), vcListen);
     }

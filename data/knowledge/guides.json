@@ -1523,7 +1523,8 @@
   "related": [
    "debit_card_services",
    "credit_card_apply"
-  ]
+  ],
+  "intro": "A debit card is linked to your own Sonali Bank account: you spend or withdraw only the money in your account (cash 24/7 at ATMs, shopping, e-commerce, bill payment)."
  },
  {
   "id": "credit_card_apply",
@@ -2576,5 +2577,65 @@
    "card_dispute",
    "credit_card_manage"
   ]
+ },
+ {
+  "id": "cards_overview",
+  "title": "Sonali Bank cards: debit, credit and prepaid",
+  "title_bn": "সোনালী ব্যাংকের কার্ড: ডেবিট, ক্রেডিট ও প্রিপেইড",
+  "questions": [
+   "What cards does Sonali Bank have?",
+   "What is the difference between a debit card and a credit card?",
+   "What is a debit card?",
+   "What is a credit card?",
+   "Tell me about Sonali Bank cards",
+   "debit card fee",
+   "What is TakaPay card?",
+   "types of cards",
+   "debit card or credit card which is better",
+   "কার্ড সম্পর্কে জানতে চাই",
+   "ডেবিট কার্ড আর ক্রেডিট কার্ডের পার্থক্য কি",
+   "debit card charges",
+   "ডেবিট কার্ডের ফি কত"
+  ],
+  "keywords": [
+   "debit vs credit",
+   "difference between debit",
+   "takapay",
+   "taka pay",
+   "bangla qr",
+   "types of card",
+   "card types",
+   "debit card fee",
+   "debit card charge",
+   "debit card charges",
+   "ডেবিট ও ক্রেডিট",
+   "টাকাপে",
+   "কার্ডের ধরন",
+   "debit fee",
+   "debit charge",
+   "ডেবিট কার্ডের ফি"
+  ],
+  "intro": "Sonali Bank offers **debit cards**, **credit cards** and **prepaid cards**. A debit card spends your own money from your account; a credit card spends the bank's money up to a limit, and you pay it back later.",
+  "bullets": [
+   "**VISA debit card / TakaPay debit card:** linked to your savings or current account. Cash withdrawal 24/7 at ATMs, balance enquiry, mini statement, e-commerce, PIN change and bill payment.",
+   "**VISA credit card (Silver, Gold, Platinum):** limits up to Tk 5 lakh for Gold, dual currency (BDT and USD) through AD branches, cash up to 50% of the limit from any ATM, and up to 50 interest-free days on purchases.",
+   "**Credit card charges (Circular 232, 2020):** interest 16% a year, annual fee Silver Tk 800, Gold Tk 1,700, Platinum Tk 2,500, minimum due 5% or Tk 500, late fee Tk 400.",
+   "**Prepaid card:** load money first and spend it, useful when you have no account card.",
+   "**Bangla QR:** pay merchants by scanning a QR code."
+  ],
+  "note": "Debit card fees are set in the bank's schedule of charges, which changes from time to time. Please ask your branch or call 16639 for the current debit card fee. Ask me \"how do I get a debit card\" or \"how do I apply for a credit card\" for the steps and forms.",
+  "links": [
+   {
+    "label": "Sonali Bank card services",
+    "url": "https://www.sonalibank.com.bd/card.php"
+   }
+  ],
+  "source": "SVC-02",
+  "related": [
+   "debit_card_apply",
+   "credit_card_apply",
+   "credit_card_charges"
+  ],
+  "fact": true
  }
 ]

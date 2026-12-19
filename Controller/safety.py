@@ -6,6 +6,7 @@ credit decisions, and it says so instead of guessing.
 import re
 
 import config
+from Controller import guard
 
 SECRET_WARNING = ("Please do not share your PIN, OTP, password, CVV or card number here, or with anyone. "
                   "Sonali Bank never asks for them. If you have shared them by mistake, contact your branch "
@@ -70,7 +71,7 @@ def check(question: str) -> dict | None:
     norm = normalise(text)
 
     # 0. Attempts to change the rules, read secrets, or inject code / SQL
-    if _INJECTION.search(lower):
+    if _INJECTION.search(lower) or guard.is_attack(text):
         return {"status": "refused", "route": "safety", "answer": INJECTION_REPLY}
 
     # 1. Secrets: a PIN/OTP word next to digits, or anything that looks like a card number

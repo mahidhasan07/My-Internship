@@ -18,6 +18,10 @@ Returns a dict (the contract the Streamlit view uses):
     images     pictures to show [{"file", "caption"}] (guides)
     links      official pages [{"label", "url"}] (guides)
     corrected  the question after spelling correction, when it changed
+    say        a short version of the answer for reading aloud (one or two sentences)
+
+fast=True (voice chat) answers at once: no language model; the closest guide, memory, the matching sentences
+of the documents, the official website or a quick internet search.
 
 The search, generate and location functions can be passed in, so tests can replace them.
 """
@@ -27,7 +31,7 @@ import time
 from urllib.parse import quote_plus, urlparse
 
 import config
-from Controller import guide_matcher, intents, prompt_builder, router, safety
+from Controller import guard, guide_matcher, intents, prompt_builder, router, safety
 from Model import answer_cache, learned_memory
 
 FALLBACK = (f"{prompt_builder.NO_INFO_PHRASE} {config.OFFICIAL_CONTACT}")
@@ -59,15 +63,24 @@ def _default_locations(query):
     return search_locations(query)
 
 
+def _default_internet(question, lang="en"):
+    from Model.internet_search import search
+    return search(question, lang)
+
+
 def answer_question(question, history=None, *, lang=None, search=None, generate=None, find_locations=None,
-                    correct=None, guides=None, web=None, cache=None, learned_from=None) -> dict:
+                    correct=None, guides=None, web=None, cache=None, learned_from=None, internet=None,
+                    fast=False) -> dict:
     """lang: "en" or "bn" (the language the user picked; a Bangla question is always answered in Bangla).
     guides: None = the catalogue in data/knowledge/guides.json; [] switches guides off (tests).
     web: live lookup on the official website (None = Model.web_lookup when enabled; False = off).
     cache: repeated questions come from memory, and good answers are shared with later users through
            the learning memory (default on, off when tests pass their own functions).
     learned_from: the unclear question the user asked just before picking this one from "Did you mean";
-           SARA remembers the link so the next user who asks it that way is answered directly."""
+           SARA remembers the link so the next user who asks it that way is answered directly.
+    internet: quick internet search for general questions SARA has no information about
+           (None = Model.internet_search when the real search is used; False = off).
+    fast: voice chat, answer in about a second without the language model."""
     started = time.perf_counter()
     question = safety.clean(question or "")
     use_cache = cache if cache is not None else (search is None and generate is None and guides is None)
@@ -76,21 +89,59 @@ def answer_question(question, history=None, *, lang=None, search=None, generate=
     if reply:
         reply["cached"] = True
     else:
-        reply = _answer(question, history, lang, search or _default_search, generate or _default_generate,
+        net = (_default_internet if search is None else None) if internet is None else (internet or None)
+        reply = _answer(question, history, lang, search or _default_search,
+                        _no_model if fast else (generate or _default_generate),
                         find_locations or _default_locations, correct or _default_correct, guides,
                         (_default_web if search is None else None) if web is None else (web or None),
-                        learning=use_cache)
+                        learning=use_cache, internet=net)
         reply.setdefault("sources", [])
         reply.setdefault("suggestions", [])
         reply.setdefault("category", router.category(question))
-        if cacheable:
+        if cacheable and not reply.get("extractive"):
             answer_cache.put(question, lang, reply)
             if not reply.get("learned"):
                 learned_memory.remember(question, reply)
     if use_cache and learned_from and reply.get("status") in ("answered", "location"):
         learned_memory.learn_alias(learned_from, question)
+    reply["answer"] = guard.guard_output(reply.get("answer", ""))
+    reply["say"] = spoken(reply.get("answer", ""), guide_matcher.is_bangla(question) or lang == "bn")
     reply["latency_ms"] = round((time.perf_counter() - started) * 1000, 1)
     return reply
+
+
+class _NoModel(Exception):
+    pass
+
+
+def _no_model(system, user):
+    """Voice chat: never wait for the language model (the matching sentences are used instead)."""
+    raise _NoModel("fast mode")
+
+
+def spoken(markdown: str, bangla: bool = False, limit: int = 220) -> str:
+    """One or two short sentences to read aloud; the rest stays on the screen."""
+    text = (markdown or "").replace(intents._HELP_EN, "").replace(intents._HELP_BN, "")   # the "ask me" line
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)
+    text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"\[\d+\]", "", text)
+    lines = [ln for ln in text.splitlines() if ln.strip()]
+    body = [ln for ln in lines if not ln.lstrip().startswith("#")]      # headings are read only if nothing else
+    lines = body or lines
+    text = re.sub(r"^#+\s*|^\s*([-*]|\d+[.)])\s+|[*_`>|#]+", "", "\n".join(lines), flags=re.M)
+    text = re.sub(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]", "", text)
+    sentences = [x.strip() for x in re.split(r"(?<=[.!?।:])\s+|\n+", text) if len(x.strip()) > 1]
+    out = ""
+    for x in sentences:
+        x = x.rstrip(":") + ("" if x.rstrip(":")[-1:] in ".!?।" else ".")
+        if out and (len(out) + len(x) > limit or out.count(".") + out.count("।") + out.count("?") >= 2):
+            break
+        out = (out + " " + x).strip()
+    if len(out) > limit:
+        out = out[:limit].rsplit(" ", 1)[0] + "…"
+    if len(out) + 20 < len(" ".join(sentences)):
+        out += " আরও বিস্তারিত স্ক্রিনে দেখুন।" if bangla else " The details are on your screen."
+    return out
 
 
 def _cacheable(question, history):
@@ -100,7 +151,8 @@ def _cacheable(question, history):
     return router.retrieval_query(question, history) == question
 
 
-def _answer(question, history, lang, search, generate, find_locations, correct, guides, web, learning=False) -> dict:
+def _answer(question, history, lang, search, generate, find_locations, correct, guides, web, learning=False,
+            internet=None) -> dict:
     use_guides = guides is None or len(guides) > 0
     guide_list = guides if use_guides else []
     bangla = guide_matcher.is_bangla(question) or lang == "bn"
@@ -114,6 +166,10 @@ def _answer(question, history, lang, search, generate, find_locations, correct, 
         return intents.fraud_reply(question, bangla, find_locations)
     if blocked and blocked["status"] == "refused":
         return blocked
+    # ---- "Who built you?" and confidential questions about how SARA works ----
+    creator = intents.about_creator(question, bangla)
+    if creator:
+        return creator
     # ---- Greetings and chit-chat ----
     chat = intents.small_talk(question, bangla)
     if chat:
@@ -157,7 +213,8 @@ def _answer(question, history, lang, search, generate, find_locations, correct, 
     if learning and router.retrieval_query(fixed, history) == fixed:
         meant = learned_memory.alias(question) or learned_memory.alias(fixed)
         if meant and meant != question:
-            reply = _answer(meant, history, lang, search, generate, find_locations, correct, guides, web, False)
+            reply = _answer(meant, history, lang, search, generate, find_locations, correct, guides, web, False,
+                            internet)
             if reply.get("status") in ("answered", "location"):
                 reply["corrected"] = meant
                 reply["learned"] = True
@@ -177,17 +234,17 @@ def _answer(question, history, lang, search, generate, find_locations, correct, 
         chunks = search(query)
     except Exception:  # knowledge base missing or broken (details stay in the server log)
         logging.exception("search failed")
-        found = _best_effort(fixed, guide_list, web, bangla)
+        found = _best_effort(fixed, guide_list, web, bangla, internet, lang)
         if found:
             return found
         return {"status": "error", "route": "documents",
                 "answer": "The knowledge base is not available right now, so I cannot answer safely.",
                 "notice": "Search is unavailable. Please try again in a moment."}
     if not chunks:
-        return _best_effort(fixed, guide_list, web, bangla) or _no_information(fixed, guide_list, bangla)
+        return _best_effort(fixed, guide_list, web, bangla, internet, lang) or _no_information(fixed, guide_list, bangla)
     # A weak match would only make the model slow and vague: answer at once in another way instead.
     if max(c.get("rank_score", c.get("score") or 0) for c in chunks) < config.LLM_MIN_RANK:
-        return _best_effort(fixed, guide_list, web, bangla) or _no_information(fixed, guide_list, bangla)
+        return _best_effort(fixed, guide_list, web, bangla, internet, lang) or _no_information(fixed, guide_list, bangla)
 
     # ---- 2. Generate from the retrieved context only ---------------------------------
     context, used = prompt_builder.build_context(_unique(chunks))
@@ -196,10 +253,16 @@ def _answer(question, history, lang, search, generate, find_locations, correct, 
     try:
         raw = generate(prompt_builder.SYSTEM_PROMPT, user_prompt)
     except Exception as error:  # no model reachable (Ollama off, no API key, timeout): show the documents
+        if isinstance(error, _NoModel):    # voice chat: the matching sentences, at once
+            quick = _extractive(fixed, used)
+            if quick:
+                if corrected:
+                    quick["corrected"] = corrected
+                return quick
         logging.info("language model unavailable: %s", error)
         strong = [c for c in used if c.get("rank_score", c.get("score") or 0) >= PASSAGE_MIN_SCORE and _readable(c)]
         if not strong:
-            return _best_effort(fixed, guide_list, web, bangla) or _no_information(fixed, guide_list, bangla)
+            return _best_effort(fixed, guide_list, web, bangla, internet, lang) or _no_information(fixed, guide_list, bangla)
         used = strong
         reply = {"status": "passages", "route": "documents",
                  "answer": "Here is what the bank's documents say about this:\n\n" + _passages_markdown(used[:2]),
@@ -214,7 +277,7 @@ def _answer(question, history, lang, search, generate, find_locations, correct, 
     # ---- 3. Check the answer ------------------------------------------------------------
     answer = safe_markdown(_strip_no_info(raw or ""))
     if len(answer) < 25:  # empty, or the model said only that it has no information
-        return _best_effort(fixed, guide_list, web, bangla) or _no_information(fixed, guide_list, bangla)
+        return _best_effort(fixed, guide_list, web, bangla, internet, lang) or _no_information(fixed, guide_list, bangla)
 
     cited = sorted({int(n) for n in re.findall(r"\[(\d+)\]", answer) if 0 < int(n) <= len(used)})
     sources = _sources([used[i - 1] for i in cited] if cited else used)
@@ -255,9 +318,10 @@ def _web_answer(question, web, bangla):
             "notice": "Taken from the official website just now. Please confirm important details with your branch."}
 
 
-def _best_effort(question, guides, web, bangla):
+def _best_effort(question, guides, web, bangla, internet=None, lang=None):
     """The documents had no answer. Try, in order: the live official website, the closest guide,
-    and a friendly reply for questions that are not about banking. None = show "Did you mean ...?"."""
+    a quick internet search (general questions), and a friendly reply for questions that are not about
+    banking. None = show "Did you mean ...?"."""
     if web and intents.BANK_WORDS.search(question.lower()):
         found = _web_answer(question, web, bangla)
         if found:
@@ -272,7 +336,58 @@ def _best_effort(question, guides, web, bangla):
                                "This is my best guess for your question. If it is not what you meant, please ask in "
                                "another way.")
             return reply
+    if internet and not _BANK_SPECIFIC.search(question.lower()):
+        found = _internet_answer(question, internet, bangla, lang)
+        if found:
+            return found
     return intents.off_topic(question, bangla)
+
+
+# Questions about Sonali Bank itself or the user's own account are never sent to an internet search.
+_BANK_SPECIFIC = re.compile(r"\b(sonali|sbl|my|mine|branch\w*|e-?sheba|e-?wallet|routing|atm\w*|account\w*|a/c|"
+                            r"helpline|hotline|form|forms)\b|সোনালী|আমার|শাখা|হিসাব|একাউন্ট")
+
+
+def _internet_answer(question, internet, bangla, lang):
+    try:
+        found = internet(question, "bn" if guide_matcher.is_bangla(question) else "en")
+    except Exception:
+        found = None
+    if not found or not found.get("answer"):
+        return None
+    text = safe_markdown(guard.clean_external(found["answer"]))
+    if len(text) < 2:
+        return None
+    provider = found.get("provider") or "the internet"
+    intro = f"🌐 ইন্টারনেট থেকে ({provider}):" if bangla else f"🌐 From the internet ({provider}):"
+    url = found.get("url") or ""
+    sources = [{"title": f"{provider}", "section": found.get("title", ""), "url": url if url.startswith("https://")
+                else "", "page": None, "score": None}]
+    return {"status": "answered", "route": "internet", "answer": f"{intro} {text}", "sources": sources,
+            "notice": ("এটি ইন্টারনেটের সাধারণ তথ্য, সোনালী ব্যাংকের তথ্য নয়।" if bangla else
+                       "This is general information from the internet, not from Sonali Bank.")}
+
+
+def _extractive(question, chunks):
+    """Voice chat without the language model: the two sentences of the best passages that match the question."""
+    from Model.keyword_search import tokens
+    strong = [c for c in chunks if c.get("rank_score", c.get("score") or 0) >= PASSAGE_MIN_SCORE and _readable(c)][:2]
+    if not strong:
+        return None
+    wanted = set(tokens(question))
+    best_score, best = 0, []
+    for c in strong:
+        sentences = [x.strip(" -•*#>|") for x in re.split(r"(?<=[.!?।])\s+|\n+", c.get("text", ""))]
+        sentences = [x for x in sentences if 15 <= len(x) <= 300]
+        for i, sentence in enumerate(sentences):
+            hits = len(wanted & set(tokens(sentence)))
+            if hits > best_score:       # the best matching sentence and the one after it (usually the answer)
+                best_score, best = hits, sentences[i:i + 2]
+    if not best:
+        return None
+    answer = safe_markdown(" ".join(best))
+    return {"status": "answered", "route": "documents", "answer": answer, "sources": _sources(strong),
+            "extractive": True, "notice": "Quick answer taken from the bank's documents."}
 
 
 # ------------------------------------------------------------------------------ helpers

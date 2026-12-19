@@ -71,11 +71,25 @@ WEB_LOOKUP = _env("WEB_LOOKUP", "on").lower() not in ("off", "0", "false", "no")
 WEB_TIMEOUT_SECONDS = float(_env("WEB_TIMEOUT_SECONDS", "6"))
 WEB_CACHE_SECONDS = int(_env("WEB_CACHE_SECONDS", str(24 * 3600)))
 
+# ----- Internet search when SARA has no information (general questions) ---------------
+# Google's Custom Search JSON API is closed to new customers (Jan 2026) and ends on 1 Jan 2027, so SARA
+# uses keyless public APIs (DuckDuckGo Instant Answer, then Wikipedia). With BRAVE_API_KEY set, the
+# Brave Search API is tried first. Answers are short and clearly marked as coming from the internet.
+INTERNET_SEARCH = _env("INTERNET_SEARCH", "on").lower() not in ("off", "0", "false", "no")
+INTERNET_TIMEOUT_SECONDS = float(_env("INTERNET_TIMEOUT_SECONDS", "4"))
+INTERNET_CACHE_SECONDS = int(_env("INTERNET_CACHE_SECONDS", str(6 * 3600)))
+BRAVE_API_KEY = _env("BRAVE_API_KEY", "")
+
 # ----- Security ---------------------------------------------------------------------
+# Abuse lockout: after this many blocked attempts (prompt injection, code) in the window, the chat pauses.
+ABUSE_MAX_STRIKES = int(_env("ABUSE_MAX_STRIKES", "3"))
+ABUSE_WINDOW_SECONDS = int(_env("ABUSE_WINDOW_SECONDS", "600"))
+ABUSE_COOLDOWN_SECONDS = int(_env("ABUSE_COOLDOWN_SECONDS", "120"))
 RATE_LIMIT_QUESTIONS = int(_env("RATE_LIMIT_QUESTIONS", "15"))      # per visitor ...
 RATE_LIMIT_WINDOW_SECONDS = int(_env("RATE_LIMIT_WINDOW_SECONDS", "60"))  # ... in this many seconds
 SAFE_LINK_HOSTS = ("sonalibank.com.bd", "www.sonalibank.com.bd", "www.google.com", "google.com",
-                   "play.google.com", "apps.apple.com", "www.bb.org.bd")
+                   "play.google.com", "apps.apple.com", "www.bb.org.bd",
+                   "en.wikipedia.org", "bn.wikipedia.org")
 
 # ----- Accuracy and speed ---------------------------------------------------------------
 # The language model is only asked when the documents clearly match (hybrid rank score); otherwise

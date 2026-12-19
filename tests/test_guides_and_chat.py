@@ -94,7 +94,8 @@ def test_unknown_question_offers_did_you_mean_suggestions():
 
 
 def test_no_information_with_suggestions_asks_did_you_mean():
-    r = answer_question("card thing", search=no_search, generate=never)
+    # ("card thing" alone now gets the card overview guide as a best guess)
+    r = answer_question("card thing xyz", search=no_search, generate=never)
     assert r["status"] == "no_information" and "Did you mean" in r["answer"] and r["suggestions"]
 
 

@@ -18,12 +18,15 @@ import streamlit as st
 
 import config
 from Controller import answer_question
+from Controller.guard import AbuseGuard, is_strike
 from Controller.file_answers import answer_about_files
 from Controller.guide_matcher import is_bangla
 from Model.uploads import UploadRejected, read_upload
 from View import branch_finder, chat_state
 from View.client_extras import extras_html
 from View.formatting import call_buttons_html, min_balance_cards_html, plain, speech_text
+
+VOICE_MARK = "\u2063"     # added by the voice chat in front of a spoken question (see View/client_extras.py)
 
 EXAMPLES = {
     "📱 Apps: e-Wallet & eSheba": ["How do I open an account online?", "What is Sonali e-Wallet?", "How do I send money with e-Wallet?",
@@ -75,7 +78,10 @@ TEXT = {
            "chat_tab": "💬 Chat", "mb_tab": "💰 Minimum balance", "mb_title": "Minimum balance to open an account",
            "mb_sub": "The first deposit you need for each Sonali Bank account, from the official deposit products page.",
            "shown_for": "Showing results for", "did_you_mean": "Did you mean:", "related": "Related:",
-           "cached": "⚡ instant (from memory)", "sources": "Sources", "slow": "You are asking very fast. Please wait a "
+           "cached": "⚡ instant (from memory)", "sources": "Sources",
+           "locked": "For safety, the chat is paused for {seconds} seconds because of repeated attempts to break "
+                     "my rules. Please ask a normal banking question after that.",
+           "slow": "You are asking very fast. Please wait a "
            "few seconds and try again.", "download": "⬇️ Download PDF", "official": "Official link ↗",
            "pictures": "🖼️ Show the pictures"},
     "bn": {"new": "➕  নতুন চ্যাট", "recent": "সাম্প্রতিক চ্যাট", "try": "প্রশ্নের উদাহরণ", "finder": "📍 শাখা ও এটিএম খুঁজুন",
@@ -90,7 +96,10 @@ TEXT = {
            "chat_tab": "💬 চ্যাট", "mb_tab": "💰 সর্বনিম্ন জমা", "mb_title": "হিসাব খুলতে সর্বনিম্ন জমা",
            "mb_sub": "প্রতিটি হিসাব খুলতে প্রথমবার কত টাকা জমা দিতে হয় (অফিসিয়াল ওয়েবসাইট থেকে)।",
            "shown_for": "এই প্রশ্নের ফলাফল", "did_you_mean": "আপনি কি এটি বোঝাতে চেয়েছেন:", "related": "সম্পর্কিত:",
-           "cached": "⚡ তাৎক্ষণিক (মেমরি থেকে)", "sources": "সূত্র", "slow": "খুব দ্রুত প্রশ্ন করছেন। কয়েক সেকেন্ড "
+           "cached": "⚡ তাৎক্ষণিক (মেমরি থেকে)", "sources": "সূত্র",
+           "locked": "নিরাপত্তার জন্য বারবার নিয়ম ভাঙার চেষ্টার কারণে চ্যাট {seconds} সেকেন্ড বন্ধ থাকবে। এরপর ব্যাংকিং "
+                     "বিষয়ে প্রশ্ন করুন।",
+           "slow": "খুব দ্রুত প্রশ্ন করছেন। কয়েক সেকেন্ড "
            "অপেক্ষা করে আবার চেষ্টা করুন।", "download": "⬇️ ডাউনলোড", "official": "অফিসিয়াল লিংক ↗",
            "pictures": "🖼️ ছবি দেখুন"},
 }
@@ -418,8 +427,9 @@ def _render_reply(reply, key, question=""):
     if reply.get("corrected"):
         st.caption(f"🔎 {_t('shown_for')}: *{plain(reply['corrected'])}*")
     st.markdown(reply["answer"])
+    say = reply.get("say") or speech_text(reply["answer"], 300)
     st.markdown(f"<span class='sara-say' data-key='{html.escape(key)}' "
-                f"data-say='{html.escape(speech_text(reply['answer']))}'></span>", unsafe_allow_html=True)
+                f"data-say='{html.escape(say)}'></span>", unsafe_allow_html=True)
 
     images = reply.get("images") or []
     phones = [i for i in images if not i.get("wide")]
@@ -492,7 +502,7 @@ def _info(reply):
             label = html.escape(s["title"] + (f" › {s['section']}" if s.get("section") else ""))
             if s.get("page") and str(s.get("url", "")).lower().endswith(".pdf"):
                 label += f", page {s['page']}"
-            url = html.escape(s.get("url") or "")
+            url = html.escape(s.get("url") or "") if str(s.get("url") or "").startswith("https://") else ""
             items.append(f"<a href='{url}' target='_blank' rel='noopener noreferrer'>{label}</a>" if url else label)
         st.markdown(f"<div class='sb-source'>📚 <b>{_t('sources')}:</b> " + " · ".join(items) + "</div>",
                     unsafe_allow_html=True)
@@ -569,7 +579,8 @@ def main():
                 st.markdown(plain(m["content"]))
                 previous = m["content"]
 
-    question = (typed or "").strip() or None
+    fast = bool(typed and typed.startswith(VOICE_MARK))      # asked in voice chat: a quick, short answer
+    question = (typed or "").replace(VOICE_MARK, "").strip() or None
     learned_from = None
     if question is None and not uploads:
         question = st.session_state.pop("pending_question", None)
@@ -587,7 +598,11 @@ def main():
         st.markdown(plain(shown))
     with st.chat_message("assistant", avatar=SARA_AVATAR):
         waiting = st.empty()
-        if not _allowed_now():
+        abuse = AbuseGuard(st.session_state)
+        if abuse.locked_seconds():
+            reply = {"status": "refused", "route": "safety",
+                     "answer": _t("locked").format(seconds=abuse.locked_seconds())}
+        elif not _allowed_now():
             reply = {"status": "invalid_input", "route": "safety", "answer": _t("slow")}
         else:
             waiting.markdown(_waiting_html(), unsafe_allow_html=True)
@@ -601,7 +616,9 @@ def main():
                         if not new_files:
                             reply["status"] = "invalid_input"
                 else:
-                    reply = answer_question(question, history, lang=_lang(), learned_from=learned_from)
+                    reply = answer_question(question, history, lang=_lang(), learned_from=learned_from, fast=fast)
+                if is_strike(reply) and abuse.strike():     # repeated attacks: pause the chat for a while
+                    reply["answer"] += "\n\n" + _t("locked").format(seconds=abuse.locked_seconds())
             except Exception:  # the UI must never crash, and must not show internal details
                 import logging
                 logging.exception("answering failed")

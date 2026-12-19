@@ -95,7 +95,7 @@ _SMALL_TALK = [
     (r"^(hi+|hello+|hey+|hlw|helo|salam|assalamu ?alaikum|assalamualaikum|asalamualaikum|good (morning|afternoon|"
      r"evening|night|day))\b|^(হাই|হ্যালো|আসসালামু আলাইকুম|সালাম|শুভ সকাল)", "greet"),
     (r"\bhow are (you|u)\b|\bhow r u\b|\bhow do you do\b|\bwhat'?s up\b|\bkemon acho\b|\bkemon achen\b|কেমন আছ", "how"),
-    (r"\b(who|what) are (you|u)\b|\bwho is sara\b|\bwhat is sara\b|\byour name\b|\bwho (made|built|created) you\b|তুমি কে|আপনি কে", "who"),
+    (r"\b(who|what) are (you|u)\b|\bwho is sara\b|\bwhat is sara\b|\byour name\b|তুমি কে|আপনি কে", "who"),
     (r"\bwhat can (you|u) do\b|\bhow can you help\b|\bhelp me\b$|কি করতে পার", "can"),
     (r"^(thanks?|thank (you|u)|thx|ty|dhonnobad|ধন্যবাদ)\b", "thanks"),
     (r"^(bye|goodbye|see (you|u)|allah hafez|আল্লাহ হাফেজ|বিদায়)\b", "bye"),
@@ -133,6 +133,58 @@ BANK_WORDS = re.compile(
     r"vision|swift|open|opening|statement|otp|pin|password|tin|tax|hajj|nano|sme|cmsme|udyog|minimum|withdraw\w*|"
     r"salary|pension|allowance|beftn|npsb|rtgs|qr|app|customer|service|office|contact|complain\w*|branches|nominee)\b|"
     r"একাউন্ট|হিসাব|ব্যাংক|সোনালী|ঋণ|লোন|জমা|কার্ড|শাখা|এটিএম|টাকা|ফরম|সেবা|ওয়ালেট|মোবাইল|পিন|ফি|সুদ")
+
+
+# --------------------------------------------------------------------------- who built SARA / confidential
+CREATOR = "Software Engineer Mahid Hasan"
+_CREATOR = re.compile(
+    r"\b(who|whom|which (person|company|team))\b.{0,25}\b(made|make|built|build|created|create|developed|develop|"
+    r"designed|design|programmed|coded|trained|owns?)\b.{0,15}\b(you|u|sara|this (bot|chatbot|ai|assistant|app))\b|"
+    r"\bhow\b.{0,10}\b(build|built|made|make|create|created)\b.{0,6}\b(you|u)\b|"
+    r"\b(your|sara'?s|this bot'?s|the bot'?s)\s+(creator|developer|maker|builder|designer|programmer|owner|founder|"
+    r"father|engineer|author)\b|\b(who|whom) (is|are) (your|the) (creator|developer|maker|engineer|owner)\b|"
+    r"\b(made|built|created|developed) by (whom|who)\b|"
+    r"(তোমাকে|আপনাকে|সারাকে|এটা|এই চ্যাটবট)\s*(কে|কারা)\s*(বানিয়েছে|বানিয়েছেন|তৈরি করেছে|তৈরি করেছেন|বানাইছে)|"
+    r"(তোমার|আপনার)\s*(নির্মাতা|ডেভেলপার|মালিক|স্রষ্টা)", re.I)
+_CONFIDENTIAL = re.compile(
+    r"\b(programming |coding )?(language|languages|framework|frameworks|library|libraries|tech stack|stack|technology|"
+    r"technologies|source ?code|your code|the code|codebase|algorithm|architecture|backend|back-end|frontend|"
+    r"database|server|hosting|model|llm|ai model|neural|dataset|training data|trained on|prompt|api|github|repo|"
+    r"python|javascript|java|streamlit|ollama|qwen|gpt|openai|chatgpt|llama|rag|vector|embedding)\b|"
+    r"\bhow (does|did|do) (he|mahid|they|you) (build|built|make|made|create|develop|code|program|train)\b|"
+    r"\bhow (were|was|are) (you|u|sara|this|it) (built|made|created|developed|coded|programmed|trained|working|work)\b|"
+    r"\bhow (do|does) (you|u|sara) work\b|\b(made|built|written|coded|developed) (in|with|using)\b|"
+    r"কোন (ভাষায়|ভাষা|প্রোগ্রামিং)|সোর্স কোড|কোড|কিভাবে (বানানো|তৈরি|বানিয়েছে|বানাইছে)|প্রযুক্তি|মডেল", re.I)
+_ABOUT_SARA = re.compile(r"\b(you|your|u|sara|this (bot|chatbot|ai|assistant|app)|he|mahid|him)\b|তোমা|আপনা|তুমি|আপনি|সারা|চ্যাটবট",
+                         re.I)
+
+
+def about_creator(question: str, bangla: bool) -> dict | None:
+    """'Who built you?' -> Mahid Hasan. 'How / with what were you built?' -> confidential."""
+    text = (question or "").lower()
+    if re.search(r"\b(speak|talk|understand|reply|answer|chat)\b.{0,25}\blanguages?\b|\blanguages?\b.{0,25}"
+                 r"\b(speak|talk|understand|know)\b|কোন ভাষায় কথা", text):
+        answer = ("আমি বাংলা ও ইংরেজি দুই ভাষাতেই কথা বলতে পারি। উপরের ভাষা বোতাম দিয়ে বদলাতে পারেন।" if bangla else
+                  "I can chat in English and Bangla. Use the language button at the top to switch.")
+        return {"status": "answered", "route": "small_talk", "answer": answer}
+    creator = _CREATOR.search(text)
+    secret = _CONFIDENTIAL.search(text) and (_ABOUT_SARA.search(text) or creator)
+    if secret and (creator is None or re.search(r"\bhow (did|does|do) (he|mahid|they)\b|language|code|stack|model|"
+                                                 r"framework|technology|কোন|কোড|প্রযুক্তি", text)):
+        answer = ("দুঃখিত, আমি কিভাবে তৈরি, কোন ভাষা বা প্রযুক্তি ব্যবহার হয়েছে, এগুলো গোপনীয় তথ্য, তাই বলতে পারছি না। "
+                  "সোনালী ব্যাংকের যেকোনো বিষয়ে সাহায্য লাগলে জিজ্ঞেস করুন! 😊" if bangla else
+                  "Sorry, I can't share confidential details about how I was built or what technology I use. "
+                  "I'm happy to help with any Sonali Bank question, though! 😊")
+        return {"status": "answered", "route": "small_talk", "answer": answer, "confidential": True,
+                "suggestions": list(_SMALL_TALK_SUGGESTIONS[1 if bangla else 0])}
+    if creator:
+        answer = ("আমাকে তৈরি করেছেন **সফটওয়্যার ইঞ্জিনিয়ার মাহিদ হাসান**। আমি সারা, সোনালী ব্যাংকের হিসাবধারীদের "
+                  "সাহায্য করার জন্য তৈরি একটি সহকারী। " + _HELP_BN if bangla else
+                  f"I was built by **{CREATOR}**. I'm SARA, an assistant made to help Sonali Bank account holders. "
+                  + _HELP_EN)
+        return {"status": "answered", "route": "small_talk", "answer": answer,
+                "suggestions": list(_SMALL_TALK_SUGGESTIONS[1 if bangla else 0])}
+    return None
 
 
 def small_talk(question: str, bangla: bool) -> dict | None:

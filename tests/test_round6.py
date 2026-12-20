@@ -254,3 +254,17 @@ def test_empty_duckduckgo_falls_back_to_wikipedia(monkeypatch):
     internet_search._cache.clear()
     found = internet_search.search("who won the 2022 football world cup")
     assert found["provider"] == "Wikipedia" and "Argentina won" in found["answer"]
+
+
+# ------------------------------------------------------------------ round 7: barge-in and nearest branch
+def test_voice_chat_listens_while_speaking_so_the_user_can_interrupt():
+    from View.client_extras import extras_html
+    page = extras_html("en", True, "Mahid")
+    assert "startBarge" in page and "isEcho" in page and "r.continuous = true" in page
+    assert "stopSpeaking(); setState(\"listening\")" in page
+
+
+def test_greeting_and_names_do_not_hide_the_area_in_a_location_question():
+    from Model.location_db import search_locations
+    r = search_locations("hey sarah i live in uttara dhaka what is the nearest branch location")
+    assert r["branches"] and all("uttara" in (b["branch_name"] + b["address"]).lower() for b in r["branches"])

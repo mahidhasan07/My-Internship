@@ -348,31 +348,66 @@ SCRIPT = r"""
       if (vcEl) vcEl.style.display = "none";
       refreshButtons();
     }
-    function vcStopRec() { if (vc.rec) { const r = vc.rec; vc.rec = null; r.onend = null; try { r.abort ? r.abort() : r.stop(); } catch (e) {} } }
+    function vcStopRec() { if (vc.rec) { const r = vc.rec; vc.rec = null; r.onend = null; r.onresult = null; r.onerror = null; try { r.abort ? r.abort() : r.stop(); } catch (e) {} } }
     function vcListen() {
       if (!vc.open || vc.muted) { setState("idle"); return; }
       vcStopRec(); setState("listening");
       const r = new Rec(); r.lang = vcLang(); r.continuous = false; r.interimResults = true; r.maxAlternatives = 1;
-      let fin = "", line = null;
+      listenWith(r, false);
+    }
+    // ------------------------------------------------ barge-in: talk while SARA speaks and she stops at once
+    const words = (t) => (t || "").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(Boolean);
+    function isEcho(heard, spoken) {             // the microphone hearing SARA's own voice is not the user talking
+      const h = words(heard), s = new Set(words(spoken)); if (!h.length) return true;
+      return h.filter(w => s.has(w)).length / h.length >= 0.6;
+    }
+    function startBarge(spokenText) {
+      if (!vc.open || vc.muted || !Rec) return;
+      vcStopRec();
+      const r = new Rec(); r.lang = vcLang(); r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
       r.onresult = (e) => {
-        let inter = "";
-        for (let i = e.resultIndex; i < e.results.length; i++) {
-          if (e.results[i].isFinal) fin += e.results[i][0].transcript; else inter += e.results[i][0].transcript;
+        let heard = "";
+        for (let i = 0; i < e.results.length; i++) heard += e.results[i][0].transcript + " ";
+        if (heard.trim().length < 2) return;
+        let from = 0;                                // skip the parts that were only SARA's own voice
+        while (from < e.results.length && isEcho(e.results[from][0].transcript, spokenText)) from++;
+        if (from >= e.results.length) return;
+        stopSpeaking(); setState("listening");       // the user is talking: stop at once and keep listening
+        listenWith(r, from); r.onresult(e);
+      };
+      r.onerror = () => {}; r.onend = () => { if (vc.rec === r) vc.rec = null; };
+      vc.rec = r;
+      try { r.start(); } catch (e) { vc.rec = null; }
+    }
+    function listenWith(r, from) {               // from = false: a new turn; a number: barge-in, skip echo results
+      const barged = from !== false;
+      let fin = "", inter = "", line = null, quiet = null;
+      r.onresult = (e) => {
+        inter = ""; fin = "";
+        for (let i = barged ? from : 0; i < e.results.length; i++) {
+          if (e.results[i].isFinal) fin += e.results[i][0].transcript + " "; else inter += e.results[i][0].transcript;
         }
         const text = (fin + " " + inter).replace(/\s+/g, " ").trim();
         if (text) { if (!line) line = addLine("you", ""); line.textContent = text; }
+        if (barged) {                              // continuous mode: answer as soon as the user pauses
+          clearTimeout(quiet);
+          if (fin.trim() && !inter.trim()) quiet = setTimeout(() => { try { r.stop(); } catch (x) {} }, 350);
+          else quiet = setTimeout(() => { try { r.stop(); } catch (x) {} }, 1800);
+        }
       };
       r.onerror = (e) => { const m = errText(e.error); if (m) { vc.fatal = true; addLine("sys", m); } };
       r.onend = () => {
         if (vc.rec !== r) return; vc.rec = null;
         if (!vc.open) return;
-        const said = fin.replace(/\s+/g, " ").trim();
+        clearTimeout(quiet);
+        const said = (fin || (barged ? inter : "")).replace(/\s+/g, " ").trim();
         if (said) { vc.empties = 0; if (line) line.textContent = said; else addLine("you", said); handle(said); return; }
         if (line) line.parentNode.remove();
         if (vc.fatal) { vc.fatal = false; vc.muted = true; setState("idle"); vcLabels(); return; }
         if (++vc.empties >= 6) { setState("idle"); return; }      // about a minute of silence: wait for a tap
         setTimeout(() => { if (vc.open && !vc.rec && vc.state === "listening") vcListen(); }, 150);
       };
+      if (barged) { vc.rec = r; return; }        // already listening
       vc.rec = r;
       try { r.start(); } catch (e) { vc.rec = null; setState("idle"); }
     }
@@ -387,6 +422,7 @@ SCRIPT = r"""
       const id = ++vc.speakId; const lang = vcLang();
       if (!synth || !text) { then && then(); return; }
       synth.cancel(); setState("speaking");
+      if (then === vcListen) startBarge(text);    // listen while speaking, so the user can interrupt
       const parts = (text.match(/[^.!?।\n]+[.!?।]*/g) || [text]).map(s => s.trim()).filter(Boolean);
       const voice = pickVoice(lang); let i = 0;
       const next = () => {

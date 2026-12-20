@@ -38,7 +38,8 @@ we you please find show list tell give want need looking for to which what how c
 bank's branch branches atm atms booth booths location locations address addresses office located
 area city district road near by around live living lives stay staying reside home house from closest
 close im i'm am which whats what's nearby nearest shortest go should do does sonali's here there now currently
-want wants know show also please plz pls one ones situated suggest""".split())
+want wants know show also please plz pls one ones situated suggest hey hi hello dear sara sarah sir madam
+assalamu alaikum salam thanks thank bhai apu vai""".split())
 
 MAX_QUERY = 200
 
@@ -196,6 +197,26 @@ def search_locations(text, limit=5, db_path=None) -> dict:
                 total_a, atms = _search(con, "atms", ["atm_name", "related_branch"], district, words, limit)
             # A word that is neither a district nor a place (e.g. "dhanmondi" in an ATM name only) can make
             # the combined search empty: try again with the district alone.
+            # A word that is not a place ("hey", a name) can make the combined search empty: keep only the
+            # words that match something on their own, or the most specific single word.
+            if words and len(words) > 1 and not branches and not atms:
+                single = []
+                for w in words:
+                    count = (_search(con, "branches", ["branch_name", "address"], district, [w], 1)[0]
+                             if kind in ("branch", "any") else 0) + \
+                            (_search(con, "atms", ["atm_name", "related_branch"], district, [w], 1)[0]
+                             if kind in ("atm", "any") else 0)
+                    if count:
+                        single.append((count, w))
+                if single:
+                    keep = [w for _, w in single]
+                    for attempt in (keep, [min(single)[1]]):
+                        if kind in ("branch", "any"):
+                            total_b, branches = _search(con, "branches", ["branch_name", "address"], district, attempt, limit)
+                        if kind in ("atm", "any"):
+                            total_a, atms = _search(con, "atms", ["atm_name", "related_branch"], district, attempt, limit)
+                        if branches or atms:
+                            break
             if district and words and not branches and not atms:
                 if kind in ("branch", "any"):
                     total_b, branches = _search(con, "branches", ["branch_name", "address"], district, [], limit)

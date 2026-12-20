@@ -1,7 +1,11 @@
-storage/*.sqlite
-Model/chatbot/data/locations.db
-__pycache__/
-.pytest_cache/
 venv/
 .venv/
+__pycache__/
+.pytest_cache/
+storage/*
+!storage/.gitkeep
 *.log
+.env
+legacy-php-site/storage/*.sqlite
+legacy-php-site/Model/chatbot/data/locations.db
+.streamlit/secrets.toml

@@ -9,31 +9,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install Python packages
-        run: pip install -r Model/chatbot/requirements.txt
-      - name: Python chatbot tests
-        run: python -m pytest -q Model/chatbot/tests
-
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: "8.3"
-          extensions: pdo_sqlite, curl
-      - name: PHP lint
-        run: find . -name "*.php" -not -path "./venv/*" -print0 | xargs -0 -n1 php -l
-      - name: PHP model tests
-        run: php tests/ModelTest.php
-
-      - name: End-to-end check (both servers running)
+      - run: pip install -r requirements.txt
+      - name: Build the location database and the knowledge base from the committed data
         run: |
-          (cd Model/chatbot && uvicorn main:app --port 8000 &)
-          php -S 127.0.0.1:8080 index.php &
-          sleep 5
-          curl -fsS http://127.0.0.1:8080/ > /dev/null
-          curl -fsS "http://127.0.0.1:8080/api/locations?city=Dhaka" | grep -q Gulshan
-          TOKEN=$(curl -s -c jar -b jar http://127.0.0.1:8080/chat | grep -o 'data-csrf="[^"]*"' | cut -d'"' -f2)
-          curl -fsS -c jar -b jar -H "X-CSRF-Token: $TOKEN" -H "Content-Type: application/json" \
-               -d '{"message":"ATM in Gulshan"}' http://127.0.0.1:8080/api/chat | grep -q '"intent":"location"'
+          python scripts/build_locations.py
+          python scripts/build_knowledge_base.py
+      - name: Unit and backend tests (the language model is replaced by fakes)
+        run: python -m pytest -q tests

@@ -27,7 +27,7 @@ Confidential questions about how SARA was built (language, model, code, database
 "this is confidential" answer. "Who built you?" is answered: Software Engineer Mahid Hasan.
 
 ## Internet answers (`Model/internet_search.py`)
-- Only for general questions SARA has no information about; never for questions about Sonali Bank or one's
+- Only for Sonali Bank and banking questions SARA has no information about (the search always says "Sonali Bank", and a result must be about Sonali Bank and the question); never for general knowledge or one's
   own account, and never for text with account/phone numbers, e-mails or PIN/OTP/password words.
 - Fixed HTTPS hosts only (DuckDuckGo Instant Answer API, Wikipedia, and Brave Search if a key is set), no
   redirects, 4-second timeout, size limit, HTML removed, text passed through the data guard.

@@ -9,13 +9,20 @@ forms to download**, shows **app pictures**, and finds **branches and ATMs** fro
 It understands **English and Bangla**, fixes small spelling mistakes, and offers **"Did you mean ...?"**
 buttons when a question is unclear. Chats are kept in a sidebar like ChatGPT/Claude (New chat, recent chats).
 
+**New: wake word, soft voice, bank-only internet answers.** Say "SARA", "Hey SARA" or "Hi Sara" and she answers
+("Yes, I'm here"); "Hey SARA, what is…" asks straight away. After about a minute of silence the voice chat sleeps
+and wakes only on her name. SARA speaks with a soft female Indian/South Asian voice when the browser has one
+(Edge: Neerja for English, Tanishaa/Nabanita for Bangla; Chrome: Google English (India)), and listens with Indian
+English recognition. The internet is searched only for Sonali Bank and banking questions ("Sonali Bank …"),
+and a result is shown only if it is about Sonali Bank and the question; general questions get a polite
+"outside what I know".
+
 **New: talk over SARA (barge-in).** In voice chat SARA keeps listening while she speaks. As soon as you start
 talking she stops at once, listens, and answers (her own voice coming back through the speakers is ignored). A
 greeting or name in a location question ("hey Sara, I live in Uttara, Dhaka…") no longer hides the area.
 
 **New in round 6:**
-- **Quick internet answers:** when SARA has no information about a general question ("Who won the football
-  world cup?"), it searches the internet and replies in one or two sentences, marked "🌐 From the internet" and
+- **Quick internet answers** (now limited to Sonali Bank questions, see above): when SARA has no information, it searches the internet and replies in one or two sentences, marked "🌐 From the internet" and
   "not from Sonali Bank". Questions about Sonali Bank or your own account are never sent to the internet, and
   nor is anything with account numbers, phone numbers, e-mails or PIN/OTP words. Google's search API
   (Custom Search JSON API) no longer accepts new customers and closes on 1 Jan 2027, so SARA uses DuckDuckGo
@@ -104,7 +111,7 @@ Division (Business IT), Sonali Bank PLC, CSC 4299, AIUB.
 | `View/chat_view.py`, `View/chat_state.py`, `app.py` | Streamlit chat with New chat and recent chats, forms, pictures | 7 |
 | `Asset/css/style.css`, `Asset/forms/`, `Asset/images/` | Theme; official PDF forms; app screenshots and lists | 7 |
 | `Model/location_db.py` | Branch/ATM SQLite database and free-text search | 8 |
-| `tests/`, `scripts/evaluate.py` | 252 automated tests and the 26-question evaluation | 9 |
+| `tests/`, `scripts/evaluate.py` | 260 automated tests and the 26-question evaluation | 9 |
 | `data/` | Source register, downloaded official documents, chunks, branch/ATM CSVs | 2, 3, 8 |
 | `docs/` | Backend contract and evaluation results | 6, 9, 10 |
 | `legacy-php-site/` | The earlier PHP website with an intent-classifier chatbot | – |
@@ -157,7 +164,7 @@ streamlit run app.py
 ## Tests
 
 ```
-python -m pytest -q tests          # 252 tests; the language model is replaced by fakes
+python -m pytest -q tests          # 260 tests; the language model is replaced by fakes
 python scripts\evaluate.py         # 26 real questions end to end with Qwen2.5 (Ollama must run)
 ```
 

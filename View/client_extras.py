@@ -18,7 +18,7 @@ import config
 
 def extras_html(lang: str, logged_in: bool, first_name: str = "", labels: dict | None = None) -> str:
     labels = labels or {}
-    settings = {"lang": "bn-BD" if lang == "bn" else "en-US", "loggedIn": bool(logged_in),
+    settings = {"lang": "bn-BD" if lang == "bn" else "en-IN", "loggedIn": bool(logged_in),
                 "warn": config.IDLE_WARN_SECONDS, "logout": config.IDLE_LOGOUT_SECONDS,
                 "text": TEXT["bn" if lang == "bn" else "en"], "all": TEXT, "first": first_name[:40],
                 "filesLabel": labels.get("files", "My files"), "mbLabel": labels.get("mb", "Minimum balance"),
@@ -42,7 +42,8 @@ TEXT = {
            "logged out soon if there is no activity.", "here": "I'm here", "pet": "Drag me!",
            "plant": "Tap the money plant",
            "vcTitle": "Voice chat with SARA", "vcListening": "Listening… go ahead", "vcThinking": "Finding your answer…",
-           "vcSpeaking": "SARA is speaking · tap the coin to interrupt", "vcIdle": "Paused · tap the coin to talk",
+           "vcSpeaking": "SARA is speaking · tap the coin to interrupt", "vcIdle": "Paused · tap the coin to talk", "vcSleeping": "Sleeping · say “Hey SARA” to wake me",
+           "vcWake": "Yes, I'm here. How can I help you?",
            "vcHint": "Ask any banking question, or say: \"new chat\", \"switch to Bangla\", \"repeat\", "
                      "\"scroll down\", \"my files\", \"log out\", \"stop\".",
            "vcMute": "Pause mic", "vcUnmute": "Resume mic", "vcEnd": "End voice chat", "you": "You",
@@ -67,7 +68,8 @@ TEXT = {
            "idleTitle": "আপনি কি আছেন?", "idleBody": "আর কোনো প্রশ্ন আছে কি? নিরাপত্তার জন্য কিছুক্ষণ কোনো কাজ না হলে "
            "আপনাকে লগ আউট করা হবে।", "here": "আমি আছি", "pet": "আমাকে টেনে সরান!", "plant": "মানি প্ল্যান্টে চাপ দিন",
            "vcTitle": "সারার সাথে ভয়েস চ্যাট", "vcListening": "শুনছি… বলুন", "vcThinking": "উত্তর খুঁজছি…",
-           "vcSpeaking": "সারা বলছে · থামাতে কয়েনে চাপ দিন", "vcIdle": "বিরতি · কথা বলতে কয়েনে চাপ দিন",
+           "vcSpeaking": "সারা বলছে · থামাতে কয়েনে চাপ দিন", "vcIdle": "বিরতি · কথা বলতে কয়েনে চাপ দিন", "vcSleeping": "ঘুমিয়ে আছি · জাগাতে বলুন “হেই সারা”",
+           "vcWake": "জি, আমি আছি। বলুন, কীভাবে সাহায্য করতে পারি?",
            "vcHint": "ব্যাংকিং প্রশ্ন করুন, অথবা বলুন: \"নতুন চ্যাট\", \"ইংরেজিতে বলো\", \"আবার বলো\", "
                      "\"আমার ফাইল\", \"লগ আউট\", \"বন্ধ করো\"।",
            "vcMute": "মাইক বিরতি", "vcUnmute": "মাইক চালু", "vcEnd": "ভয়েস চ্যাট শেষ", "you": "আপনি",
@@ -151,7 +153,7 @@ SCRIPT = r"""
     #sara-vc.st-thinking .vc-coin svg{animation:saraFlip 1.3s linear infinite}
     #sara-vc.st-speaking .vc-coin svg{animation:saraTalk .5s ease-in-out infinite alternate}
     #sara-vc.st-speaking .mouth rect{animation:saraMouth .22s ease-in-out infinite alternate;transform-origin:50px 76px}
-    #sara-vc.st-idle .vc-coin svg{opacity:.8}
+    #sara-vc.st-idle .vc-coin svg,#sara-vc.st-sleeping .vc-coin svg{opacity:.8}
     @keyframes saraRing{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.65);opacity:0}}
     @keyframes saraFlip{0%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
     @keyframes saraTalk{0%{transform:scale(1)}100%{transform:scale(1.06) translateY(-3px)}}
@@ -273,7 +275,7 @@ SCRIPT = r"""
 
     // ---------------------------------------------------------------- voice chat pop-up
     const vc = { open: false, rec: null, state: "idle", seen: new Set(), waiting: false, askedAt: 0,
-                 last: "", muted: false, empties: 0, speakId: 0, lang: null, fatal: false };
+                 last: "", muted: false, empties: 0, sleeping: false, speakId: 0, lang: null, fatal: false };
     let vcEl = null;
     function vcLang() { return vc.lang || W.SARA_SETTINGS.lang; }
     function vcBuild() {
@@ -301,7 +303,7 @@ SCRIPT = r"""
       const tap = () => {                         // tap the coin: interrupt SARA, or start / stop listening
         if (vc.state === "speaking") { stopSpeaking(); vc.muted = false; vcListen(); }
         else if (vc.state === "listening") { vcStopRec(); setState("idle"); }
-        else { vc.muted = false; vc.empties = 0; vcListen(); }
+        else { vc.muted = false; vc.empties = 0; vc.sleeping = false; vcListen(); }
         vcLabels();
       };
       coin.onclick = tap; coin.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tap(); } };
@@ -316,7 +318,7 @@ SCRIPT = r"""
       vcEl.querySelector(".vc-end").textContent = t.vcEnd;
       vcEl.querySelector(".vc-x").setAttribute("aria-label", t.vcEnd);
       vcEl.querySelector(".vc-status").textContent = { listening: t.vcListening, thinking: t.vcThinking,
-        speaking: t.vcSpeaking, idle: t.vcIdle }[vc.state];
+        speaking: t.vcSpeaking, idle: t.vcIdle, sleeping: t.vcSleeping }[vc.state];
     }
     function setState(s) { vc.state = s; if (vcEl) { vcEl.className = "st-" + s; vcLabels(); } }
     function addLine(who, text) {
@@ -334,7 +336,7 @@ SCRIPT = r"""
       const p = voiceProblem(); if (p) { toast(p, 7000); return; }
       dictStop();
       if (!(await askMic())) return;
-      vcBuild(); markSeen(); vc.open = true; vc.muted = false; vc.empties = 0; vc.lang = null;
+      vcBuild(); markSeen(); vc.open = true; vc.muted = false; vc.empties = 0; vc.sleeping = false; vc.lang = null;
       vcEl.style.display = "grid"; refreshButtons();
       const lg = vcEl.querySelector(".vc-log"); setTimeout(() => { lg.scrollTop = lg.scrollHeight; }, 50);
       if (!vcEl.querySelector(".vc-log").children.length) {
@@ -351,7 +353,7 @@ SCRIPT = r"""
     function vcStopRec() { if (vc.rec) { const r = vc.rec; vc.rec = null; r.onend = null; r.onresult = null; r.onerror = null; try { r.abort ? r.abort() : r.stop(); } catch (e) {} } }
     function vcListen() {
       if (!vc.open || vc.muted) { setState("idle"); return; }
-      vcStopRec(); setState("listening");
+      vcStopRec(); setState(vc.sleeping ? "sleeping" : "listening");
       const r = new Rec(); r.lang = vcLang(); r.continuous = false; r.interimResults = true; r.maxAlternatives = 1;
       listenWith(r, false);
     }
@@ -401,21 +403,38 @@ SCRIPT = r"""
         if (!vc.open) return;
         clearTimeout(quiet);
         const said = (fin || (barged ? inter : "")).replace(/\s+/g, " ").trim();
-        if (said) { vc.empties = 0; if (line) line.textContent = said; else addLine("you", said); handle(said); return; }
+        if (said && vc.sleeping && !WAKE.test(said)) {            // asleep: only "Hey SARA" wakes her up
+          if (line) line.parentNode.remove(); setTimeout(() => { if (vc.open && !vc.rec) vcListen(); }, 150); return;
+        }
+        if (said) { vc.empties = 0; vc.sleeping = false; if (line) line.textContent = said; else addLine("you", said); handle(said); return; }
         if (line) line.parentNode.remove();
+        if (vc.sleeping) { setTimeout(() => { if (vc.open && !vc.rec) vcListen(); }, 250); return; }
         if (vc.fatal) { vc.fatal = false; vc.muted = true; setState("idle"); vcLabels(); return; }
-        if (++vc.empties >= 6) { setState("idle"); return; }      // about a minute of silence: wait for a tap
+        if (++vc.empties >= 6) { vc.sleeping = true; setState("sleeping"); setTimeout(vcListen, 250); return; }  // a minute of silence: sleep until "Hey SARA"
         setTimeout(() => { if (vc.open && !vc.rec && vc.state === "listening") vcListen(); }, 150);
       };
       if (barged) { vc.rec = r; return; }        // already listening
       vc.rec = r;
       try { r.start(); } catch (e) { vc.rec = null; setState("idle"); }
     }
+    // A soft female voice with an Indian / South Asian accent when the browser has one (Edge: Neerja, Tanishaa,
+    // Nabanita; Chrome: Google English (India)), otherwise the best female voice for the language.
+    const SOFT_FEMALE = /neerja|swara|heera|kavya|aashi|ananya|tanishaa|nabanita|female|woman|zira|aria|jenny|google/i;
     function pickVoice(lang) {
       if (!synth) return null; const vs = synth.getVoices() || []; const two = lang.slice(0, 2).toLowerCase();
-      const same = vs.filter(v => v.lang && v.lang.toLowerCase().replace("_", "-").startsWith(two));
-      return same.find(v => /natural|online|google/i.test(v.name) && /female|aria|jenny|zira|nabanita|tanishaa|google/i.test(v.name))
-        || same.find(v => /natural|online|google/i.test(v.name)) || same[0] || null;
+      const code = (v) => (v.lang || "").toLowerCase().replace("_", "-");
+      const score = (v) => {
+        let n = 0; const c = code(v);
+        if (two === "en" && c === "en-in") n += 50;
+        if (two === "bn" && (c === "bn-in" || c === "bn-bd")) n += 50;
+        if (/india|ভারত/i.test(v.name)) n += 20;
+        if (SOFT_FEMALE.test(v.name)) n += 15;
+        if (/natural|online|neural/i.test(v.name)) n += 10;
+        if (/\bmale\b|ravi|prabhat|hemant|bashkar|pradeep/i.test(v.name)) n -= 40;
+        return n;
+      };
+      const same = vs.filter(v => code(v).startsWith(two)).sort((a, b) => score(b) - score(a));
+      return same[0] || null;
     }
     function stopSpeaking() { vc.speakId++; if (synth) synth.cancel(); }
     function speak(text, then) {
@@ -428,7 +447,8 @@ SCRIPT = r"""
       const next = () => {
         if (id !== vc.speakId || !vc.open) return;
         if (i >= parts.length) { then && then(); return; }
-        const u = new SpeechSynthesisUtterance(parts[i++]); u.lang = lang; if (voice) u.voice = voice; u.rate = 1.06;
+        const u = new SpeechSynthesisUtterance(parts[i++]); u.lang = voice ? voice.lang : lang; if (voice) u.voice = voice;
+        u.rate = 0.97; u.pitch = 1.08; u.volume = 0.95;               // soft and calm
         let done = false; const fin = () => { if (!done) { done = true; next(); } };
         u.onend = fin; u.onerror = fin;
         setTimeout(fin, 1500 + parts[i - 1].length * 110);      // some browsers forget to say "finished"
@@ -494,7 +514,7 @@ SCRIPT = r"""
       if (/(switch|change|speak|talk|answer|reply|go)( to| in)? (bangla|bengali|bangali)|^(bangla|bengali)( please)?$|বাংলায় (বল|কথা)|^বাংলা$/.test(t))
         return () => { vc.lang = "bn-BD"; clickKey("lang_switch_in", "বাংলা"); reply(L("bn").cmdBangla); };
       if (/(switch|change|speak|talk|answer|reply|go)( to| in)? english|^english( please)?$|ইংরেজি(তে)? (বল|কথা)|ইংলিশে/.test(t))
-        return () => { vc.lang = "en-US"; clickKey("lang_switch_in", "English"); reply(L("en").cmdEnglish); };
+        return () => { vc.lang = "en-IN"; clickKey("lang_switch_in", "English"); reply(L("en").cmdEnglish); };
       if (/(scroll|go|move) (up|down|to the top|to the bottom|top|bottom)|উপরে যাও|নিচে যাও/.test(t)) {
         const w = /top|উপরে/.test(t) && !/up\b/.test(t) ? "top" : /bottom/.test(t) ? "bottom" : /up|উপরে/.test(t) ? "up" : "down";
         return () => { scrollMain(w); reply(L().cmdDone); };
@@ -516,7 +536,14 @@ SCRIPT = r"""
       if (/^(type it|write it|put it in the box)/.test(t)) return () => { vcClose(); };
       return null;
     }
-    function handle(said) { const c = command(said); if (c) c(); else ask(said); }
+    // "SARA", "Hey SARA", "Hi Sara" wake her up; "Hey SARA, what is ..." asks the rest at once.
+    const WAKE = /^\s*((hey|hi|hello|ok|okay|hay|he|হেই|হাই|হ্যালো|ওকে)[\s,]+)?(sara|sarah|shara|sera|সারা)(?=$|[\s,!.?।])[\s,!.?।]*/i;
+    function handle(said) {
+      const woke = WAKE.test(said); const rest = said.replace(WAKE, "").trim();
+      if (woke && !rest) { reply(TT(vcLang()).vcWake); return; }
+      said = rest || said;
+      const c = command(said); if (c) c(); else ask(said);
+    }
 
     function refreshButtons() {
       const m = P.getElementById("sara-mic"), v = P.getElementById("sara-voice");

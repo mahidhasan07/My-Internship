@@ -83,6 +83,16 @@ def answer_question(question, history=None, *, lang=None, search=None, generate=
     fast: voice chat, answer in about a second without the language model."""
     started = time.perf_counter()
     question = safety.clean(question or "")
+    woke = WAKE.match(question)
+    if woke:                                  # "Hey SARA", "Hi Sara, ..." : her name is not part of the question
+        rest = question[woke.end():].strip()
+        if not rest:
+            bangla = guide_matcher.is_bangla(question) or lang == "bn"
+            answer = ("জি, আমি সারা। বলুন, কীভাবে সাহায্য করতে পারি?" if bangla else
+                      "Yes, I'm SARA, your Sonali Bank assistant. How can I help you?")
+            return {"status": "answered", "route": "small_talk", "answer": answer, "say": answer, "sources": [],
+                    "suggestions": [], "latency_ms": 0.0}
+        question = rest
     use_cache = cache if cache is not None else (search is None and generate is None and guides is None)
     cacheable = use_cache and _cacheable(question, history)
     reply = answer_cache.get(question, lang) if cacheable else None
@@ -108,6 +118,9 @@ def answer_question(question, history=None, *, lang=None, search=None, generate=
     reply["say"] = spoken(reply.get("answer", ""), guide_matcher.is_bangla(question) or lang == "bn")
     reply["latency_ms"] = round((time.perf_counter() - started) * 1000, 1)
     return reply
+
+
+WAKE = re.compile(r"^((hey|hi|hello|ok|okay|hay|dear|হেই|হাই|হ্যালো|ওকে)[\s,]+)?(sara|sarah|সারা)(?=$|[\s,!.?।:-])[\s,!.?।:-]*", re.I)
 
 
 class _NoModel(Exception):
@@ -336,24 +349,43 @@ def _best_effort(question, guides, web, bangla, internet=None, lang=None):
                                "This is my best guess for your question. If it is not what you meant, please ask in "
                                "another way.")
             return reply
-    if internet and not _BANK_SPECIFIC.search(question.lower()):
+    if internet and _internet_allowed(question):
         found = _internet_answer(question, internet, bangla, lang)
         if found:
             return found
     return intents.off_topic(question, bangla)
 
 
-# Questions about Sonali Bank itself or the user's own account are never sent to an internet search.
-_BANK_SPECIFIC = re.compile(r"\b(sonali|sbl|my|mine|branch\w*|e-?sheba|e-?wallet|routing|atm\w*|account\w*|a/c|"
-                            r"helpline|hotline|form|forms)\b|সোনালী|আমার|শাখা|হিসাব|একাউন্ট")
+# The internet is searched only for questions about Sonali Bank or banking (SARA is a bank assistant), never
+# for general knowledge, and never for the user's own account ("my ...").
+_PERSONAL = re.compile(r"\b(my|mine|me)\b|আমার|আমাকে")
+
+
+def _internet_allowed(question):
+    lower = question.lower()
+    return bool(intents.BANK_WORDS.search(lower)) and not _PERSONAL.search(lower)
+
+
+def _bank_query(question):
+    """Searches are always about Sonali Bank: "swift code" -> "Sonali Bank swift code"."""
+    if re.search(r"sonali|সোনালী", question, re.I):
+        return question
+    return ("সোনালী ব্যাংক " if guide_matcher.is_bangla(question) else "Sonali Bank ") + question
 
 
 def _internet_answer(question, internet, bangla, lang):
     try:
-        found = internet(question, "bn" if guide_matcher.is_bangla(question) else "en")
+        found = internet(_bank_query(question), "bn" if guide_matcher.is_bangla(question) else "en")
     except Exception:
         found = None
     if not found or not found.get("answer"):
+        return None
+    # Only a result that is really about Sonali Bank is shown.
+    if not re.search(r"sonali|সোনালী", f"{found.get('answer', '')} {found.get('title', '')}", re.I):
+        return None
+    from Model.keyword_search import tokens            # ... and that talks about what was asked
+    topic = set(tokens(question)) - {"sonali", "bank", "plc", "sbl", "সোনালী", "ব্যাংক", "ব্যাংকের"}
+    if topic and not topic & set(tokens(f"{found.get('answer', '')} {found.get('title', '')}")):
         return None
     text = safe_markdown(guard.clean_external(found["answer"]))
     if len(text) < 2:
